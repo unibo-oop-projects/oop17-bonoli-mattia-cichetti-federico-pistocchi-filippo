@@ -12,10 +12,10 @@ public interface Obstacle {
      */
     void shift(int speed);
 
-//    /**
-//     * @return the type of the object.
-//     */
-//    ObstacleType getType();
+    /**
+     * @return the type of the object.
+     */
+    ObstacleType getType();
 
     /**
      * @return the center of the obstacle.

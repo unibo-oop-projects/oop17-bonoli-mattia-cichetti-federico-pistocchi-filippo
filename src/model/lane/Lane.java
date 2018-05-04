@@ -1,5 +1,9 @@
 package model.lane;
 
+import java.util.Set;
+
+import model.obstacle.Obstacle;
+
 /**
  * Lane interface represents the concept of lane in Frogger.
  * A lane can has obstacles that moves with a given speed and also mod.
@@ -15,13 +19,13 @@ public interface Lane {
     /**
      * @return The type of the lane.
      */
-//    LaneType getType();
-//
-//    /**
-//     * @return the set of obstacles in the lane.
-//     */
-//    Set<Obstacle> getObstacle();  // potrei mettere optional
-//
+    LaneType getType();
+
+    /**
+     * @return the set of obstacles in the lane.
+     */
+    Set<Obstacle> getObstacle();  // potrei mettere optional
+
 //    /**
 //     * @return a set containing mod in the lane.
 //     */
