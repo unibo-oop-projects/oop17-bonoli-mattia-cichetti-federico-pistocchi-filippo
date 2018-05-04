@@ -6,7 +6,7 @@ import java.util.Set;
 import model.obstacle.Obstacle;
 
 /**
- * This is a Lane template class that can handle Mod.
+ * This class is a template that can handle Mod.
  */
 public abstract class AbstractLaneWithMod implements Lane {
 
@@ -19,10 +19,13 @@ public abstract class AbstractLaneWithMod implements Lane {
         this.mods = new HashSet<>();
     }
 
+    @Override
     public abstract void update();
 
+    @Override
     public abstract LaneType getType();
 
+    @Override
     public abstract Set<Obstacle> getObstacle();
 
     /**
