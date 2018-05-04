@@ -1,5 +1,6 @@
 package model.lane;
 
+import java.util.Optional;
 import java.util.Set;
 
 import model.obstacle.Obstacle;
@@ -24,7 +25,7 @@ public interface Lane {
     /**
      * @return the set of obstacles in the lane.
      */
-    Set<Obstacle> getObstacle();  // potrei mettere optional
+    Optional<Set<Obstacle>> getObstacle();  // potrei mettere optional
 
     /**
      * @return a set containing mod in the lane.

@@ -1,6 +1,7 @@
 package model.lane;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import model.obstacle.Obstacle;
@@ -48,8 +49,8 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
      * @return defensive copy of obstacles set.
      */
     @Override
-    public Set<Obstacle> getObstacle() {
-        return new HashSet<>(this.obstacleSet);
+    public Optional<Set<Obstacle>> getObstacle() {
+        return Optional.of(new HashSet<>(this.obstacleSet));
     }
 
 }

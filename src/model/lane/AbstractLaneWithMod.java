@@ -1,6 +1,7 @@
 package model.lane;
 
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
 import model.obstacle.Obstacle;
@@ -26,7 +27,7 @@ public abstract class AbstractLaneWithMod implements Lane {
     public abstract LaneType getType();
 
     @Override
-    public abstract Set<Obstacle> getObstacle();
+    public abstract Optional<Set<Obstacle>> getObstacle();
 
     /**
      * @return defensive copy of mods in the lane.
