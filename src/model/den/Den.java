@@ -1,15 +1,16 @@
 package model.den;
 
 /**
- * This interface represents the den in frogger and are on top of the world.
+ * This interface represents the top lane of the game world.
+ * It's a lane with many dens the frog can safely jump into.
  * Dens can be free or not.
- * Frog can go only in free dens.
+ * A frog can only jump into free dens.
  */
 public interface Den {
 
     /**
-     * 
-     * @return true if den is free, else return false
+     * Checks whether the den is free or not
+     * @return true if den is free, false otherwise
      */
     boolean isDenFree();
 
@@ -19,7 +20,7 @@ public interface Den {
     void occupy();
 
     /**
-     * 
+     * Method used to obtain the center of the den in game lane coordinates.
      * @return the center of the den.
      */
     int getCenter();

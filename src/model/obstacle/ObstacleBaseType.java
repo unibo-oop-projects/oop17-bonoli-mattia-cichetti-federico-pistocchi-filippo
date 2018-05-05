@@ -11,7 +11,7 @@ public enum ObstacleBaseType {
     VEHICLE,
 
     /**
-     * LOG is the base type of obstacles moving in the street.
+     * LOG is the base type of obstacles moving in the river.
      */
     LOG;
 

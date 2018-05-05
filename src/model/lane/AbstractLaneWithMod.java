@@ -7,14 +7,14 @@ import java.util.Set;
 import model.obstacle.Obstacle;
 
 /**
- * This class is a template that can handle Mod.
+ * This class is a template that can handle Mods.
  */
 public abstract class AbstractLaneWithMod implements Lane {
 
     private final Set<Mod> mods;
 
     /**
-     * 
+     *
      */
     protected AbstractLaneWithMod() {
         this.mods = new HashSet<>();

@@ -6,9 +6,10 @@ import java.util.Set;
 import model.obstacle.Obstacle;
 
 /**
- * Lane interface represents the concept of lane in Frogger.
- * A lane can has obstacles that moves with a given speed and also mod.
- * Lane has also a type.
+ * Lane interface represents the concept of a lane in the game world.
+ * A lane can have obstacles that move at a given speed and mods which do not move but
+ * can change parameters of the game itself.
+ * There are also different lane types (street lanes or river lanes for example).
  */
 public interface Lane {
 
@@ -23,23 +24,23 @@ public interface Lane {
     LaneType getType();
 
     /**
-     * @return the set of obstacles in the lane.
+     * @return the set of obstacles present in the lane.
      */
     Optional<Set<Obstacle>> getObstacle();  // potrei mettere optional
 
     /**
-     * @return a set containing mod in the lane.
+     * @return a set containing the mods that are present the lane.
      */
     Set<Mod> getMod();
 
     /**
-     * Allows to add a mid in the lane.
+     * Adds a mod in the lane.
      * @param mod the mod to add.
      */
     void attachMod(Mod mod);
 
     /**
-     * Allows to remove a given mod in the lane.
+     * Removes a given mod in the lane.
      * @param mod the mod to remove.
      */
     void detachMod(Mod mod);

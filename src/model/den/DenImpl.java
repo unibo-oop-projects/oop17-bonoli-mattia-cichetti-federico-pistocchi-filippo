@@ -1,12 +1,12 @@
 package model.den;
 
 /**
- * 
+ *
  */
 public class DenImpl implements Den {
 
     private final int center;
-    private boolean siFree;
+    private boolean isFree;
 
     /**
      * Constructor.
@@ -18,23 +18,23 @@ public class DenImpl implements Den {
     }
 
     /**
-     * 
+     *
      */
     @Override
     public boolean isDenFree() {
-        return this.siFree;
+        return this.isFree;
     }
 
     /**
-     * 
+     *
      */
     @Override
     public void occupy() {
-        this.siFree = false;
+        this.isFree = false;
     }
 
     /**
-     * 
+     *
      */
     @Override
     public int getCenter() {

@@ -17,7 +17,7 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
     private final LaneType type;
 
     /**
-     * 
+     * Constructor
      * @param obstacleSet lane will have.
      * @param speed lane will have.
      * @param type of lane.
@@ -30,7 +30,7 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
     }
 
     /**
-     * 
+     *
      */
     @Override
     public void update() {

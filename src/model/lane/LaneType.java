@@ -6,17 +6,17 @@ package model.lane;
 public enum LaneType {
 
     /**
-     * That's a lane where there's no obstacle.
+     * A lane with no obstacles where the frog can land safely.
      */
     SAFE,
 
     /**
-     * That's a lane where there are only vehicles.
+     * A lane where vehicles are spawned.
      */
     STREET,
 
     /**
-     * That's a lane where there are only Logs.
+     * A lane where logs are spawned.
      */
     RIVER;
 
