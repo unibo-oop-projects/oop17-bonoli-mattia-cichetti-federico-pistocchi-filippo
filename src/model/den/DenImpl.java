@@ -14,7 +14,7 @@ public class DenImpl implements Den {
      */
     public DenImpl(final int center) {
         this.center = center;
-        this.siFree = true;
+        this.isFree = true;
     }
 
     /**
