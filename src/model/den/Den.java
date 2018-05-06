@@ -9,8 +9,8 @@ package model.den;
 public interface Den {
 
     /**
-     * Checks whether the den is free or not
-     * @return true if den is free, false otherwise
+     * Checks whether the den is free or not.
+     * @return true if den is free, false otherwise.
      */
     boolean isDenFree();
 
