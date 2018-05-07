@@ -50,17 +50,21 @@ public class WorldBuilderImpl implements WorldBuilder {
             }
         });
     }
+
     /**
      * 
      */
     @Override
     public void addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-        this.world.add(new LaneWithObstacles(createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
+        this.world.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
     }
 
+    /**
+     * 
+     */
     @Override
     public void addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-
+        this.world.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
     }
 
     /**
