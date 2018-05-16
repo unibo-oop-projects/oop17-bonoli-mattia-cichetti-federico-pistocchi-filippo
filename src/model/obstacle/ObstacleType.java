@@ -1,4 +1,4 @@
-package model.spawnable;
+package model.obstacle;
 
 /**
  * ObstacleType represents what the object is.

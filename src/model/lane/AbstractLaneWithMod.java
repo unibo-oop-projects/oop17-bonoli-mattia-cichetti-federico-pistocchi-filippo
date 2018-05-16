@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import model.spawnable.Spawnable;
+import model.obstacle.Obstacle;
 
 /**
  * This class is a template that can handle Mods.
@@ -27,7 +27,7 @@ public abstract class AbstractLaneWithMod implements Lane {
     public abstract LaneType getType();
 
     @Override
-    public abstract Optional<Set<Spawnable>> getObstacle();
+    public abstract Optional<Set<Obstacle>> getObstacle();
 
     /**
      * @return defensive copy of mods in the lane.

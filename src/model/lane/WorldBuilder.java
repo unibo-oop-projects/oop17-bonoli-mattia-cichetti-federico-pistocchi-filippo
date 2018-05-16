@@ -2,7 +2,7 @@ package model.lane;
 
 import java.util.List;
 
-import model.spawnable.ObstacleType;
+import model.obstacle.ObstacleType;
 
 /**
  * With this interface is easier create the world.

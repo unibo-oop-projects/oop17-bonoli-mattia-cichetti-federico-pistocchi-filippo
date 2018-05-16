@@ -1,10 +1,10 @@
-package model.spawnable;
+package model.obstacle;
 
 /**
  * A generic obstacle represents something that moves into a lane with a speed and direction given by the lane.
  * An obstacle has center and a type.
  */
-public interface Spawnable {
+public interface Obstacle {
 
     /**
      * Moves the obstacle at the given speed.

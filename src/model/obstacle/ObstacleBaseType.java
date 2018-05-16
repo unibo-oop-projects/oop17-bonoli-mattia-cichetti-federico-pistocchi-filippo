@@ -1,4 +1,4 @@
-package model.spawnable;
+package model.obstacle;
 
 /**
  * Represents the generic type of an obstacle.

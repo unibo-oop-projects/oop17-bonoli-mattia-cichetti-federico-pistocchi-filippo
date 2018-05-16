@@ -1,9 +1,9 @@
-package model.spawnable;
+package model.obstacle;
 
 /**
  *
  */
-public class ObstacleImpl implements Spawnable {
+public class ObstacleImpl implements Obstacle {
 
     private int center;
     private final ObstacleType type;

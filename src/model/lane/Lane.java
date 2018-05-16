@@ -3,7 +3,7 @@ package model.lane;
 import java.util.Optional;
 import java.util.Set;
 
-import model.spawnable.Spawnable;
+import model.obstacle.Obstacle;
 
 /**
  * Lane interface represents the concept of a lane in the game world.
@@ -26,7 +26,7 @@ public interface Lane {
     /**
      * @return the set of obstacles present in the lane.
      */
-    Optional<Set<Spawnable>> getObstacle();  // potrei mettere optional
+    Optional<Set<Obstacle>> getObstacle();  // potrei mettere optional
 
     /**
      * @return a set containing the mods that are present the lane.

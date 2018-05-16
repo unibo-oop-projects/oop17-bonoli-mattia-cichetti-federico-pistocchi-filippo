@@ -1,11 +1,9 @@
-package model.spawnable;
+package model.mod;
 
 /**
- * 
- * @author Federico Cichetti
  *
  */
-public class Mod implements Spawnable {
+public class ModImpl implements Mod {
 
     private int center;
     private final ModType type;
@@ -15,31 +13,23 @@ public class Mod implements Spawnable {
      * @param center Center of the mod object 
      * @param type Mod type (selected from ModType enumeration)
      */
-    public Mod(final int center, final ModType type) {
+    public ModImpl(final int center, final ModType type) {
         this.center = center;
         this.type = type;
     }
 
     /**
      * 
+     * @return Mod type
      */
-    @Override
-    public void shift(final int speed) {
-       //empty
-    }
-
-    /**
-     * 
-     */
-    @Override
     public ModType getType() {
         return this.type;
     }
 
     /**
      * 
+     * @return center of the Mod
      */
-    @Override
     public int getCenter() {
         return this.center;
     }
