@@ -7,9 +7,9 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
-import model.obstacle.Obstacle;
-import model.obstacle.ObstacleImpl;
-import model.obstacle.ObstacleType;
+import model.spawnable.Spawnable;
+import model.spawnable.ObstacleImpl;
+import model.spawnable.ObstacleType;
 
 /**
  * 
@@ -45,7 +45,7 @@ public class WorldBuilderImpl implements WorldBuilder {
             }
 
             @Override
-            public Optional<Set<Obstacle>> getObstacle() {
+            public Optional<Set<Spawnable>> getObstacle() {
                 return Optional.empty();
             }
         });
@@ -81,7 +81,7 @@ public class WorldBuilderImpl implements WorldBuilder {
      * @param numObstacle
      * @return
      */
-    private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) { // 1 magic number
+    private Set<Spawnable> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) { // 1 magic number
         return IntStream.range(0, numObstacle)
                         .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
                         .collect(Collectors.toSet());

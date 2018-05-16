@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import model.obstacle.Obstacle;
+import model.spawnable.Spawnable;
 
 /**
  * This class is a specialization of class AbstractLaneWithMod.
@@ -12,7 +12,7 @@ import model.obstacle.Obstacle;
  */
 public class LaneWithObstacles extends AbstractLaneWithMod {
 
-    private final Set<Obstacle> obstacleSet;
+    private final Set<Spawnable> obstacleSet;
     private final int speed;
     private final LaneType type;
 
@@ -22,7 +22,7 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
      * @param speed lane will have.
      * @param type of lane.
      */
-    public LaneWithObstacles(final Set<Obstacle> obstacleSet, final int speed, final LaneType type) {
+    public LaneWithObstacles(final Set<Spawnable> obstacleSet, final int speed, final LaneType type) {
         super();
         this.obstacleSet = obstacleSet;
         this.speed = speed;
@@ -49,7 +49,7 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
      * @return defensive copy of obstacles set.
      */
     @Override
-    public Optional<Set<Obstacle>> getObstacle() {
+    public Optional<Set<Spawnable>> getObstacle() {
         return Optional.of(new HashSet<>(this.obstacleSet));
     }
 
