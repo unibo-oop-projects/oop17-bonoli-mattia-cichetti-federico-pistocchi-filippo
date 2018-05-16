@@ -7,22 +7,33 @@ package model.spawnable;
  */
 public class Mod implements Spawnable {
 
-    /**
-     * 
-     */
-    @Override
-    public void shift(final int speed) {
-        // TODO Auto-generated method stub
+    private int center;
+    private final ModType type;
 
+    /**
+     * Creates a Mod.
+     * @param center Center of the mod object 
+     * @param type Mod type (selected from ModType enumeration)
+     */
+    public Mod(final int center, final ModType type) {
+        this.center = center;
+        this.type = type;
     }
 
     /**
      * 
      */
     @Override
-    public ObstacleType getType() {
-        // TODO Auto-generated method stub
-        return null;
+    public void shift(final int speed) {
+       //empty
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public ModType getType() {
+        return this.type;
     }
 
     /**
@@ -30,8 +41,7 @@ public class Mod implements Spawnable {
      */
     @Override
     public int getCenter() {
-        // TODO Auto-generated method stub
-        return 0;
+        return this.center;
     }
 
 }
