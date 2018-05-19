@@ -6,7 +6,44 @@ package model.mod;
  */
 public enum ModTypeImpl implements ModType {
 
-    ;
+   /**
+    * FASTERSPEED is a malus that modifies lane objects' speed.
+    */
+   FASTERSPEED,
+   /**
+    * INVERTEDCONTROLS is a malus that modifies howmalus the frog reacts to player's commands.
+    * UP will move the frog DOWN
+    * DOWN will move the frog UP
+    * LEFT will move the frog RIGHT
+    * RIGHT will move the frog LEFT
+    */
+   INVERTEDCONTROLS,
+   /**
+    * LESSTIME malus simply subtracts some time from the timer.
+    */
+   LESSTIME,
+   /**
+    * RESTART puts the frog back at the starting point on the first SafeLane.
+    */
+   RESTART,
+   /**
+    * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
+    * bonus) doubles each of the frog's movement by two.
+    */
+   DOUBLEJUMP,
+   /**
+    * ADDSCORE is the most basic bonus of them all. It just adds some score.
+    */
+   ADDSCORE,
+   /**
+    * ADDLIFE adds a life to the frog.
+    */
+   ADDLIFE,
+   /**
+    * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
+    * the game ends.
+    */
+   SUBTRACTLIFE;
 
     private static final int LENGTH = 1;
 
