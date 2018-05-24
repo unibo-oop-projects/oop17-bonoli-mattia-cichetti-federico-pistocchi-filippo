@@ -90,6 +90,7 @@ public final class WorldImpl implements World {
             return this;
         }
 
+        //mancano check per mumero di ostacoli.
         /**
          * Add a river in the world, only logs can pass through the river.
          * 
@@ -109,6 +110,7 @@ public final class WorldImpl implements World {
         /**
          * @return the class builded.
          */
+        //guardare se sono 12 e sono messe bene.
         public World build() {
             return new WorldImpl(this.lanes);
         }
