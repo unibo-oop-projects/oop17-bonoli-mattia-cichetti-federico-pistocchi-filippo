@@ -15,6 +15,7 @@ import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.obstacle.Obstacle;
+import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
 import model.obstacle.ObstacleType;
 
@@ -72,6 +73,7 @@ public final class WorldImpl implements World {
             return this;
         }
 
+        //mancano check per mumero di ostacoli.
         /**
          * Add a street in the world, only vehicles can pass through the street.
          * 
@@ -81,6 +83,9 @@ public final class WorldImpl implements World {
          * @return the builder.
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
+                throw new UnsupportedOperationException();
+            }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
             return this;
         }
@@ -94,6 +99,9 @@ public final class WorldImpl implements World {
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
+                throw new UnsupportedOperationException();
+            }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
             return this;
         }
@@ -116,7 +124,6 @@ public final class WorldImpl implements World {
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
                             .collect(Collectors.toSet());
         }
-
     }
 
 
