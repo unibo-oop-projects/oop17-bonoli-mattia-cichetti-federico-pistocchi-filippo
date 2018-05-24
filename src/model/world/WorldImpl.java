@@ -3,16 +3,26 @@ package model.world;
 import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import model.den.Den;
 import model.den.DenImpl;
+import model.lane.AbstractLaneWithMod;
 import model.lane.Lane;
+import model.lane.LaneType;
+import model.lane.LaneWithObstacles;
+import model.obstacle.Obstacle;
+import model.obstacle.ObstacleImpl;
+import model.obstacle.ObstacleType;
 
 /**
  *
  */
-public class WorldImpl implements World {
+// mi ha fatto mettere final alla classe
+public final class WorldImpl implements World {
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
 
@@ -23,12 +33,92 @@ public class WorldImpl implements World {
      * 
      * @param lanes of the world.
      */
-    public WorldImpl(final List<Lane> lanes) {
+    private WorldImpl(final List<Lane> lanes) {
         this.lanes = lanes;
         this.dens = WorldImpl.DEN_CENTERS.stream()
                                          .map(p -> new DenImpl(p))
                                          .collect(Collectors.toList());
     }
+
+    /**
+     * This is a pattern builder for the class world.
+     */
+    public static class Builder {
+
+        private final List<Lane> lanes = new LinkedList<>();
+
+        /**
+         * Add a lane without obstacles in the world.
+         * @return the builder.
+         */
+        public Builder addSafeLane() {
+            this.lanes.add(new AbstractLaneWithMod() {
+
+                @Override
+                public void update() {
+
+                }
+
+                @Override
+                public LaneType getType() {
+                    return LaneType.SAFE;
+                }
+
+                @Override
+                public Optional<Set<Obstacle>> getObstacle() {
+                    return Optional.empty();
+                }
+            });
+            return this;
+        }
+
+        /**
+         * Add a street in the world, only vehicles can pass through the street.
+         * 
+         * @param speed is the velocity of obstacles.
+         * @param obstacleType is the type of obstacles.
+         * @param numObstacle is the number of obstacles.
+         * @return the builder.
+         */
+        public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
+            return this;
+        }
+
+        /**
+         * Add a river in the world, only logs can pass through the river.
+         * 
+         * @param speed is the velocity of obstacles.
+         * @param obstacleType is the type of obstacles.
+         * @param numObstacle is the number of obstacles.
+         * @return the builder.
+         */
+        public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
+            return this;
+        }
+
+        /**
+         * @return the class builded.
+         */
+        public World build() {
+            return new WorldImpl(this.lanes);
+        }
+
+        /**
+         * 
+         * @param obstacleType
+         * @param numObstacle
+         * @return the obstacle set.
+         */
+        private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) { // 1 magic number
+            return IntStream.range(0, numObstacle)
+                            .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
+                            .collect(Collectors.toSet());
+        }
+
+    }
+
 
     /**
      * 
