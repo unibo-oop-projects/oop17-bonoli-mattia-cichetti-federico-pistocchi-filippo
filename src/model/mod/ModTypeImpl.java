@@ -3,6 +3,8 @@ package model.mod;
 /**
  * Enumeration of Mod types. Differences between Mod types will determine 
  * the code executed by the ModEngine when a Mod is activated.
+ * Adding mods in here is fairly easy. This enumeration should be intended
+ * as a declaration of all possible mods and their activation probability.
  */
 public enum ModTypeImpl implements ModType {
 
@@ -45,6 +47,7 @@ public enum ModTypeImpl implements ModType {
     */
    SUBTRACTLIFE;
 
+    /* All Mods visually look the same, so the LENGTH constant defines the square length */
     private static final int LENGTH = 1;
 
     @Override
