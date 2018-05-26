@@ -4,7 +4,8 @@ package model.mod;
  * Enumeration of Mod types. Differences between Mod types will determine 
  * the code executed by the ModEngine when a Mod is activated.
  * Adding mods in here is fairly easy. This enumeration should be intended
- * as a declaration of all possible mods and their activation probability.
+ * as a declaration of all possible mods in the game. ModEngine's code should be seen
+ * as their direct implementations.
  */
 public enum ModTypeImpl implements ModType {
 
