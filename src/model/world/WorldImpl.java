@@ -74,7 +74,6 @@ public final class WorldImpl implements World {
             return this;
         }
 
-        //mancano check per mumero di ostacoli.
         /**
          * Add a street in the world, only vehicles can pass through the street.
          * 
@@ -91,7 +90,6 @@ public final class WorldImpl implements World {
             return this;
         }
 
-        //mancano check per mumero di ostacoli.
         /**
          * Add a river in the world, only logs can pass through the river.
          * 
@@ -125,7 +123,7 @@ public final class WorldImpl implements World {
          * @param numObstacle
          * @return the obstacle set.
          */
-        private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) { // 1 magic number
+        private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
             return IntStream.range(0, numObstacle)
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
                             .collect(Collectors.toSet());
