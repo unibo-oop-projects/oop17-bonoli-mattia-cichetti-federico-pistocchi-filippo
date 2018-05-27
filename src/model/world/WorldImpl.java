@@ -132,6 +132,11 @@ public final class WorldImpl implements World {
         private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
             return IntStream.range(0, numObstacle)
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
+                            .peek(a -> {
+                                if (a.getType().getBaseType() == ObstacleBaseType.TURTLE) {
+                                    this.turtleReference.add(a);
+                                }
+                            })
                             .collect(Collectors.toSet());
         }
 
