@@ -13,6 +13,11 @@ public enum ObstacleBaseType {
     /**
      * LOG is the base type of obstacles moving in the river.
      */
-    LOG;
+    LOG,
+
+    /**
+     * TURTLE moves only in the river, turtles can go up and down in the water.
+     */
+    TURTLE;
 
 }

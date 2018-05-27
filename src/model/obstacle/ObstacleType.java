@@ -46,7 +46,17 @@ public enum ObstacleType {
     /**
      *
      */
-    SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4);
+    SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4),
+
+    /**
+     * 
+     */
+    TURTLE_SET_OF_2(60, 0, 100, ObstacleBaseType.TURTLE, 5),
+
+    /**
+     * 
+     */
+    TURTLE_SET_OF_3(90, 0, 100, ObstacleBaseType.TURTLE, 4);
 
     private final int width;
     private final int replaceConst;

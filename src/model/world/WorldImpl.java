@@ -1,6 +1,7 @@
 package model.world;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
@@ -18,6 +19,8 @@ import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
 import model.obstacle.ObstacleType;
+import model.turtle.TurtleManager;
+import model.turtle.TurtleManagerImpl;
 
 /**
  *
@@ -30,16 +33,18 @@ public final class WorldImpl implements World {
 
     private final List<Lane> lanes;
     private final List<Den> dens;
+    private final TurtleManager turtleManager;
 
     /**
      * 
      * @param lanes of the world.
      */
-    private WorldImpl(final List<Lane> lanes) {
+    private WorldImpl(final List<Lane> lanes, final Set<Obstacle> obstacleReferences) {
         this.lanes = lanes;
         this.dens = WorldImpl.DEN_CENTERS.stream()
                                          .map(p -> new DenImpl(p))
                                          .collect(Collectors.toList());
+        this.turtleManager = new TurtleManagerImpl(obstacleReferences);
     }
 
     /**
@@ -47,6 +52,7 @@ public final class WorldImpl implements World {
      */
     public static class Builder {
 
+        private final Set<Obstacle> turtleReference = new HashSet<>();
         private final List<Lane> lanes = new LinkedList<>();
 
         /**
@@ -91,7 +97,7 @@ public final class WorldImpl implements World {
         }
 
         /**
-         * Add a river in the world, only logs can pass through the river.
+         * Add a river with logs in the world.
          * 
          * @param speed is the velocity of obstacles.
          * @param obstacleType is the type of obstacles.
@@ -113,7 +119,7 @@ public final class WorldImpl implements World {
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
-                return new WorldImpl(this.lanes);
+                return new WorldImpl(this.lanes, this.turtleReference);
             }
         }
 
@@ -128,6 +134,7 @@ public final class WorldImpl implements World {
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
                             .collect(Collectors.toSet());
         }
+
     }
 
     /**
@@ -144,6 +151,11 @@ public final class WorldImpl implements World {
     @Override
     public List<Den> getDen() {
         return this.dens;
+    }
+
+    @Override
+    public TurtleManager geTurtleManager() {
+        return this.turtleManager;
     }
 
 }
