@@ -84,7 +84,7 @@ public final class WorldImpl implements World {
          * @return the builder.
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle >= obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
@@ -101,7 +101,7 @@ public final class WorldImpl implements World {
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle >= obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
@@ -131,7 +131,6 @@ public final class WorldImpl implements World {
                             .collect(Collectors.toSet());
         }
     }
-
 
     /**
      * 
