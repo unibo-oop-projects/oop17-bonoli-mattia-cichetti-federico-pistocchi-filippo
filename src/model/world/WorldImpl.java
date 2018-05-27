@@ -26,6 +26,7 @@ import model.obstacle.ObstacleType;
 public final class WorldImpl implements World {
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
+    private static final int NUMBER_OF_LANE = 12;
 
     private final List<Lane> lanes;
     private final List<Den> dens;
@@ -84,7 +85,7 @@ public final class WorldImpl implements World {
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
-                throw new UnsupportedOperationException();
+                throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
             return this;
@@ -101,22 +102,25 @@ public final class WorldImpl implements World {
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
-                throw new UnsupportedOperationException();
+                throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
             return this;
         }
 
         /**
-         * @return the class builded.
+         * @return the class World builded.
          */
-        //guardare se sono 12 e sono messe bene.
         public World build() {
-            return new WorldImpl(this.lanes);
+            if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
+                throw new UnsupportedOperationException();
+            } else {
+                return new WorldImpl(this.lanes);
+            }
         }
 
         /**
-         * 
+         * Creates an obstacle set with the following parameters.
          * @param obstacleType
          * @param numObstacle
          * @return the obstacle set.
