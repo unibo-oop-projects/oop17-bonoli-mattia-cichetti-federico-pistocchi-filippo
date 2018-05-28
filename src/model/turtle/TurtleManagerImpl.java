@@ -12,33 +12,32 @@ import model.obstacle.Obstacle;
 public class TurtleManagerImpl implements TurtleManager {
 
     private static final List<Pair<TurtleState, Integer>> MY_LEVELS = new LinkedList<>();
-    private static final int MILLS_UP = 4000;
-    private static final int MILLS_CLOSE_TO_GO_DOWN = 2000;
-    private static final int MILLS_DOWN = 2000;
+    private static final int MILLIS_UP = 4000;
+    private static final int MILLIS_CLOSE_TO_GO_DOWN = 2000;
+    private static final int MILLIS_DOWN = 2000;
 
     private boolean loop;
-    private final Set<Obstacle> turtleSet;
+    private final Set<Obstacle> turtleFlagged;
     private TurtleState turtleLevel;
 
     /**
      * 
-     * @param turtleSet the flag set.
+     * @param turtleFlagged the flag set.
      */
-    public TurtleManagerImpl(final Set<Obstacle> turtleSet) {
-        MY_LEVELS.add(new Pair<>(TurtleState.UP, MILLS_UP));
-        MY_LEVELS.add(new Pair<>(TurtleState.CLOSE_TO_GO_DOWN, MILLS_CLOSE_TO_GO_DOWN));
-        MY_LEVELS.add(new Pair<>(TurtleState.DOWN, MILLS_DOWN));
-
-        this.turtleLevel = TurtleState.UP;
-        this.turtleSet = turtleSet;
+    public TurtleManagerImpl(final Set<Obstacle> turtleFlagged) {
+        MY_LEVELS.add(new Pair<>(TurtleState.UP, MILLIS_UP));
+        MY_LEVELS.add(new Pair<>(TurtleState.CLOSE_TO_GO_DOWN, MILLIS_CLOSE_TO_GO_DOWN));
+        MY_LEVELS.add(new Pair<>(TurtleState.DOWN, MILLIS_DOWN));
+        this.turtleFlagged = turtleFlagged;
     }
 
     /**
      * 
      */
+    //come gestire obstacle che non sono turtle??
     @Override
     public TurtleState getTurtleState(final Obstacle obstacle) {
-        return this.turtleSet.contains(obstacle) ? this.turtleLevel : TurtleState.UP;
+        return this.turtleFlagged.contains(obstacle) ? this.turtleLevel : TurtleState.UP;
     }
 
     /**
@@ -59,7 +58,6 @@ public class TurtleManagerImpl implements TurtleManager {
                 this.turtleLevel = MY_LEVELS.get(i % 3).getX();
                 Thread.sleep(MY_LEVELS.get(i % 3).getY());
             } catch (InterruptedException e) {
-
             }
         }
     }

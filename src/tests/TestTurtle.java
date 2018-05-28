@@ -22,7 +22,7 @@ public class TestTurtle {
                 .addStreet(3, ObstacleType.RACE_CAR, 2)
                 .addStreet(3, ObstacleType.RACE_CAR, 2)
                 .addSafeLane()
-                .addRiver(3, ObstacleType.TURTLE_SET_OF_2, 2)
+                .addRiver(3, ObstacleType.TURTLE_SET_OF_2, 4)
                 .addRiver(3, ObstacleType.TURTLE_SET_OF_3, 2)
                 .addRiver(3, ObstacleType.BIG_LOG, 1)
                 .addRiver(3, ObstacleType.BIG_LOG, 1)
@@ -33,7 +33,7 @@ public class TestTurtle {
                 final JFrame jf = new JFrame();
                 final JButton button = new JButton("TARTE");
                 button.addActionListener(a -> {
-                    world.getLane().get(8).getObstacle().get().forEach(o -> System.out.println(world.geTurtleManager().getTurtleState(o)));
+                    world.getLane().get(7).getObstacle().get().forEach(o -> System.out.println(world.geTurtleManager().getTurtleState(o)));
                 });
                 jf.add(button);
                 jf.pack();
