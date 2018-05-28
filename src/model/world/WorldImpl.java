@@ -54,6 +54,7 @@ public final class WorldImpl implements World {
 
         private final Set<Obstacle> turtleReference = new HashSet<>();
         private final List<Lane> lanes = new LinkedList<>();
+        private boolean addTurtle;
 
         /**
          * Add a lane without obstacles in the world.
@@ -89,7 +90,7 @@ public final class WorldImpl implements World {
          * @return the builder.
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle >= obstacleType.getMaxPerLane()) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
@@ -105,7 +106,7 @@ public final class WorldImpl implements World {
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle >= obstacleType.getMaxPerLane()) {
+            if (obstacleType.getBaseType() == ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
@@ -130,11 +131,13 @@ public final class WorldImpl implements World {
          * @return the obstacle set.
          */
         private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
+            this.addTurtle = false;
             return IntStream.range(0, numObstacle)
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
-                            .peek(a -> {
-                                if (a.getType().getBaseType() == ObstacleBaseType.TURTLE) {
-                                    this.turtleReference.add(a);
+                            .peek(t -> {
+                                if (!this.addTurtle) {
+                                    this.turtleReference.add(t);
+                                    this.addTurtle = true;
                                 }
                             })
                             .collect(Collectors.toSet());
