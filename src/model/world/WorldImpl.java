@@ -45,6 +45,7 @@ public final class WorldImpl implements World {
                                          .map(p -> new DenImpl(p))
                                          .collect(Collectors.toList());
         this.turtleManager = new TurtleManagerImpl(obstacleReferences);
+        new Thread(this.turtleManager).start();
     }
 
     /**
