@@ -25,9 +25,9 @@ public class TurtleManagerImpl implements TurtleManager {
      * @param turtleSet the flag set.
      */
     public TurtleManagerImpl(final Set<Obstacle> turtleSet) {
-        MY_LEVELS.add(new Pair<TurtleState, Integer>(TurtleState.UP, MILLS_UP));
-        MY_LEVELS.add(new Pair<TurtleState, Integer>(TurtleState.CLOSE_TO_GO_DOWN, MILLS_CLOSE_TO_GO_DOWN));
-        MY_LEVELS.add(new Pair<TurtleState, Integer>(TurtleState.DOWN, MILLS_DOWN));
+        MY_LEVELS.add(new Pair<>(TurtleState.UP, MILLS_UP));
+        MY_LEVELS.add(new Pair<>(TurtleState.CLOSE_TO_GO_DOWN, MILLS_CLOSE_TO_GO_DOWN));
+        MY_LEVELS.add(new Pair<>(TurtleState.DOWN, MILLS_DOWN));
 
         this.turtleLevel = TurtleState.UP;
         this.turtleSet = turtleSet;
@@ -56,8 +56,8 @@ public class TurtleManagerImpl implements TurtleManager {
     public void run() {
         for (int i = 0; !this.loop; i++) {
             try {
-                Thread.sleep(MY_LEVELS.get(i % 3).getY());
                 this.turtleLevel = MY_LEVELS.get(i % 3).getX();
+                Thread.sleep(MY_LEVELS.get(i % 3).getY());
             } catch (InterruptedException e) {
 
             }
