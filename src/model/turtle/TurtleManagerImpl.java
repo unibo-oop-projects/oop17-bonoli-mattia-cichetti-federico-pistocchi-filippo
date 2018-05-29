@@ -34,10 +34,17 @@ public class TurtleManagerImpl implements TurtleManager {
     /**
      * 
      */
-    //come gestire obstacle che non sono turtle??
     @Override
-    public TurtleState getTurtleState(final Obstacle obstacle) {
-        return this.turtleFlagged.contains(obstacle) ? this.turtleLevel : TurtleState.UP;
+    public boolean isTurtleFlagged(final Obstacle obstacle) {
+        return this.turtleFlagged.contains(obstacle);
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public TurtleState getFlaggedTurtleState() {
+        return this.turtleLevel;
     }
 
     /**

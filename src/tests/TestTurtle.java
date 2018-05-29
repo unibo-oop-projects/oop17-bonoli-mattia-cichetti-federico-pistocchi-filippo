@@ -33,7 +33,7 @@ public class TestTurtle {
                 final JFrame jf = new JFrame();
                 final JButton button = new JButton("TARTE");
                 button.addActionListener(a -> {
-                    world.getLane().get(7).getObstacle().get().forEach(o -> System.out.println(world.geTurtleManager().getTurtleState(o)));
+//                    world.getLane().get(7).getObstacle().get().forEach(o -> System.out.println(world.geTurtleManager().getTurtleState(o)));
                 });
                 jf.add(button);
                 jf.pack();
