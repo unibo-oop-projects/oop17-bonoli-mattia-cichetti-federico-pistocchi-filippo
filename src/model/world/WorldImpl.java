@@ -25,7 +25,7 @@ import model.turtle.TurtleManagerImpl;
 /**
  *
  */
-public final class WorldImpl implements World {
+public final class WorldImpl implements World { //NOPMD
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
     private static final int NUMBER_OF_LANE = 12;
