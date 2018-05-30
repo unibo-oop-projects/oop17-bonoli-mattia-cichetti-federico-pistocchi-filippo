@@ -25,7 +25,6 @@ import model.turtle.TurtleManagerImpl;
 /**
  *
  */
-// mi ha fatto mettere final alla classe
 public final class WorldImpl implements World {
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
@@ -38,6 +37,7 @@ public final class WorldImpl implements World {
     /**
      * 
      * @param lanes of the world.
+     * @param obstacleReferences are the turtles that can go down.
      */
     private WorldImpl(final List<Lane> lanes, final Set<Obstacle> obstacleReferences) {
         this.lanes = lanes;
