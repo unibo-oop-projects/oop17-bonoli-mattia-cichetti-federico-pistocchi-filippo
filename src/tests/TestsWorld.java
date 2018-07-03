@@ -93,10 +93,8 @@ public class TestsWorld {
             .addRiver(4, ObstacleType.SMALL_LOG, 4)
             .addSafeLane()
             .build();
-            fail("Can't add more than 12 lane");
-        } catch (UnsupportedOperationException e) {
         } catch (Exception e) {
-            fail(TestsWorld.MESSAGE_EXEPTION);
+            fail("Can't add more than 12 lane");
         }
 
         // tests check errors of min and max number of lane
@@ -113,10 +111,8 @@ public class TestsWorld {
             .addRiver(4, ObstacleType.SMALL_LOG, 4)
             .addRiver(3, ObstacleType.BIG_LOG, 1)
             .build();
-            fail("Can't add less than 12 lane");
-        } catch (UnsupportedOperationException e) {
         } catch (Exception e) {
-            fail(TestsWorld.MESSAGE_EXEPTION);
+            fail("Can't add less than 12 lane");
         }
 
         // tests check errors of obstacles insertion
@@ -124,30 +120,24 @@ public class TestsWorld {
             new WorldImpl.Builder().addSafeLane()
             .addRiver(1, ObstacleType.PURPLE_CAR, 1)
             .build();
-            fail("Can't add vehicles in the river");
-        } catch (IllegalArgumentException e) {
         } catch (Exception e) {
-            fail(TestsWorld.MESSAGE_EXEPTION);
+            fail("Can't add vehicles in the river");
         }
 
         try {
             new WorldImpl.Builder().addSafeLane()
             .addStreet(1, ObstacleType.BIG_LOG, 1)
             .build();
-            fail("Can't add logs in the street");
-        } catch (IllegalArgumentException e) {
         } catch (Exception e) {
-            fail(TestsWorld.MESSAGE_EXEPTION);
+            fail("Can't add logs in the street");
         }
 
         try {
             new WorldImpl.Builder().addSafeLane()
             .addRiver(1, ObstacleType.BIG_LOG, ObstacleType.BIG_LOG.getMaxPerLane() + 1)
             .build();
-            fail("Obstacle overflow");
-        } catch (IllegalArgumentException e) {
         } catch (Exception e) {
-            fail(TestsWorld.MESSAGE_EXEPTION);
+            fail("Obstacle overflow");
         }
 
     }
