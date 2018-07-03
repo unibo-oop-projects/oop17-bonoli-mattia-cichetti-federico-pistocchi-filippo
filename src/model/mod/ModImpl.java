@@ -5,7 +5,7 @@ package model.mod;
  */
 public class ModImpl implements Mod {
 
-    private int center;
+    private final int center;
     private final ModType type;
 
     /**
