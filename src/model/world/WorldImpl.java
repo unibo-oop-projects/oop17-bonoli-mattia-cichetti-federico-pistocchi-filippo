@@ -22,8 +22,11 @@ import model.obstacle.ObstacleType;
 /**
  *
  */
-// mi ha fatto mettere final alla classe
-public final class WorldImpl implements World {
+public final class WorldImpl implements World { //NOPMD
+
+    /* Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
+     * This is not correct because there's a public constructor so class can be instantiated.
+     */
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
     private static final int NUMBER_OF_LANE = 12;

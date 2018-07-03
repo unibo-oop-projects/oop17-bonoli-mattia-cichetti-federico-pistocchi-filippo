@@ -20,7 +20,6 @@ import model.world.WorldImpl;
  */
 public class TestsWorld {
 
-    private static final String MESSAGE_EXEPTION = "Wrong exception";
     private static final String MESSAGE_SAME = "Should be the same";
     private static final String MESSAGE_TRUE = "Should be the true";
     private static final String MESSAGE_FALSE = "Should be the false";
