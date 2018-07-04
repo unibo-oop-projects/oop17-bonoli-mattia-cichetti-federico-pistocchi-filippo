@@ -14,6 +14,7 @@ import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
@@ -43,10 +44,10 @@ public class FroggerGUI extends Application {
     @Override
     public final void start(final Stage stage) throws Exception {
         //VBox outer is the root (may replace this with other layouts later on)
-        VBox outer = new VBox(20);
+        VBox outer = new VBox(10);
         outer.setAlignment(Pos.CENTER);
         outer.setPadding(new Insets(10, 25, 25, 25));
-        Scene scene = new Scene(outer, 300, 300);
+        Scene scene = new Scene(outer, 500, 400);
 
         //timer is in an HBox right on the top
         HBox timerLine = new HBox();
@@ -63,7 +64,7 @@ public class FroggerGUI extends Application {
 
         VBox game = new VBox(2);
         game.setAlignment(Pos.CENTER);
-        IntStream.range(0, LANE_NUM).mapToObj(i -> new Rectangle(250, 30, Color.AQUAMARINE))
+        IntStream.range(0, LANE_NUM).mapToObj(i -> new Rectangle(250, 40, Color.AQUAMARINE))
                                                     .forEach(b -> {
                                                             game.getChildren().add(b);
                                                             b.widthProperty().bind(scene.widthProperty());
@@ -96,6 +97,8 @@ public class FroggerGUI extends Application {
         outer.getChildren().add(timerLine);
         outer.getChildren().add(game);
         outer.getChildren().add(bottomLine);
+
+        VBox.setVgrow(game, Priority.ALWAYS);
 
         stage.setTitle("FXML Login");
         stage.setScene(scene);
