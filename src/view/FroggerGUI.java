@@ -7,20 +7,16 @@ import java.util.stream.IntStream;
 import javafx.application.Application;
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.geometry.Insets;
-import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
-import javafx.scene.canvas.Canvas;
 import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
@@ -76,19 +72,22 @@ public class FroggerGUI extends Application {
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
 
-        /*
-         * NOTE: THE CENTRAL PART OF THE VIEW MIGHT BE A LISTVIEW NODE, WITH A "LANE" OBJECT PASSED TO THE 
-         * CELLFACTORY. THE LANE CLASS IS BASICALLY A STACK PANE WITH A BACKGROUND IMAGE AND ALL OTHER ELEMENTS RENDERED
-         * ON TOP OF EACH OTHER. THIS MIGHT BE TESTED (FROM 15/07 THO, I'M GOING TO BED NOW)
-         * IT'S 15/07 NOW (and I've made progress)
-         */
-        //Create the ListView of #StackPanes List "lanes"
+        //#Instantiate the list of #StackPanes "lanes" to simulate lanes (will be changed asap)
         lanes = IntStream.range(0, LANE_NUM).mapToObj(i -> new StackPane()).collect(Collectors.toList());
-        ListView<StackPane> viewStack = new ListView<>(FXCollections.observableArrayList(lanes));
-        viewStack.setOrientation(Orientation.VERTICAL);
-        viewStack.setCellFactory(new LaneCellFactory());
-
-        //as of 15/07 there is a bug that adds more lanes as the window gets bigger.
+        //viewStack contains all the lanes
+        VBox viewStack = new VBox();
+        lanes.forEach(l -> {
+            //Phony properties for each lane(#StackPane) are set here.
+            //A lane (#StackPane) just contains a resizable rectangle for now.
+            Rectangle r = new Rectangle();
+            r.setFill(Color.AQUAMARINE);
+            r.heightProperty().bind(viewStack.heightProperty().divide(LANE_NUM));
+            r.widthProperty().bind(viewStack.widthProperty());
+            //The rectangle is added to the StackPane (lane) and so are all the objects to be rendered.
+            l.getChildren().add(r);
+            //Finally, the StackPane is added to the ViewStack.
+            viewStack.getChildren().add(l);
+        });
 
         //The following are the elements in the bottom corners of the window.
         //The first component is a GridPane which shows the current score.
@@ -142,6 +141,12 @@ public class FroggerGUI extends Application {
         outer.getChildren().add(scoreGrid);
         outer.getChildren().add(lives);
         outer.getChildren().add(viewStack);
+
+        //This code forces the stage to keep its aspect ratio.
+        //THIS IS NOT OPTIMAL AND STILL HAS A FEW VISUAL GLITCHES.
+        //IT'S ALSO QUITE HEAVY ON PERFORMANCE APPARENTLY?
+        stage.minWidthProperty().bind(scene.heightProperty().divide(2).multiply(3));
+        stage.minHeightProperty().bind(scene.widthProperty().divide(3).multiply(2));
 
         stage.setTitle("FXML Login");
         stage.setScene(scene);
