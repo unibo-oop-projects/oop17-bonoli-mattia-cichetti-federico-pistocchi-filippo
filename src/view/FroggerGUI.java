@@ -29,15 +29,21 @@ import javafx.scene.shape.Rectangle;
 public class FroggerGUI extends Application {
 
     //Static constants
-    private static final int LANE_NUM = 6;
+    private static final String STAGE_NAME = "Frogger";
+    private static final int LANE_NUM = 12;
     private static final double RATIO = 10;
     private static final double SCENE_HEIGHT = 600;
-    private static final double SCENE_WIDTH = 400;
+    private static final double SCENE_WIDTH = 450;
     private static final double CORNER_OFFSET = 3.0;
+    private static final double LIVES_OFFSET = 5.0;
+    private static final double LIVES_DIMENSION = 20.0;
+    private static final double INSETS_TOP = 15;
+    private static final double BASE_INSET = 25;
     private static final int TIME = 15;
-    private static final int TOTAL_SCORE = 200;
     //Property for the timer component
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
+    //Phony score
+    private static final int SCORE = 0;
     //Global variables
     private int liveNum = 3;
     private List<StackPane> lanes;
@@ -62,6 +68,8 @@ public class FroggerGUI extends Application {
         //to dynamically set some of the properties
         Scene scene = new Scene(outer, SCENE_HEIGHT, SCENE_WIDTH);
 
+        /*TOP*/
+
         //A Grid that must be shown in the top-right corner of the window
         GridPane timeGrid = new GridPane();
         timeGrid.setHgap(10);
@@ -71,6 +79,8 @@ public class FroggerGUI extends Application {
         Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
+
+        /*MID*/
 
         //#Instantiate the list of #StackPanes "lanes" to simulate lanes (will be changed asap)
         lanes = IntStream.range(0, LANE_NUM).mapToObj(i -> new StackPane()).collect(Collectors.toList());
@@ -89,6 +99,15 @@ public class FroggerGUI extends Application {
             viewStack.getChildren().add(l);
         });
 
+        //Phony way of putting the frog in the first lane
+        Rectangle frog = new Rectangle();
+        frog.heightProperty().bind(viewStack.heightProperty().divide(LANE_NUM).subtract(10));
+        frog.widthProperty().bind(frog.heightProperty());
+        frog.setFill(Color.GREENYELLOW);
+        lanes.get(LANE_NUM - 1).getChildren().add(new StackPane(frog, new Label("Frog")));
+
+        /*BOTTOM*/
+
         //The following are the elements in the bottom corners of the window.
         //The first component is a GridPane which shows the current score.
         //This will be updated every time the frog progresses forward or does something that involves score changes.
@@ -97,7 +116,7 @@ public class FroggerGUI extends Application {
         scoreGrid.setAlignment(Pos.BOTTOM_LEFT);
         scoreGrid.setHgap(10);
         Label score = new Label();
-        score.setText(Integer.toString(TOTAL_SCORE));
+        score.setText(Integer.toString(SCORE));
         Text pointText = new Text("Score");
         scoreGrid.add(pointText, 0, 0);
         scoreGrid.add(score, 1, 0);
@@ -106,18 +125,20 @@ public class FroggerGUI extends Application {
         //This will be updated when a life is lost or gained.
         //This component will be anchored in the bottom-right corner.
         GridPane lives = new GridPane();
-        lives.setHgap(5);
+        lives.setHgap(LIVES_OFFSET);
         lives.setAlignment(Pos.BOTTOM_RIGHT);
         HBox livingRepr = new HBox(10);
         //#Currently using rectangles to represent lives. Will be modified in the future.
-        IntStream.range(0, liveNum).mapToObj(i -> new Rectangle(20, 20, Color.DARKGREEN))
+        IntStream.range(0, liveNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
                                                     .forEach(b -> livingRepr.getChildren().add(b));
         Text livesText = new Text("Lives");
         lives.add(livesText, 0, 0);
         lives.add(livingRepr, 1, 0);
 
+        /*GENERAL*/
+
         //defining the properties of the outer AnchorPane
-        outer.setPadding(new Insets(10, 25, 25, 25));
+        outer.setPadding(new Insets(INSETS_TOP, BASE_INSET, BASE_INSET, BASE_INSET));
         //The timeGrid is anchored on the top right with a static offset
         outer.setTopAnchor(timeGrid, CORNER_OFFSET);
         outer.setRightAnchor(timeGrid, CORNER_OFFSET);
@@ -143,12 +164,12 @@ public class FroggerGUI extends Application {
         outer.getChildren().add(viewStack);
 
         //This code forces the stage to keep its aspect ratio.
-        //THIS IS NOT OPTIMAL AND STILL HAS A FEW VISUAL GLITCHES.
-        //IT'S ALSO QUITE HEAVY ON PERFORMANCE APPARENTLY?
-        stage.minWidthProperty().bind(scene.heightProperty().divide(2).multiply(3));
-        stage.minHeightProperty().bind(scene.widthProperty().divide(3).multiply(2));
+        stage.minWidthProperty().bind(scene.heightProperty().divide(4).multiply(3));
+        stage.maxHeightProperty().bind(stage.minWidthProperty());
+        stage.minHeightProperty().bind(scene.widthProperty().divide(3).multiply(4));
+        stage.maxHeightProperty().bind(stage.minHeightProperty());
 
-        stage.setTitle("FXML Login");
+        stage.setTitle(STAGE_NAME);
         stage.setScene(scene);
         stage.show();
 
