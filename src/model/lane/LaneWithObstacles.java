@@ -13,7 +13,7 @@ import model.obstacle.Obstacle;
 public class LaneWithObstacles extends AbstractLaneWithMod {
 
     private final Set<Obstacle> obstacleSet;
-    private final int speed;
+    private int speed;
     private final LaneType type;
 
     /**
@@ -51,6 +51,13 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
     @Override
     public Optional<Set<Obstacle>> getObstacle() {
         return Optional.of(new HashSet<>(this.obstacleSet));
+    }
+
+    /**
+     * @param value that multiply speed.
+     */
+    public void applySpeedModifier(final double value) {
+        this.speed = (int) (this.speed * value);
     }
 
 }
