@@ -164,6 +164,7 @@ public class GameView extends Application {
         outer.getChildren().add(viewStack);
 
         //This code forces the stage to keep its aspect ratio.
+        //There are still some glitches.
         stage.minWidthProperty().bind(scene.heightProperty().divide(4).multiply(3));
         stage.maxHeightProperty().bind(stage.minWidthProperty());
         stage.minHeightProperty().bind(scene.widthProperty().divide(3).multiply(4));
