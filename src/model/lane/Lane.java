@@ -47,9 +47,14 @@ public interface Lane {
     void detachMod(Mod mod);
 
     /**
-     * Multiply the speed of the lane with the given value.
-     * @param value that multiplies the speed of the lane.
+     * @return the speed of obstacles in the lane. 
      */
-    void applySpeedModifier(double value);
+    int getSpeed();
+
+    /**
+     * Sets the speed of obstacles in the lane.
+     * @param speed is the new speed.
+     */
+    void setSpeed(int speed);
 
 }

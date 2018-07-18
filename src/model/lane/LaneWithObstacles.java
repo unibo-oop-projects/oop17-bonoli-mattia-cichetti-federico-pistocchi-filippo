@@ -54,10 +54,19 @@ public class LaneWithObstacles extends AbstractLaneWithMod {
     }
 
     /**
-     * @param value that multiply speed.
+     * 
      */
-    public void applySpeedModifier(final double value) {
-        this.speed = (int) (this.speed * value);
+    @Override
+    public int getSpeed() {
+        return this.speed;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void setSpeed(final int speed) {
+        this.speed = speed;
     }
 
 }
