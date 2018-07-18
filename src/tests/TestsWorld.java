@@ -47,34 +47,32 @@ public class TestsWorld {
                                                    .addRiver(4, ObstacleType.SMALL_LOG, 4)
                                                    .build();
 
-//        // tests for correct lane type
-//        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().size(), TestsWorld.NUMBER_OF_LANE);
-//        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(0).getType(), LaneType.SAFE);
-//        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(1).getType(), LaneType.STREET);
-//        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SIXTH_LANE).getType(), LaneType.SAFE);
-//        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SENVENTH_LANE).getType(), LaneType.RIVER);
-//
-//        // tests for correct obstacle set
-//        assertFalse(TestsWorld.MESSAGE_FALSE, world.getLane().get(0).getObstacle().isPresent());
-//        assertTrue(TestsWorld.MESSAGE_TRUE, world.getLane().get(1).getObstacle().isPresent());
-//        assertFalse(TestsWorld.MESSAGE_FALSE, world.getLane().get(TestsWorld.SIXTH_LANE).getObstacle().isPresent());
-//
-//      // tests for correct obstacles position
-//        final Set<Integer> obstacleSet1 = world.getLane().get(1).getObstacle().get().stream()
-//                                                                             .map(a -> a.getCenter())
-//                                                                             .collect(Collectors.toSet());
-//
-//        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 0 * ObstacleType.PURPLE_CAR.getWidth() + 0 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-//        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 1 * ObstacleType.PURPLE_CAR.getWidth() + 1 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-//        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 2 * ObstacleType.PURPLE_CAR.getWidth() + 2 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-//        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 3 * ObstacleType.PURPLE_CAR.getWidth() + 3 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-//
-//        final Set<Integer> obstacleSet2 = world.getLane().get(2).getObstacle().get().stream()
-//                .map(a -> a.getCenter())
-//                .collect(Collectors.toSet());
-//
-//        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 0 * ObstacleType.RACE_CAR.getWidth() + 0 * ObstacleType.RACE_CAR.getDistance() + 1));
-//        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 1 * ObstacleType.RACE_CAR.getWidth() + 1 * ObstacleType.RACE_CAR.getDistance() + 1));
+        // tests for correct lane type
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().size(), TestsWorld.NUMBER_OF_LANE);
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(0).getLaneType(), LaneType.SAFE);
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(1).getLaneType(), LaneType.STREET);
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SIXTH_LANE).getLaneType(), LaneType.SAFE);
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SENVENTH_LANE).getLaneType(), LaneType.RIVER);
+
+        // tests for correct obstacle set
+        assertFalse(TestsWorld.MESSAGE_FALSE, world.getLane().get(0).getObstacle().isPresent());
+        assertTrue(TestsWorld.MESSAGE_TRUE, world.getLane().get(1).getObstacle().isPresent());
+        assertFalse(TestsWorld.MESSAGE_FALSE, world.getLane().get(TestsWorld.SIXTH_LANE).getObstacle().isPresent());
+
+      // tests for correct obstacles position
+        final Set<Double> obstacleSet1 = world.getLane().get(1).getObstacle().get().stream()
+                                                                             .collect(Collectors.toSet());
+
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 0 * ObstacleType.PURPLE_CAR.getWidth() + 0 * ObstacleType.PURPLE_CAR.getDistance() + 1));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 1 * ObstacleType.PURPLE_CAR.getWidth() + 1 * ObstacleType.PURPLE_CAR.getDistance() + 1));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 2 * ObstacleType.PURPLE_CAR.getWidth() + 2 * ObstacleType.PURPLE_CAR.getDistance() + 1));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 3 * ObstacleType.PURPLE_CAR.getWidth() + 3 * ObstacleType.PURPLE_CAR.getDistance() + 1));
+
+        final Set<Double> obstacleSet2 = world.getLane().get(2).getObstacle().get().stream()
+                .collect(Collectors.toSet());
+
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 0 * ObstacleType.RACE_CAR.getWidth() + 0 * ObstacleType.RACE_CAR.getDistance() + 1));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 1 * ObstacleType.RACE_CAR.getWidth() + 1 * ObstacleType.RACE_CAR.getDistance() + 1));
 
         // tests check errors of min and max number of lane
         try {
@@ -92,8 +90,9 @@ public class TestsWorld {
             .addRiver(4, ObstacleType.SMALL_LOG, 4)
             .addSafeLane()
             .build();
-        } catch (Exception e) {
             fail("Can't add more than 12 lane");
+        } catch (Exception e) {
+
         }
 
         // tests check errors of min and max number of lane
@@ -110,8 +109,9 @@ public class TestsWorld {
             .addRiver(4, ObstacleType.SMALL_LOG, 4)
             .addRiver(3, ObstacleType.BIG_LOG, 1)
             .build();
-        } catch (Exception e) {
             fail("Can't add less than 12 lane");
+        } catch (Exception e) {
+
         }
 
         // tests check errors of obstacles insertion
@@ -119,24 +119,27 @@ public class TestsWorld {
             new WorldImpl.Builder().addSafeLane()
             .addRiver(1, ObstacleType.PURPLE_CAR, 1)
             .build();
-        } catch (Exception e) {
             fail("Can't add vehicles in the river");
+        } catch (Exception e) {
+
         }
 
         try {
             new WorldImpl.Builder().addSafeLane()
             .addStreet(1, ObstacleType.BIG_LOG, 1)
             .build();
-        } catch (Exception e) {
             fail("Can't add logs in the street");
+        } catch (Exception e) {
+
         }
 
         try {
             new WorldImpl.Builder().addSafeLane()
             .addRiver(1, ObstacleType.BIG_LOG, ObstacleType.BIG_LOG.getMaxPerLane() + 1)
             .build();
-        } catch (Exception e) {
             fail("Obstacle overflow");
+        } catch (Exception e) {
+
         }
 
     }
