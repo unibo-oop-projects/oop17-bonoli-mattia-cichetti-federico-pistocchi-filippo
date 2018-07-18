@@ -1,22 +1,20 @@
 package model.world;
 
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import model.den.Den;
 import model.den.DenImpl;
-import model.lane.AbstractLaneWithMod;
+import model.lane.AbstractLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
-import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
-import model.obstacle.ObstacleImpl;
 import model.obstacle.ObstacleType;
 
 /**
@@ -57,7 +55,17 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addSafeLane() {
-            this.lanes.add(new AbstractLaneWithMod() {
+            this.lanes.add(new AbstractLane(LaneType.SAFE) {
+
+                @Override
+                public void setSpeed(final int speed) {
+
+                }
+
+                @Override
+                public double getSpeed() {
+                    return 0;
+                }
 
                 @Override
                 public void update() {
@@ -65,12 +73,12 @@ public final class WorldImpl implements World { //NOPMD
                 }
 
                 @Override
-                public LaneType getType() {
-                    return LaneType.SAFE;
+                public Optional<ObstacleType> getObstacleType() {
+                    return Optional.empty();
                 }
 
                 @Override
-                public Optional<Set<Obstacle>> getObstacle() {
+                public Optional<Set<Double>> getObstacle() {
                     return Optional.empty();
                 }
             });
@@ -89,7 +97,7 @@ public final class WorldImpl implements World { //NOPMD
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
+            this.lanes.add(new LaneWithObstacles(obstacleType, this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
             return this;
         }
 
@@ -105,7 +113,7 @@ public final class WorldImpl implements World { //NOPMD
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
+            this.lanes.add(new LaneWithObstacles(obstacleType, this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
             return this;
         }
 
@@ -126,10 +134,16 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle
          * @return the obstacle set.
          */
-        private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
-            return IntStream.range(0, numObstacle)
-                            .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
-                            .collect(Collectors.toSet());
+        private Set<Double> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
+            final Set<Double> set = new HashSet<>();
+            for (int i = 0; i < numObstacle; i++) {
+                set.add(obstacleType.getWidth() / 2 + i * obstacleType.getWidth() + i * obstacleType.getDistance() + 1);
+            }
+
+            return set;
+//            return IntStream.range(0, numObstacle)
+//                            .map(a -> obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1)
+//                            .collect(Collectors.toSet());
         }
     }
 

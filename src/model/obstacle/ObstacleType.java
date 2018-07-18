@@ -48,13 +48,13 @@ public enum ObstacleType {
      */
     SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4);
 
-    private final int width;
-    private final int replaceConst;
-    private final int distance;
+    private final double width;
+    private final double replaceConst;
+    private final double distance;
     private final ObstacleBaseType baseType;
     private final int maxPerLane;
 
-    ObstacleType(final int width, final int replaceConst, final int distance, final ObstacleBaseType baseType, final int maxPerLane) {
+    ObstacleType(final double width, final double replaceConst, final double distance, final ObstacleBaseType baseType, final int maxPerLane) {
         this.width = width;
         this.replaceConst = replaceConst;
         this.distance = distance;
@@ -65,7 +65,7 @@ public enum ObstacleType {
     /**
      * @return the width of the obstacle.
      */
-    public int getWidth() {
+    public double getWidth() {
         return this.width;
     }
 
@@ -73,7 +73,7 @@ public enum ObstacleType {
      *
      * @return the constant to replace the object at the beginning of the lane when it goes out.
      */
-    public int getReplaceConst() {
+    public double getReplaceConst() {
         return this.replaceConst;
     }
 
@@ -81,7 +81,7 @@ public enum ObstacleType {
      *
      * @return the distance the distance with obstacles of the same type.
      */
-    public int getDistance() {
+    public double getDistance() {
         return this.distance;
     }
 

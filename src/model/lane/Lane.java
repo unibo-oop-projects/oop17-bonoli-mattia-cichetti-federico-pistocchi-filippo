@@ -4,7 +4,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.mod.Mod;
-import model.obstacle.Obstacle;
+import model.obstacle.ObstacleType;
 
 /**
  * Lane interface represents the concept of a lane in the game world.
@@ -22,12 +22,18 @@ public interface Lane {
     /**
      * @return The type of the lane.
      */
-    LaneType getType();
+    LaneType getLaneType();
+
+    /**
+     * 
+     * @return the type of obstacles in the lane.
+     */
+    Optional<ObstacleType> getObstacleType();
 
     /**
      * @return the set of obstacles present in the lane.
      */
-    Optional<Set<Obstacle>> getObstacle();  // potrei mettere optional
+    Optional<Set<Double>> getObstacle();
 
     /**
      * @return a set containing the mods that are present the lane.
@@ -49,7 +55,7 @@ public interface Lane {
     /**
      * @return the speed of obstacles in the lane. 
      */
-    int getSpeed();
+    double getSpeed();
 
     /**
      * Sets the speed of obstacles in the lane.
