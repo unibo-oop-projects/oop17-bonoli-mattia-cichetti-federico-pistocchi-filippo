@@ -11,27 +11,30 @@ import javafx.scene.layout.StackPane;
  */
 public class LaneViewImpl implements LaneView {
 
+    private final StackPane background;
     private final StackPane stack;
-    private final ImageView bg;
+    private final double elementWidth;
 
     /**
      * The constructor for the visual lane. By default a lane is a StackPane with a background image.
      * @param bg The background image for the lane.
+     * @param width The width of the obstacles in this lane.
      */
-    public LaneViewImpl(final ImageView bg) {
+    public LaneViewImpl(final ImageView bg, final Double width) {
+        this.elementWidth = width;
+        background = new StackPane(bg);
+        bg.fitHeightProperty().bind(background.heightProperty());
+        bg.fitWidthProperty().bind(background.widthProperty());
         stack = new StackPane();
-        this.bg = bg;
+        background.getChildren().add(stack);
     }
 
     /**
      * The prepare method is void and is called every time something needs to be drawn. It clears the 
-     * list of stack's children and adds the background. 
+     * list of stack's children
      */
     private void prepare() {
         stack.getChildren().clear();
-        stack.getChildren().add(bg);
-        bg.setFitHeight(stack.getHeight());
-        bg.setFitWidth(stack.getWidth());
     }
 
     /**
