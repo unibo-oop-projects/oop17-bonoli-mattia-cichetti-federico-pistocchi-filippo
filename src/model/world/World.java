@@ -16,7 +16,6 @@ public interface World {
      */
     int NUMBER_OF_LANE = 12;
 
-
     /**
      * The right limit of the field.
      */

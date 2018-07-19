@@ -5,6 +5,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import model.obstacle.ObstacleType;
+import model.world.World;
 
 /**
  * This class is a specialization of class AbstractLaneWithMod.
@@ -35,7 +36,15 @@ public class LaneWithObstacles extends AbstractLane {
      */
     @Override
     public void update() {
-        this.obstacleSet.forEach(o -> o += this.speed);
+        this.obstacleSet.forEach(o -> {
+            if (o > (World.RIGHT_LIMIT + this.obstacleType.getWidth() / 2 + this.obstacleType.getReplaceConst()) && speed > 0) {
+                o = World.LEFT_LIMIT - this.obstacleType.getWidth() / 2;
+            } else if (o < (World.LEFT_LIMIT - this.obstacleType.getWidth() / 2 - this.obstacleType.getReplaceConst()) && speed < 0) {
+                o = World.RIGHT_LIMIT + this.obstacleType.getWidth() / 2;
+            } else {
+                o += speed;
+            }
+        });
     }
 
     /**
