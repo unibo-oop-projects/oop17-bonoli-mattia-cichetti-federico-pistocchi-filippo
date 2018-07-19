@@ -139,11 +139,7 @@ public final class WorldImpl implements World { //NOPMD
             for (int i = 0; i < numObstacle; i++) {
                 set.add(obstacleType.getWidth() / 2 + i * obstacleType.getWidth() + i * obstacleType.getDistance() + 1);
             }
-
             return set;
-//            return IntStream.range(0, numObstacle)
-//                            .map(a -> obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1)
-//                            .collect(Collectors.toSet());
         }
     }
 
