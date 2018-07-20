@@ -33,6 +33,9 @@ public enum TranslationToFile {
      * Request for the water image.
      */
     WATER("img/textures/waterlane.png");
+    
+    //MOD is missing
+    //All ObstacleTypes are missing
 
     private final String path;
 
