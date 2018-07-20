@@ -55,4 +55,9 @@ public class LaneViewImpl implements LaneView {
         //TODO
     }
 
+    @Override
+    public StackPane getLane() {
+        return this.background;
+    }
+
 }

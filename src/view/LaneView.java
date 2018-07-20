@@ -2,6 +2,8 @@ package view;
 
 import java.util.List;
 
+import javafx.scene.layout.StackPane;
+
 /**
  * LaneView is the graphical representation of a lane. Obstacles (and optionally the Frog) are drawn
  * upon each lane and updated constantly through the GameLoop.
@@ -21,6 +23,12 @@ public interface LaneView {
      * @param position The current position of the frog in the lane.
      */
     void drawFrog(Double position);
+    
+    /**
+     * Gets the StackPane that represents the lane so that it is easily usable in a complete view.
+     * @return lane The StackPane with all the lane elements.
+     */
+    StackPane getLane();
 
     //create interface moddedLaneView to handle mods? Impl impements both of them?
 }

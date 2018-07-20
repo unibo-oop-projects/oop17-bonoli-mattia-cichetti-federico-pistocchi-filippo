@@ -1,5 +1,9 @@
 package view;
 
+import static view.TranslationToFile.*;
+
+import java.io.FileNotFoundException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -12,10 +16,11 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.StackPane;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
@@ -46,7 +51,7 @@ public class GameView extends Application {
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
     private int liveNum = 3;
-    private List<StackPane> lanes;
+    private List<LaneView> lanes;
 
     /**
      * Simply starts the application. To be deleted when all references will be properly set.
@@ -82,7 +87,18 @@ public class GameView extends Application {
 
         /*MID*/
 
-        //#Instantiate the list of #StackPanes "lanes" to simulate lanes (will be changed asap)
+        //12 lanes + 1 last lane of dens
+        VBox viewStack = new VBox();
+        lanes = new ArrayList<>();
+        addLane(LANE_END, viewStack);
+        IntStream.range(1, LANE_NUM / 2).peek(i -> addLane(WATER, viewStack));
+        addLane(LANE_MID, viewStack);
+        IntStream.range((LANE_NUM / 2) + 1, LANE_NUM).peek(i -> addLane(STREET, viewStack));
+        addLane(LANE_FIRST, viewStack);
+
+        viewStack.getChildren().addAll(lanes.stream().map(LaneView::getLane).collect(Collectors.toList()));
+
+        /*//#Instantiate the list of #StackPanes "lanes" to simulate lanes (will be changed asap)
         lanes = IntStream.range(0, LANE_NUM).mapToObj(i -> new StackPane()).collect(Collectors.toList());
         //viewStack contains all the lanes
         VBox viewStack = new VBox();
@@ -97,14 +113,14 @@ public class GameView extends Application {
             l.getChildren().add(r);
             //Finally, the StackPane is added to the ViewStack.
             viewStack.getChildren().add(l);
-        });
+        });*/
 
-        //Phony way of putting the frog in the first lane
+        /*//Phony way of putting the frog in the first lane
         Rectangle frog = new Rectangle();
         frog.heightProperty().bind(viewStack.heightProperty().divide(LANE_NUM).subtract(10));
         frog.widthProperty().bind(frog.heightProperty());
         frog.setFill(Color.GREENYELLOW);
-        lanes.get(LANE_NUM - 1).getChildren().add(new StackPane(frog, new Label("Frog")));
+        lanes.get(LANE_NUM - 1).getChildren().add(new StackPane(frog, new Label("Frog")));*/
 
         /*BOTTOM*/
 
@@ -130,7 +146,7 @@ public class GameView extends Application {
         HBox livingRepr = new HBox(10);
         //#Currently using rectangles to represent lives. Will be modified in the future.
         IntStream.range(0, liveNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
-                                                    .forEach(b -> livingRepr.getChildren().add(b));
+                                   .forEach(b -> livingRepr.getChildren().add(b));
         Text livesText = new Text("Lives");
         lives.add(livesText, 0, 0);
         lives.add(livingRepr, 1, 0);
@@ -177,5 +193,15 @@ public class GameView extends Application {
         //update method needs to update counter, score and element positions -> list<Rectangle> --> foreach 
         //rectangle, get lane[index of rectangle].get obstacles. get positions + smth
         //smth is needed to make the got positions worthwhile
+    }
+
+    private void addLane(final TranslationToFile t, final Pane p) {
+        try {
+            lanes.add(new LaneViewImpl(new ImageView(
+                    EntityVisualLoader.getVisualLoader().getResource(t)), 
+                    p.getWidth()));
+        } catch (FileNotFoundException e) {
+            System.out.println("Errore di caricamento immagine: " + t.getUrl());
+        }
     }
 }
