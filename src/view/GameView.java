@@ -5,7 +5,6 @@ import static view.TranslationToFile.*;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import javafx.application.Application;
@@ -43,7 +42,7 @@ public class GameView extends Application {
     private static final double INSETS_TOP = 15;
     private static final double BASE_INSET = 25;
     //Temporary constants
-    private static final int LANE_NUM = 12;
+    private static final int LANE_NUM = 13;
     private static final double RATIO = 10;
     private static final int TIME = 15;
     private static final int SCORE = 0;
@@ -87,33 +86,24 @@ public class GameView extends Application {
 
         /*MID*/
 
-        //12 lanes + 1 last lane of dens
+        //A VBox is used to keep all lanes.
         VBox viewStack = new VBox();
+        //Instantiate LANE_NUM lanes + 1 last lane of dens.
         lanes = new ArrayList<>();
-        addLane(LANE_END, viewStack);
-        IntStream.range(1, LANE_NUM / 2).peek(i -> addLane(WATER, viewStack));
-        addLane(LANE_MID, viewStack);
-        IntStream.range((LANE_NUM / 2) + 1, LANE_NUM).peek(i -> addLane(STREET, viewStack));
-        addLane(LANE_FIRST, viewStack);
-
-        viewStack.getChildren().addAll(lanes.stream().map(LaneView::getLane).collect(Collectors.toList()));
-
-        /*//#Instantiate the list of #StackPanes "lanes" to simulate lanes (will be changed asap)
-        lanes = IntStream.range(0, LANE_NUM).mapToObj(i -> new StackPane()).collect(Collectors.toList());
-        //viewStack contains all the lanes
-        VBox viewStack = new VBox();
-        lanes.forEach(l -> {
-            //Phony properties for each lane(#StackPane) are set here.
-            //A lane (#StackPane) just contains a resizable rectangle for now.
-            Rectangle r = new Rectangle();
-            r.setFill(Color.AQUAMARINE);
-            r.heightProperty().bind(viewStack.heightProperty().divide(LANE_NUM));
-            r.widthProperty().bind(viewStack.widthProperty());
-            //The rectangle is added to the StackPane (lane) and so are all the objects to be rendered.
-            l.getChildren().add(r);
-            //Finally, the StackPane is added to the ViewStack.
-            viewStack.getChildren().add(l);
-        });*/
+        for (int i = 0; i < LANE_NUM; i++) {
+            if (i == 0) {
+                addLane(LANE_END, viewStack);
+            } else if (i > 0 && i < LANE_NUM / 2) {
+                addLane(WATER, viewStack);
+            } else if (i == LANE_NUM / 2) {
+                addLane(LANE_MID, viewStack);
+            } else if (i > LANE_NUM / 2 && i < LANE_NUM - 1) {
+                addLane(STREET, viewStack);
+            } else if (i == LANE_NUM - 1) {
+                addLane(LANE_FIRST, viewStack);
+            }
+        }
+        lanes.forEach(l -> viewStack.getChildren().add(l));
 
         /*//Phony way of putting the frog in the first lane
         Rectangle frog = new Rectangle();
@@ -197,9 +187,9 @@ public class GameView extends Application {
 
     private void addLane(final TranslationToFile t, final Pane p) {
         try {
-            lanes.add(new LaneViewImpl(new ImageView(
-                    EntityVisualLoader.getVisualLoader().getResource(t)), 
-                    p.getWidth()));
+            lanes.add(new LaneView(new ImageView(EntityVisualLoader.getVisualLoader().getResource(t)),
+                                    p.heightProperty().divide(LANE_NUM),
+                                    p.widthProperty()));
         } catch (FileNotFoundException e) {
             System.out.println("Errore di caricamento immagine: " + t.getUrl());
         }
