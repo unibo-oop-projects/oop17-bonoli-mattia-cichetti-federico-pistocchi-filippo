@@ -32,10 +32,35 @@ public enum TranslationToFile {
     /**
      * Request for the water image.
      */
-    WATER("res/img/textures/waterlane.png");
-
-    //MOD is missing
-    //All ObstacleTypes are missing
+    WATER("res/img/textures/waterlane.png"),
+    /**
+     * Request for the mod image.
+     */
+    MOD("res/img/mod.png"),
+    /**
+     * Request for long car image.
+     */
+    CAR_LONG("res/img/obstacles/car/car_l.png"),
+    /**
+     * Request for medium car image.
+     */
+    CAR_MED("res/img/obstacles/car/car_m.png"),
+    /**
+     * Request for short car image.
+     */
+    CAR_SHORT("res/img/obstacles/car/car_s.png"),
+    /**
+     * Request for long log image.
+     */
+    LOG_LONG("res/img/obstacles/log/log_l.png"),
+    /**
+     * Request for medium log image.
+     */
+    LOG_MED("res/img/obstacles/log/log_m.png"),
+    /**
+     * Request for short log image.
+     */
+    LOG_SHORT("res/img/obstacles/log/log_s.png");
 
     private final String path;
 
