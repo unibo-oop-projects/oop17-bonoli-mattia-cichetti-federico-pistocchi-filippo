@@ -1,0 +1,43 @@
+package view;
+
+import javafx.application.Application;
+import javafx.stage.Stage;
+import view.menu.MenuScene;
+
+/**
+ * Main class of the app, it contains the main stage.
+ */
+public class MainClass extends Application {
+
+    private static Stage mainStage = new Stage();
+    private static MenuScene menuScene = new MenuScene();
+    /**
+     * start method of the app, it sets the stage.
+     * @param primaryStage 
+     */
+    public void start(final Stage primaryStage) {
+        mainStage = primaryStage;
+    }
+    /**
+     * launch the app.
+     * @param args optional arguments.
+     */
+    public static void main(final String[] args) {
+        launch(args);
+    }
+
+    /**
+     * Give Access to the mainStage.
+     * @return mainStage
+     */
+    public static Stage getStage() {
+        return mainStage;
+    }
+    /**
+     * Give access to the menuScene.
+     * @return menuScene
+     */
+    public static MenuScene getMenuScene() {
+        return menuScene;
+    }
+}
