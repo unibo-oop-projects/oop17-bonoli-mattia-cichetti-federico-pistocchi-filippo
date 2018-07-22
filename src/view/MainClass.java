@@ -9,7 +9,7 @@ import view.menu.MenuScene;
  */
 public class MainClass extends Application {
 
-    private static Stage mainStage = new Stage();
+    private static Stage mainStage;
     private static MenuScene menuScene = new MenuScene();
     /**
      * start method of the app, it sets the stage.
@@ -17,6 +17,11 @@ public class MainClass extends Application {
      */
     public void start(final Stage primaryStage) {
         mainStage = primaryStage;
+        mainStage.centerOnScreen();
+        mainStage.setTitle("FROGGER");
+        mainStage.setResizable(true);
+        mainStage.setScene(menuScene);
+        mainStage.show();
     }
     /**
      * launch the app.

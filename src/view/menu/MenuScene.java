@@ -17,8 +17,12 @@ public class MenuScene extends Scene {
     /**
      * sets up the scene.
      */
-    public MenuScene() {
-        super(null);
-    }
+    private MainMenu mainMenu = new MainMenu();
 
+    /**
+     * scene setup.
+     */
+    public MenuScene() {
+        super(new MainMenu(), WIDTH, HEIGHT);
+    }
 }
