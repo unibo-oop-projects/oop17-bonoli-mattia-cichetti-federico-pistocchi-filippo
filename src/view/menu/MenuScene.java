@@ -18,11 +18,24 @@ public class MenuScene extends Scene {
      * sets up the scene.
      */
     private MainMenu mainMenu = new MainMenu();
-
+    private OptionMenu optionMenu = new OptionMenu();
     /**
      * scene setup.
      */
     public MenuScene() {
         super(new MainMenu(), WIDTH, HEIGHT);
+    }
+
+    /**
+     * set mainMenu as root of the scene.
+     */
+    public void setMainMenu() {
+        setRoot(mainMenu);
+    }
+    /**
+     * set optionMenu as root of the scene.
+     */
+    public void setOptionMenu() {
+        setRoot(optionMenu);
     }
 }

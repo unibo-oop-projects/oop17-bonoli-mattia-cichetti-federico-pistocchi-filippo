@@ -6,6 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import view.MainClass;
 
 /**
  * Layout for main menu.
@@ -30,7 +31,7 @@ public class MainMenu extends BorderPane{
         setAlignment(credits, Pos.BOTTOM_RIGHT);
 
         exit.setOnAction(e -> Platform.exit());
- 
+        options.setOnAction(e -> MainClass.getMenuScene().setOptionMenu());
     }
 
 }
