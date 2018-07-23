@@ -11,7 +11,7 @@ import view.MainClass;
 /**
  * Layout for main menu.
  */
-public class MainMenu extends BorderPane{
+public class MainMenu extends BorderPane {
 
     public MainMenu() {
         Text logo = new Text("FROGGER");
@@ -32,6 +32,7 @@ public class MainMenu extends BorderPane{
 
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> MainClass.getMenuScene().setOptionMenu());
+        leaderboard.setOnAction(e -> MainClass.getMenuScene().setLeaderMenu());
     }
 
 }

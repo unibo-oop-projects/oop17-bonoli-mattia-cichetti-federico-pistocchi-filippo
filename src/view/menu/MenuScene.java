@@ -19,6 +19,7 @@ public class MenuScene extends Scene {
      */
     private MainMenu mainMenu = new MainMenu();
     private OptionMenu optionMenu = new OptionMenu();
+    private LeaderboardMenu leaderMenu = new LeaderboardMenu();
     /**
      * scene setup.
      */
@@ -37,5 +38,11 @@ public class MenuScene extends Scene {
      */
     public void setOptionMenu() {
         setRoot(optionMenu);
+    }
+    /**
+     * set leaderMenu as root of the scene.
+     */
+    public void setLeaderMenu() {
+        setRoot(leaderMenu);
     }
 }
