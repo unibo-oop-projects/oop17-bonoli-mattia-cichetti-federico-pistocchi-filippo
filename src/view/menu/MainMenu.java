@@ -33,6 +33,7 @@ public class MainMenu extends BorderPane {
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> MainClass.getMenuScene().setOptionMenu());
         leaderboard.setOnAction(e -> MainClass.getMenuScene().setLeaderMenu());
+        start.setOnAction(e -> MainClass.getMenuScene().setGameView());
     }
 
 }
