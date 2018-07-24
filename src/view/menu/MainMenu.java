@@ -39,6 +39,8 @@ public class MainMenu extends BorderPane {
         start.setOnAction(e -> { 
                 MainClass.getStage().setScene(MainClass.getGameScene());
                 MainClass.getStage().centerOnScreen();
+                MainClass.getStage().setMinHeight(800);
+                MainClass.getStage().setMinWidth(600);
         });
     }
 
