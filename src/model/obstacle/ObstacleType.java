@@ -8,8 +8,6 @@ package model.obstacle;
  * The fourth parameter is the actual type of the obstacle.
 */
 
-//Cicco pensa: hummmmm tutti sti numeri, che brutto
-
 public enum ObstacleType {
 
     /**
