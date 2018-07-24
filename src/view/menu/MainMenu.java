@@ -13,6 +13,9 @@ import view.MainClass;
  */
 public class MainMenu extends BorderPane {
 
+    /**
+     * 
+     */
     public MainMenu() {
         Text logo = new Text("FROGGER");
         Button start = new Button("START GAME");
@@ -33,7 +36,10 @@ public class MainMenu extends BorderPane {
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> MainClass.getMenuScene().setOptionMenu());
         leaderboard.setOnAction(e -> MainClass.getMenuScene().setLeaderMenu());
-        start.setOnAction(e -> MainClass.getMenuScene().setGameView());
+        start.setOnAction(e -> { 
+                MainClass.getStage().setScene(MainClass.getGameScene());
+                MainClass.getStage().centerOnScreen();
+        });
     }
 
 }
