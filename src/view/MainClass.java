@@ -11,6 +11,7 @@ public class MainClass extends Application {
 
     private static Stage mainStage;
     private static MenuScene menuScene = new MenuScene();
+    private static GameScene gameScene = new GameScene();
     /**
      * start method of the app, it sets the stage.
      * @param primaryStage 
@@ -44,5 +45,13 @@ public class MainClass extends Application {
      */
     public static MenuScene getMenuScene() {
         return menuScene;
+    }
+
+    /**
+     * Gives access to the gameScene.
+     * @return gameScene
+     */
+    public static GameScene getGameScene() {
+        return gameScene;
     }
 }

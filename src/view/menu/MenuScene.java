@@ -19,7 +19,6 @@ public class MenuScene extends Scene {
     private MainMenu mainMenu = new MainMenu();
     private OptionMenu optionMenu = new OptionMenu();
     private LeaderboardMenu leaderMenu = new LeaderboardMenu();
-    private GameView gameView = new GameView(this.getHeight(), this.getWidth());
     /**
      * scene setup.
      */
@@ -44,12 +43,5 @@ public class MenuScene extends Scene {
      */
     public void setLeaderMenu() {
         setRoot(leaderMenu);
-    }
-
-    /**
-     * set gameView as root of the scene.
-     */
-    public void setGameView() {
-        setRoot(gameView);
     }
 }

@@ -15,6 +15,9 @@ import view.MainClass;
  */
 public class MainMenu extends BorderPane {
 
+    /**
+     * 
+     */
     public MainMenu() {
         Text logo = new Text("FROGGER");
         Button start = new Button("START GAME");
@@ -35,7 +38,7 @@ public class MainMenu extends BorderPane {
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> MainClass.getMenuScene().setOptionMenu());
         leaderboard.setOnAction(e -> MainClass.getMenuScene().setLeaderMenu());
-        start.setOnAction(e -> MainClass.getMenuScene().setGameView());
+
         credits.setOnAction(e -> {
             Alert creditsAlert = new Alert(AlertType.INFORMATION);
             creditsAlert.setTitle("CREDITS");
@@ -43,6 +46,12 @@ public class MainMenu extends BorderPane {
             creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolò");
             creditsAlert.showAndWait();
         });
-    }
+        start.setOnAction(e -> { 
+                MainClass.getStage().setScene(MainClass.getGameScene());
+                MainClass.getStage().centerOnScreen();
+                MainClass.getStage().setMinHeight(800);
+                MainClass.getStage().setMinWidth(600);
 
+        });
+    }
 }
