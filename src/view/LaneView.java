@@ -1,7 +1,5 @@
 package view;
 
-import java.util.List;
-
 import javafx.beans.value.ObservableDoubleValue;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;

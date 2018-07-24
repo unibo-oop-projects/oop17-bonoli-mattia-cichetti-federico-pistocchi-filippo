@@ -46,6 +46,10 @@ public enum TranslationToFile {
      */
     CAR_MED("res/img/obstacles/car/car_m.png"),
     /**
+     * Request for medium car image (second variant).
+     */
+    CAR_MED_WHITE("res/img/obstacles/car/car_m2.png"),
+    /**
      * Request for short car image.
      */
     CAR_SHORT("res/img/obstacles/car/car_s.png"),
