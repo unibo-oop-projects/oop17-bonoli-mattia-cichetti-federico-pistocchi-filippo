@@ -4,6 +4,8 @@ import static view.TranslationToFile.*;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Collection;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -13,6 +15,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
@@ -21,6 +24,7 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import utilities.Pair;
 import javafx.scene.shape.Rectangle;
 
 /**
@@ -29,24 +33,25 @@ import javafx.scene.shape.Rectangle;
 public class GameView extends AnchorPane {
 
     //Static constants
-//  private static final String STAGE_NAME = "Frogger";
     private static final double CORNER_OFFSET = 3.0;
     private static final double LIVES_OFFSET = 5.0;
     private static final double LIVES_DIMENSION = 20.0;
     private static final double INSETS_TOP = 15;
     private static final double BASE_INSET = 25;
+    private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
     //Temporary constants
     private static final int LANE_NUM = 13;
     private static final double RATIO = 10;
     private static final int TIME = 15;
-    private static final int SCORE = 0;
     //Property for the timer component
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
-    private int liveNum = 3;
     private List<LaneView> lanes;
     private final double heigth;
     private final double width;
+    //View elements to be changed dynamically
+    private final Label scoreLabel;
+    private final HBox livingRepr;
 
     //static-access warning is suppressed because we wouldn't be able to call "setXAnchor"
     //methods (which are static methods) without raising a warning otherwise.
@@ -98,13 +103,6 @@ public class GameView extends AnchorPane {
         }
         lanes.forEach(l -> viewStack.getChildren().add(l));
 
-        /*//Phony past way of putting the frog in the first lane
-        Rectangle frog = new Rectangle();
-        frog.heightProperty().bind(viewStack.heightProperty().divide(LANE_NUM).subtract(10));
-        frog.widthProperty().bind(frog.heightProperty());
-        frog.setFill(Color.GREENYELLOW);
-        lanes.get(LANE_NUM - 1).getChildren().add(new StackPane(frog, new Label("Frog")));*/
-
         /*BOTTOM*/
 
         //The following are the elements in the bottom corners of the window.
@@ -114,11 +112,10 @@ public class GameView extends AnchorPane {
         GridPane scoreGrid = new GridPane();
         scoreGrid.setAlignment(Pos.BOTTOM_LEFT);
         scoreGrid.setHgap(10);
-        Label score = new Label();
-        score.setText(Integer.toString(SCORE));
-        Text pointText = new Text("Score");
-        scoreGrid.add(pointText, 0, 0);
-        scoreGrid.add(score, 1, 0);
+        scoreLabel = new Label(Integer.toString(0));
+        Text scoreText = new Text("Score");
+        scoreGrid.add(scoreText, 0, 0);
+        scoreGrid.add(scoreLabel, 1, 0);
 
         //The second component is another GridPane showing the current remaining lives.
         //This will be updated when a life is lost or gained.
@@ -126,10 +123,9 @@ public class GameView extends AnchorPane {
         GridPane lives = new GridPane();
         lives.setHgap(LIVES_OFFSET);
         lives.setAlignment(Pos.BOTTOM_RIGHT);
-        HBox livingRepr = new HBox(10);
-        //#Currently using rectangles to represent lives. Will be modified in the future.
-        IntStream.range(0, liveNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
-                                   .forEach(b -> livingRepr.getChildren().add(b));
+        livingRepr = new HBox(10);
+        updateLives(3);
+
         Text livesText = new Text("Lives");
         lives.add(livesText, 0, 0);
         lives.add(livingRepr, 1, 0);
@@ -150,7 +146,7 @@ public class GameView extends AnchorPane {
         /*  The ListView that contains the lanes in the game is anchored to both the left and
             the right of the window, but also to the top with a sceneHeight/10 offset and 
             to the bottom with the same offset. 1/10 of the window for each "border" is 
-            a fair proportion, but it might be changed                                  */
+            a fair proportion, but it might be changed easily                        */
         this.setLeftAnchor(viewStack, CORNER_OFFSET);
         this.setRightAnchor(viewStack, CORNER_OFFSET);
         this.setTopAnchor(viewStack, height / RATIO);
@@ -161,26 +157,72 @@ public class GameView extends AnchorPane {
         this.getChildren().add(scoreGrid);
         this.getChildren().add(lives);
         this.getChildren().add(viewStack);
-
-        //This code forces the stage to keep its aspect ratio.
-        //There are still some glitches.
-        /*stage.minWidthProperty().bind(scene.heightProperty().divide(4).multiply(3));
-        stage.maxHeightProperty().bind(stage.minWidthProperty());
-        stage.minHeightProperty().bind(scene.widthProperty().divide(3).multiply(4));
-        stage.maxHeightProperty().bind(stage.minHeightProperty());*/
-
-        //update method needs to update counter, score and element positions -> list<Rectangle> --> foreach 
-        //rectangle, get lane[index of rectangle].get obstacles. get positions + smth
-        //smth is needed to make the got positions worthwhile
     }
 
+    /**
+     * Gets the needed ImageView.
+     * @param t the TranslationToFile value.
+     * @return the ImageView needed.
+     * @throws FileNotFoundException when file is missing.
+     */
+    private ImageView getImageView(final TranslationToFile t) throws FileNotFoundException {
+        return new ImageView(EntityVisualLoader.getVisualLoader().getResource(t));
+    }
+
+    /**
+     * Adds a lane to the "lanes" list.
+     * @param t The type of resource to be rendered on the lane (background image)
+     * @param p The pane that contains the lane, so that we can use its height and width.
+     */
     private void addLane(final TranslationToFile t, final Pane p) {
         try {
-            lanes.add(new LaneView(new ImageView(EntityVisualLoader.getVisualLoader().getResource(t)),
-                                    p.heightProperty().divide(LANE_NUM),
-                                    p.widthProperty()));
+            lanes.add(new LaneView(getImageView(t),
+                       p.heightProperty().divide(LANE_NUM),
+                       p.widthProperty()));
         } catch (FileNotFoundException e) {
-            System.out.println("Errore di caricamento immagine: " + t.getUrl());
+            System.err.print(LOADING_ERROR + t.getUrl());
         }
+    }
+
+    /**
+     * This method receives a collection of all elements to draw and calls the drawEntites() method
+     * in each lane with the correct parameters.
+     * @param toDraw collection of entities to be drawn.
+     */
+    public void drawEntities(final Collection<Pair<Pair<Integer, Double>, TranslationToFile>> toDraw) {
+        for (Pair<Pair<Integer, Double>, TranslationToFile> p : toDraw) {
+            final LaneView lane = lanes.get(p.getX().getX());
+            final Double position = p.getX().getY();
+            final TranslationToFile t = p.getY();
+
+            if (t.equals(FROG)) {
+                lane.drawFrog(position);
+            } else {
+                try {
+                    lane.drawEntity(new Pair<>(getImageView(t), position));
+                } catch (FileNotFoundException e) {
+                    System.err.print(LOADING_ERROR + t.getUrl());
+                }
+            }
+        }
+    }
+
+    /**
+     * Updates the score.
+     * @param newScore the updated score.
+     */
+    public void updateScore(final Integer newScore) {
+        this.scoreLabel.setText(Integer.toString(newScore));
+    }
+
+    /**
+     * Updates the number of lives.
+     * @param livesNum the number of lives to be shown.
+     */
+    public void updateLives(final Integer livesNum) {
+      //#Currently using rectangles to represent lives. Will be modified in the future.
+        livingRepr.getChildren().clear();
+        IntStream.range(0, livesNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
+                                   .forEach(b -> livingRepr.getChildren().add(b));
     }
 }

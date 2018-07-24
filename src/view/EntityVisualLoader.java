@@ -11,7 +11,7 @@ import javafx.scene.image.Image;
 /**
  * A class that basically translates the type of entity to draw to the corresponding Image.
  * It contains a map <TranslationToFile, Image> that keeps already loaded images for faster access (like a cache).
- * EntityVisualLoader uses the Singleton pattern for initialization.
+ * EntityVisualLoader uses the Singleton pattern for initialisation.
  */
 public final class EntityVisualLoader {
 

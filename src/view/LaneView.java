@@ -5,6 +5,7 @@ import java.util.List;
 import javafx.beans.value.ObservableDoubleValue;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
+import utilities.Pair;
 
 /**
  * The default implementation of LaneView.
@@ -33,17 +34,16 @@ public class LaneView extends StackPane {
      * The prepare method is void and is called every time something needs to be drawn. It clears the 
      * list of stack's children
      */
-    private void prepare() {
+    public void prepare() {
         stack.getChildren().clear();
     }
 
     /**
      *  This method draws the correct entities in the correct position upon the lane. It does not draw
      *  the frog, as it might not be on the lane currently.
-     *  @param entities A list of positions
+     *  @param e the ImageView of the entity to draw and its position on the lane.
      */
-    public void drawEntities(final List<Double> entities) {
-        prepare();
+    public void drawEntity(final Pair<ImageView, Double> e) {
         //TODO
     }
 
