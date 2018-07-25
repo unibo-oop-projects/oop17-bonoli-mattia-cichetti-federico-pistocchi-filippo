@@ -1,11 +1,13 @@
 package view.menu;
 
 import javafx.application.Platform;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import view.MainClass;
@@ -25,7 +27,8 @@ public class MainMenu extends BorderPane {
         Button leaderboard = new Button("LEADERBOARD");
         Button exit = new Button("EXIT");
         Button credits = new Button("CREDITS");
-        VBox box = new VBox(start, options, leaderboard, exit);
+        Button rules = new Button("ISTRUCTIONS");
+        VBox box = new VBox(start, options, leaderboard, rules, exit);
         box.setAlignment(Pos.CENTER);
         box.setSpacing(30);
 
@@ -44,6 +47,17 @@ public class MainMenu extends BorderPane {
             creditsAlert.setTitle("CREDITS");
             creditsAlert.setHeaderText("AUTHORS");
             creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolò");
+            creditsAlert.showAndWait();
+        });
+        rules.setOnAction(e -> {
+            Alert creditsAlert = new Alert(AlertType.INFORMATION);
+            creditsAlert.setTitle("Instructions");
+            creditsAlert.setHeaderText("Rules");
+            creditsAlert.setContentText("\nCommands: use WASD to move the frog\n\n\n"
+                    + "Try to avoid cars and get to the safe\n"
+                    + "and warm home! Along the path you may find\n"
+                    + "some strange \"things\", it's up to you to\n"
+                    + "decide if it's worth taking it!");
             creditsAlert.showAndWait();
         });
         start.setOnAction(e -> { 
