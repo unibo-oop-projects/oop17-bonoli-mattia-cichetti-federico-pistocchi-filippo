@@ -21,10 +21,11 @@ public class LeaderboardTest {
         final LeaderboardManager lm = new LeaderboardManagerImpl();
         assertTrue(lm.getScoreList().isEmpty());
         //add a score
-        lm.addScore(new Pair<String, Integer>("Test", 100));
+        Pair<String, Integer> newScore = new Pair<>("Test", 100);
+        lm.addScore(newScore);
         assertFalse(lm.getScoreList().isEmpty());
-        assertEquals(lm.getScoreList().get(0).getX(), "Test");
-        //assertEquals(lm.getScoreList().get(0).getY(), 100);
+        assertEquals(lm.getScoreList().get(0).getX(), newScore.getX());
+        assertEquals(lm.getScoreList().get(0).getY(), newScore.getY());
     }
     /**
      * test for resetScore.
@@ -37,5 +38,4 @@ public class LeaderboardTest {
         lm.resetAllScore();
         assertTrue(lm.getScoreList().isEmpty());
     }
-
 }
