@@ -49,13 +49,26 @@ public enum ModType {
    SUBTRACTLIFE;
 
     /* All Mods visually look the same, so the LENGTH constant defines the square length */
-    private static final int LENGTH = 1;
+    private static final double LENGTH = 1;
+    /* Also, all Mods look the same (but this is easily changeable creating a constructor
+     * similar to ObstacleBaseType's enum                                               */
+    private static final String TEXTURE = "res/img/mod.png";
 
     /**
-     * This method returns length of the Mod object. A Mod object is a square sized length*length
+     * This method returns the length of the Mod object. A Mod object is a square sized length*length
      * @return length of the Mod object
      */
-    public int getLength() {
+    public double getLength() {
         return LENGTH;
+    }
+
+    /**
+     * This method returns the String indicating the location of the texture for the mod type.
+     * In the original game all mods look the same, but with changes in the future
+     * any mod might have a different texture.
+     * @return texture The location of the mod.
+     */
+    public String getTextureLocation() {
+        return TEXTURE;
     }
 }

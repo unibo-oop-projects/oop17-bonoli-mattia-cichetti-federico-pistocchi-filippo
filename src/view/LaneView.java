@@ -37,20 +37,10 @@ public class LaneView extends StackPane {
     }
 
     /**
-     *  This method draws the correct entities in the correct position upon the lane. It does not draw
-     *  the frog, as it might not be on the lane currently.
+     *  This method draws the correct entities in the correct position upon the lane.
      *  @param e the ImageView of the entity to draw and its position on the lane.
      */
     public void drawEntity(final Pair<ImageView, Double> e) {
-        //TODO
-    }
-
-    /**
-     * Draws the frog in this lane at the specified position. It's only called if the frog is on this lane.
-     * It's always called after the drawEntities method so no preparation is needed.
-     * @param position The current position of the frog in the lane.
-     */
-    public void drawFrog(final Double position) {
         //TODO
     }
 }

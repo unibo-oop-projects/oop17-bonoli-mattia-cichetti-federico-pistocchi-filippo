@@ -16,7 +16,7 @@ import javafx.scene.image.Image;
 public final class EntityVisualLoader {
 
     private static EntityVisualLoader visualLoader;
-    private final Map<TranslationToFile, Image> cache;
+    private final Map<String, Image> cache;
 
     private EntityVisualLoader() {
         cache = new HashMap<>();
@@ -34,23 +34,24 @@ public final class EntityVisualLoader {
     }
 
     /**
-     * Method that simply gets the needed resources from files following the TranslationToFile
-     * enumeration and saves the resulting images to a cache. Obviously, if there are any problems
+     * Method that simply gets the needed resources from files indicated by the string passed as an argument
+     * and saves the resulting images to a cache. Obviously, if there are any problems
      * locating the files, it throws a FileNotFoundException.
-     * @param t the name of the entity to get
+     * @param s the String of the entity's texture to get
      * @return the selected Image
      * @throws FileNotFoundException 
      */
-    public Image getResource(final TranslationToFile t) throws FileNotFoundException {
+    public Image getResource(final String s) throws FileNotFoundException {
         //If Image was cached already, the method takes it from the internal map, so it's faster
         //and doesn't need access to the filesystem.
-        if (cache.containsKey(t)) {
-            return cache.get(t);
+        if (cache.containsKey(s)) {
+            return cache.get(s);
         }
         //else: Image is loaded from file.
-        BufferedInputStream str = new BufferedInputStream(new FileInputStream(t.getUrl()));
+        BufferedInputStream str = new BufferedInputStream(new FileInputStream(s));
         final Image img = new Image(str);
-        cache.put(t, img);
+        cache.put(s, img);
         return img;
     }
+
 }

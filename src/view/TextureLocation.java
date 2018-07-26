@@ -4,9 +4,10 @@ package view;
  * Enumeration that contains usable names for the objects in the view and their corresponding
  * Image files paths so that it is easy to modify paths or add more textures to the game.
  */
-public enum TranslationToFile {
+public enum TextureLocation {
     /**
      * Request for the frog image.
+     * This shall be added to the frog once it's available.
      */
     FROG("res/img/frog/frog_normal_state.png"),
     /**
@@ -32,43 +33,11 @@ public enum TranslationToFile {
     /**
      * Request for the water image.
      */
-    WATER("res/img/textures/waterlane.png"),
-    /**
-     * Request for the mod image.
-     */
-    MOD("res/img/mod.png"),
-    /**
-     * Request for long car image.
-     */
-    CAR_LONG("res/img/obstacles/car/car_l.png"),
-    /**
-     * Request for medium car image.
-     */
-    CAR_MED("res/img/obstacles/car/car_m.png"),
-    /**
-     * Request for medium car image (second variant).
-     */
-    CAR_MED_WHITE("res/img/obstacles/car/car_m2.png"),
-    /**
-     * Request for short car image.
-     */
-    CAR_SHORT("res/img/obstacles/car/car_s.png"),
-    /**
-     * Request for long log image.
-     */
-    LOG_LONG("res/img/obstacles/log/log_l.png"),
-    /**
-     * Request for medium log image.
-     */
-    LOG_MED("res/img/obstacles/log/log_m.png"),
-    /**
-     * Request for short log image.
-     */
-    LOG_SHORT("res/img/obstacles/log/log_s.png");
+    WATER("res/img/textures/waterlane.png");
 
     private final String path;
 
-    TranslationToFile(final String str) {
+    TextureLocation(final String str) {
         this.path = str;
     }
 

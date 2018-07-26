@@ -1,6 +1,6 @@
 package view;
 
-import static view.TranslationToFile.*;
+import static view.TextureLocation.*;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
@@ -158,23 +158,23 @@ public class GameView extends AnchorPane {
     }
 
     /**
-     * Gets the needed ImageView.
-     * @param t the TranslationToFile value.
-     * @return the ImageView needed.
+     * Variant of getImageView with a string indicating just the location of the texture.
+     * @param s The location of the texture as a String.
+     * @return the needed ImageView.
      * @throws FileNotFoundException when file is missing.
      */
-    private ImageView getImageView(final TranslationToFile t) throws FileNotFoundException {
-        return new ImageView(EntityVisualLoader.getVisualLoader().getResource(t));
+    private ImageView getImageView(final String s) throws FileNotFoundException {
+        return new ImageView(EntityVisualLoader.getVisualLoader().getResource(s));
     }
 
     /**
      * Adds a lane to the "lanes" list.
-     * @param t The type of resource to be rendered on the lane (background image)
+     * @param t The TextureLocation to be rendered on the lane (background image)
      * @param p The pane that contains the lane, so that we can use its height and width.
      */
-    private void addLane(final TranslationToFile t, final Pane p) {
+    private void addLane(final TextureLocation t, final Pane p) {
         try {
-            lanes.add(new LaneView(getImageView(t),
+            lanes.add(new LaneView(getImageView(t.getUrl()),
                        p.heightProperty().divide(LANE_NUM),
                        p.widthProperty()));
         } catch (FileNotFoundException e) {
@@ -187,20 +187,15 @@ public class GameView extends AnchorPane {
      * in each lane with the correct parameters.
      * @param toDraw collection of entities to be drawn.
      */
-    public void drawEntities(final Collection<Pair<Pair<Integer, Double>, TranslationToFile>> toDraw) {
-        for (Pair<Pair<Integer, Double>, TranslationToFile> p : toDraw) {
+    public void drawEntities(final Collection<Pair<Pair<Integer, Double>, String>> toDraw) {
+        for (Pair<Pair<Integer, Double>, String> p : toDraw) {
             final LaneView lane = lanes.get(p.getX().getX());
             final Double position = p.getX().getY();
-            final TranslationToFile t = p.getY();
-
-            if (t.equals(FROG)) {
-                lane.drawFrog(position);
-            } else {
-                try {
-                    lane.drawEntity(new Pair<>(getImageView(t), position));
-                } catch (FileNotFoundException e) {
-                    System.err.print(LOADING_ERROR + t.getUrl());
-                }
+            final String tex = p.getY();
+            try {
+                lane.drawEntity(new Pair<>(getImageView(tex), position));
+            } catch (FileNotFoundException e) {
+                System.err.print(LOADING_ERROR + tex);
             }
         }
     }
