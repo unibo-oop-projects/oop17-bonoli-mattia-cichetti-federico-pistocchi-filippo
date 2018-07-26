@@ -38,4 +38,28 @@ public class LeaderboardTest {
         lm.resetAllScore();
         assertTrue(lm.getScoreList().isEmpty());
     }
+    /**
+     * test leaderboard order.
+     */
+    @Test
+    public void testLeaderboardOrder() {
+        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final Pair<String, Integer> score1 = new Pair<>("S1", 100);
+        final Pair<String, Integer> score2 = new Pair<>("S2", 75);
+        final Pair<String, Integer> score3 = new Pair<>("S3", 50);
+        final Pair<String, Integer> score4 = new Pair<>("S4", 25);
+        lm.addScore(score4);
+        lm.addScore(score2);
+        lm.addScore(score3);
+        lm.addScore(score1);
+        System.out.println(lm.getScoreList());
+        assertEquals(lm.getScoreList().get(0).getX(), score1.getX());
+        assertEquals(lm.getScoreList().get(0).getY(), score1.getY());
+        assertEquals(lm.getScoreList().get(1).getX(), score2.getX());
+        assertEquals(lm.getScoreList().get(1).getY(), score2.getY());
+        assertEquals(lm.getScoreList().get(2).getX(), score3.getX());
+        assertEquals(lm.getScoreList().get(2).getY(), score3.getY());
+        assertEquals(lm.getScoreList().get(3).getX(), score4.getX());
+        assertEquals(lm.getScoreList().get(3).getY(), score4.getY());
+    }
 }
