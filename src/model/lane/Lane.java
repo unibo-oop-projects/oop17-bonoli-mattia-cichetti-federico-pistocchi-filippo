@@ -33,7 +33,7 @@ public interface Lane {
     /**
      * @return the set of obstacles present in the lane.
      */
-    Optional<Set<Double>> getObstacle();
+    Set<Double> getObstacle();
 
     /**
      * @return a set containing the mods that are present the lane.

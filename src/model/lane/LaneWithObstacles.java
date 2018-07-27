@@ -51,8 +51,8 @@ public class LaneWithObstacles extends AbstractLane {
      * @return defensive copy of obstacles set.
      */
     @Override
-    public Optional<Set<Double>> getObstacle() {
-        return Optional.of(new HashSet<>(this.obstacleSet));
+    public Set<Double> getObstacle() {
+        return new HashSet<>(this.obstacleSet);
     }
 
     /**

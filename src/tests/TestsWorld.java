@@ -55,12 +55,12 @@ public class TestsWorld {
         assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SENVENTH_LANE).getLaneType(), LaneType.RIVER);
 
         // tests for correct obstacle set
-        assertFalse(TestsWorld.MESSAGE_FALSE, world.getLane().get(0).getObstacle().isPresent());
-        assertTrue(TestsWorld.MESSAGE_TRUE, world.getLane().get(1).getObstacle().isPresent());
-        assertFalse(TestsWorld.MESSAGE_FALSE, world.getLane().get(TestsWorld.SIXTH_LANE).getObstacle().isPresent());
+        assertFalse(TestsWorld.MESSAGE_FALSE, !world.getLane().get(0).getObstacle().isEmpty());
+        assertTrue(TestsWorld.MESSAGE_TRUE, !world.getLane().get(1).getObstacle().isEmpty());
+        assertFalse(TestsWorld.MESSAGE_FALSE, !world.getLane().get(TestsWorld.SIXTH_LANE).getObstacle().isEmpty());
 
       // tests for correct obstacles position
-        final Set<Double> obstacleSet1 = world.getLane().get(1).getObstacle().get().stream()
+        final Set<Double> obstacleSet1 = world.getLane().get(1).getObstacle().stream()
                                                                              .collect(Collectors.toSet());
 
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 0 * ObstacleType.PURPLE_CAR.getWidth() + 0 * ObstacleType.PURPLE_CAR.getDistance() + 1));
@@ -68,7 +68,7 @@ public class TestsWorld {
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 2 * ObstacleType.PURPLE_CAR.getWidth() + 2 * ObstacleType.PURPLE_CAR.getDistance() + 1));
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 3 * ObstacleType.PURPLE_CAR.getWidth() + 3 * ObstacleType.PURPLE_CAR.getDistance() + 1));
 
-        final Set<Double> obstacleSet2 = world.getLane().get(2).getObstacle().get().stream()
+        final Set<Double> obstacleSet2 = world.getLane().get(2).getObstacle().stream()
                 .collect(Collectors.toSet());
 
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 0 * ObstacleType.RACE_CAR.getWidth() + 0 * ObstacleType.RACE_CAR.getDistance() + 1));

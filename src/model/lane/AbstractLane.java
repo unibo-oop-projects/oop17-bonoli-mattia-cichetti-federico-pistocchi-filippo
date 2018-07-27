@@ -30,7 +30,7 @@ public abstract class AbstractLane implements Lane {
     public abstract Optional<ObstacleType> getObstacleType();
 
     @Override
-    public abstract Optional<Set<Double>> getObstacle();
+    public abstract Set<Double> getObstacle();
 
     /**
      * @return the type of the lane.

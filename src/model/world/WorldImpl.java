@@ -78,8 +78,8 @@ public final class WorldImpl implements World { //NOPMD
                 }
 
                 @Override
-                public Optional<Set<Double>> getObstacle() {
-                    return Optional.empty();
+                public Set<Double> getObstacle() {
+                    return new HashSet<>();
                 }
             });
             return this;
