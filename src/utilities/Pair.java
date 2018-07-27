@@ -58,7 +58,7 @@ public class Pair<X, Y> {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        Pair<X, Y> other = (Pair<X, Y>) obj;
+        final Pair<X, Y> other = (Pair<X, Y>) obj;
         if (x == null) {
             if (other.x != null) {
                 return false;
