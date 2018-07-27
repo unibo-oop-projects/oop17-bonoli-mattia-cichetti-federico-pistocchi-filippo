@@ -55,9 +55,9 @@ public class TestsWorld {
         assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SENVENTH_LANE).getLaneType(), LaneType.RIVER);
 
         // tests for correct obstacle set
-        assertFalse(TestsWorld.MESSAGE_FALSE, !world.getLane().get(0).getObstacle().isEmpty());
-        assertTrue(TestsWorld.MESSAGE_TRUE, !world.getLane().get(1).getObstacle().isEmpty());
-        assertFalse(TestsWorld.MESSAGE_FALSE, !world.getLane().get(TestsWorld.SIXTH_LANE).getObstacle().isEmpty());
+        assertTrue(TestsWorld.MESSAGE_FALSE, world.getLane().get(0).getObstacle().isEmpty());
+        assertFalse(TestsWorld.MESSAGE_TRUE, world.getLane().get(1).getObstacle().isEmpty());
+        assertTrue(TestsWorld.MESSAGE_FALSE, world.getLane().get(TestsWorld.SIXTH_LANE).getObstacle().isEmpty());
 
       // tests for correct obstacles position
         final Set<Double> obstacleSet1 = world.getLane().get(1).getObstacle().stream()
