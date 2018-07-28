@@ -44,7 +44,12 @@ public enum ObstacleType {
     /**
      *
      */
-    SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4, "res/img/obstacles/log/log_s.png");
+    SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4, "res/img/obstacles/log/log_s.png"),
+
+    /**
+     * 
+     */
+    TURTLE(20, 1, 30, ObstacleBaseType.TURTLE, 4, "TODO");
 
 
     private final double width;
