@@ -13,6 +13,11 @@ import model.turtle.TurtleManager;
 public interface World {
 
     /**
+     * The number of lanes in the world.
+     */
+    int NUMBER_OF_LANE = 12;
+
+    /**
      * The right limit of the field.
      */
     int RIGHT_LIMIT = 1000;

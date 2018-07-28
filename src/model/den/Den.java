@@ -11,7 +11,7 @@ public interface Den {
     /**
      * This is the with of a den.
      */
-    int DEN_WIDTH = 101;
+    double DEN_WIDTH = 101;
 
     /**
      * Checks whether the den is free or not.
@@ -28,6 +28,6 @@ public interface Den {
      * Method used to obtain the center of the den in game lane coordinates.
      * @return the center of the den.
      */
-    int getCenter();
+    double getCenter();
 
 }

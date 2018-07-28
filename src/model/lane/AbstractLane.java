@@ -4,30 +4,40 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import model.obstacle.Obstacle;
+import model.mod.Mod;
+import model.obstacle.ObstacleType;
 
 /**
  * This class is a template that can handle Mods.
  */
-public abstract class AbstractLaneWithMod implements Lane {
+public abstract class AbstractLane implements Lane {
 
     private final Set<Mod> mods;
+    private final LaneType laneType;
 
     /**
-     *
+     * @param laneType is the type of the lane.
      */
-    protected AbstractLaneWithMod() {
+    protected AbstractLane(final LaneType laneType) {
         this.mods = new HashSet<>();
+        this.laneType = laneType;
     }
 
     @Override
     public abstract void update();
 
     @Override
-    public abstract LaneType getType();
+    public abstract Optional<ObstacleType> getObstacleType();
 
     @Override
-    public abstract Optional<Set<Obstacle>> getObstacle();
+    public abstract Set<Double> getObstacle();
+
+    /**
+     * @return the type of the lane.
+     */
+    public LaneType getLaneType() {
+        return this.laneType;
+    }
 
     /**
      * @return defensive copy of mods in the lane.

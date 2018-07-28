@@ -5,7 +5,7 @@ package model.den;
  */
 public class DenImpl implements Den {
 
-    private final int center;
+    private final double center;
     private boolean isFree;
 
     /**
@@ -37,7 +37,7 @@ public class DenImpl implements Den {
      *
      */
     @Override
-    public int getCenter() {
+    public double getCenter() {
         return this.center;
     }
 

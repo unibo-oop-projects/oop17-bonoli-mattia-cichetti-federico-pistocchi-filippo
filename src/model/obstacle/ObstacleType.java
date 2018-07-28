@@ -8,74 +8,65 @@ package model.obstacle;
  * The fourth parameter is the actual type of the obstacle.
 */
 
-//Cicco pensa: hummmmm tutti sti numeri, che brutto
-
 public enum ObstacleType {
 
     /**
      *
      */
-    TRUCK(101, 1, 30, ObstacleBaseType.VEHICLE, 3),
+    TRUCK(101, 1, 30, ObstacleBaseType.VEHICLE, 3, "res/img/obstacles/car/car_l.png"),
 
     /**
      *
      */
-    PURPLE_CAR(5, 1, 3, ObstacleBaseType.VEHICLE, 4),
+    PURPLE_CAR(5, 1, 3, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_s.png"),
 
     /**
      *
      */
-    RACE_CAR(75, 1, 30, ObstacleBaseType.VEHICLE, 4),
+    RACE_CAR(75, 1, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m.png"),
 
     /**
      *
      */
-    WHITE_CAR(75, 1, 30, ObstacleBaseType.VEHICLE, 4),
+    WHITE_CAR(75, 1, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m2.png"),
 
 
     /**
      *
      */
-    BIG_LOG(501, 1, 30, ObstacleBaseType.LOG, 1),
+    BIG_LOG(501, 1, 30, ObstacleBaseType.LOG, 1, "res/img/obstacles/log/log_l.png"),
 
     /**
      *
      */
-    MEDIUM_LOG(301, 1, 30, ObstacleBaseType.LOG, 2),
+    MEDIUM_LOG(301, 1, 30, ObstacleBaseType.LOG, 2, "res/img/obstacles/log/log_m.png"),
 
     /**
      *
      */
-    SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4),
+    SMALL_LOG(201, 1, 30, ObstacleBaseType.LOG, 4, "res/img/obstacles/log/log_s.png");
 
-    /**
-     * 
-     */
-    TURTLE_SET_OF_2(60, 0, 100, ObstacleBaseType.TURTLE, 5),
 
-    /**
-     * 
-     */
-    TURTLE_SET_OF_3(90, 0, 100, ObstacleBaseType.TURTLE, 4);
-
-    private final int width;
-    private final int replaceConst;
-    private final int distance;
+    private final double width;
+    private final double replaceConst;
+    private final double distance;
     private final ObstacleBaseType baseType;
     private final int maxPerLane;
+    private final String textureLocation;
 
-    ObstacleType(final int width, final int replaceConst, final int distance, final ObstacleBaseType baseType, final int maxPerLane) {
+    ObstacleType(final double width, final double replaceConst, final double distance, final ObstacleBaseType baseType, final int maxPerLane, final String texture) {
         this.width = width;
         this.replaceConst = replaceConst;
         this.distance = distance;
         this.baseType = baseType;
         this.maxPerLane = maxPerLane;
+        this.textureLocation = texture;
     }
 
     /**
      * @return the width of the obstacle.
      */
-    public int getWidth() {
+    public double getWidth() {
         return this.width;
     }
 
@@ -83,7 +74,7 @@ public enum ObstacleType {
      *
      * @return the constant to replace the object at the beginning of the lane when it goes out.
      */
-    public int getReplaceConst() {
+    public double getReplaceConst() {
         return this.replaceConst;
     }
 
@@ -91,7 +82,7 @@ public enum ObstacleType {
      *
      * @return the distance the distance with obstacles of the same type.
      */
-    public int getDistance() {
+    public double getDistance() {
         return this.distance;
     }
 
@@ -109,6 +100,15 @@ public enum ObstacleType {
      */
     public int getMaxPerLane() {
         return this.maxPerLane;
-}
+    }
+
+    /**
+     * 
+     * 
+     * @return the location of this obstacle's texture.
+     */
+    public String getTextureLocation() {
+        return this.textureLocation;
+    }
 
 }

@@ -7,17 +7,14 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import model.den.Den;
 import model.den.DenImpl;
-import model.lane.AbstractLaneWithMod;
+import model.lane.AbstractLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
-import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
-import model.obstacle.ObstacleImpl;
 import model.obstacle.ObstacleType;
 import model.turtle.TurtleManager;
 import model.turtle.TurtleManagerImpl;
@@ -26,6 +23,10 @@ import model.turtle.TurtleManagerImpl;
  *
  */
 public final class WorldImpl implements World { //NOPMD
+
+    /* Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
+     * This is not correct because there's a public constructor so class can be instantiated.
+     */
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
     private static final int NUMBER_OF_LANE = 12;
@@ -62,7 +63,17 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addSafeLane() {
-            this.lanes.add(new AbstractLaneWithMod() {
+            this.lanes.add(new AbstractLane(LaneType.SAFE) {
+
+                @Override
+                public void setSpeed(final int speed) {
+
+                }
+
+                @Override
+                public double getSpeed() {
+                    return 0;
+                }
 
                 @Override
                 public void update() {
@@ -70,13 +81,13 @@ public final class WorldImpl implements World { //NOPMD
                 }
 
                 @Override
-                public LaneType getType() {
-                    return LaneType.SAFE;
+                public Optional<ObstacleType> getObstacleType() {
+                    return Optional.empty();
                 }
 
                 @Override
-                public Optional<Set<Obstacle>> getObstacle() {
-                    return Optional.empty();
+                public Set<Double> getObstacle() {
+                    return new HashSet<>();
                 }
             });
             return this;
@@ -94,7 +105,7 @@ public final class WorldImpl implements World { //NOPMD
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
+            this.lanes.add(new LaneWithObstacles(obstacleType, this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
             return this;
         }
 
@@ -107,10 +118,14 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+<<<<<<< HEAD
             if (obstacleType.getBaseType() == ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
+=======
+            if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
+>>>>>>> NEWB
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
+            this.lanes.add(new LaneWithObstacles(obstacleType, this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
             return this;
         }
 
@@ -131,6 +146,7 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle
          * @return the obstacle set.
          */
+<<<<<<< HEAD
         private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
             this.addTurtle = false;
             return IntStream.range(0, numObstacle)
@@ -142,6 +158,14 @@ public final class WorldImpl implements World { //NOPMD
                                 }
                             })
                             .collect(Collectors.toSet());
+=======
+        private Set<Double> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
+            final Set<Double> set = new HashSet<>();
+            for (int i = 0; i < numObstacle; i++) {
+                set.add(obstacleType.getWidth() / 2 + i * obstacleType.getWidth() + i * obstacleType.getDistance() + 1);
+            }
+            return set;
+>>>>>>> NEWB
         }
 
     }
