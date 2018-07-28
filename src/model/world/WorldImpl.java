@@ -163,19 +163,22 @@ public final class WorldImpl implements World { //NOPMD
         private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) {
             final List<Obstacle> turtleSet = new LinkedList<>();
             // flaggare le tarte
+            int loop = 0;
             int counter = 1;
             boolean flagged = false;
+            double distance = 0;
             for (int i = 0; i < numberOfGroup; i++) {
                 for (int j = 0; j < grouppedBy; j++) {
-                    final Obstacle obstacle = new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + j), ObstacleType.TURTLE);
+                    final Obstacle obstacle = new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + loop) + distance, ObstacleType.TURTLE);
                     turtleSet.add(obstacle);
                     counter++;
+                    loop++;
                     if (!flagged) {
                         this.turtleReference.add(obstacle);
                     }
                 }
                 flagged = true;
-                counter += ObstacleType.TURTLE.getDistance() * grouppedBy;
+                distance += ObstacleType.TURTLE.getDistance() * grouppedBy;
             }
             return turtleSet;
         }
