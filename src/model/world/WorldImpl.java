@@ -36,18 +36,19 @@ public final class WorldImpl implements World { //NOPMD
     private final List<Lane> lanes;
     private final List<Den> dens;
     private final TurtleManager turtleManager;
+    private final Set<Obstacle> turtleFlagged = new HashSet<>();
 
     /**
      * 
      * @param lanes of the world.
      * @param obstacleReferences are the turtles that can go down.
      */
-    private WorldImpl(final List<Lane> lanes, final Set<Obstacle> obstacleReferences) {
+    private WorldImpl(final List<Lane> lanes) {
         this.lanes = lanes;
         this.dens = WorldImpl.DEN_CENTERS.stream()
                                          .map(p -> new DenImpl(p))
                                          .collect(Collectors.toList());
-        this.turtleManager = new TurtleManagerImpl(obstacleReferences);
+        this.turtleManager = new TurtleManagerImpl(turtleFlagged);
         new Thread(this.turtleManager).start();
     }
 
@@ -143,7 +144,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
-                return new WorldImpl(this.lanes, this.turtleReference);
+                return new WorldImpl(this.lanes);
             }
         }
 
@@ -161,14 +162,19 @@ public final class WorldImpl implements World { //NOPMD
 
         private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) {
             final List<Obstacle> turtleSet = new LinkedList<>();
-
+            // flaggare le tarte
             int counter = 1;
+            boolean flagged = false;
             for (int i = 0; i < numberOfGroup; i++) {
-
                 for (int j = 0; j < grouppedBy; j++) {
-                    turtleSet.add(new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + j), ObstacleType.TURTLE));
+                    final Obstacle obstacle = new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + j), ObstacleType.TURTLE);
+                    turtleSet.add(obstacle);
                     counter++;
+                    if (!flagged) {
+                        this.turtleReference.add(obstacle);
+                    }
                 }
+                flagged = true;
                 counter += ObstacleType.TURTLE.getDistance();
             }
             return turtleSet;
