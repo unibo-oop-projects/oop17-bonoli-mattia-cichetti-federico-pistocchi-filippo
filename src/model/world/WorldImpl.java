@@ -116,10 +116,23 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            if (obstacleType.getBaseType() == ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
+            return this;
+        }
+
+        /**
+         * Add a river with turtles.
+         * @param speed is the velocity of turtles.
+         * @param numOfGroup is the number of groups of turtles.
+         * @param grouppedBy is the number of turtles in a group.
+         * @return the builder.
+         */
+        public Builder addRiverWithTurtle(final int speed, final int numOfGroup, final int grouppedBy) {
+            // missing some checks
+            this.lanes.add(new LaneWithObstacles(this.createTurtleSet(numOfGroup, grouppedBy), speed, LaneType.RIVER));
             return this;
         }
 
@@ -144,6 +157,21 @@ public final class WorldImpl implements World { //NOPMD
             return IntStream.range(0, numObstacle)
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
                             .collect(Collectors.toList());
+        }
+
+        private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) {
+            final List<Obstacle> turtleSet = new LinkedList<>();
+
+            int counter = 1;
+            for (int i = 0; i < numberOfGroup; i++) {
+
+                for (int j = 0; j < grouppedBy; j++) {
+                    turtleSet.add(new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + j), ObstacleType.TURTLE));
+                    counter++;
+                }
+                counter += ObstacleType.TURTLE.getDistance();
+            }
+            return turtleSet;
         }
 
     }
