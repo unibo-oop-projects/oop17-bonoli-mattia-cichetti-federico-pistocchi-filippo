@@ -1,10 +1,10 @@
 package model.lane;
 
-import java.util.Optional;
+import java.util.List;
 import java.util.Set;
 
 import model.mod.Mod;
-import model.obstacle.ObstacleType;
+import model.obstacle.Obstacle;
 
 /**
  * Lane interface represents the concept of a lane in the game world.
@@ -25,15 +25,9 @@ public interface Lane {
     LaneType getLaneType();
 
     /**
-     * 
-     * @return the type of obstacles in the lane.
+     * @return a list of obstacles present in the lane.
      */
-    Optional<ObstacleType> getObstacleType();
-
-    /**
-     * @return the set of obstacles present in the lane.
-     */
-    Set<Double> getObstacle();
+    List<Obstacle> getObstacle();
 
     /**
      * @return a set containing the mods that are present the lane.

@@ -1,10 +1,10 @@
 package model.lane;
 
-import java.util.HashSet;
-import java.util.Optional;
-import java.util.Set;
+import java.util.LinkedList;
+import java.util.List;
 
-import model.obstacle.ObstacleType;
+import model.obstacle.Obstacle;
+
 import model.world.World;
 
 /**
@@ -13,22 +13,19 @@ import model.world.World;
  */
 public class LaneWithObstacles extends AbstractLane {
 
-    private final Set<Double> obstacleSet;
+    private final List<Obstacle> obstacleSet;
     private double speed;
-    private final ObstacleType obstacleType;
 
     /**
      * Constructor.
-     * @param obstacleType is the type of obstacles in the lane
      * @param obstacleSet lane will have.
      * @param speed lane will have.
      * @param type of lane.
      */
-    public LaneWithObstacles(final ObstacleType obstacleType, final Set<Double> obstacleSet, final int speed, final LaneType type) {
+    public LaneWithObstacles(final List<Obstacle> obstacleSet, final int speed, final LaneType type) {
         super(type);
         this.obstacleSet = obstacleSet;
         this.speed = speed;
-        this.obstacleType = obstacleType;
     }
 
     /**
@@ -37,12 +34,12 @@ public class LaneWithObstacles extends AbstractLane {
     @Override
     public void update() {
         this.obstacleSet.forEach(o -> {
-            if (o > (World.RIGHT_LIMIT + this.obstacleType.getWidth() / 2 + this.obstacleType.getReplaceConst()) && speed > 0) {
-                o = World.LEFT_LIMIT - this.obstacleType.getWidth() / 2;
-            } else if (o < (World.LEFT_LIMIT - this.obstacleType.getWidth() / 2 - this.obstacleType.getReplaceConst()) && speed < 0) {
-                o = World.RIGHT_LIMIT + this.obstacleType.getWidth() / 2;
+            if (o.getCenter() >= (World.RIGHT_LIMIT + o.getType().getWidth() / 2 + o.getType().getReplaceConst()) && speed > 0) {
+                o.setCenter(World.LEFT_LIMIT - o.getType().getWidth() / 2);
+            } else if (o.getCenter() <= (World.LEFT_LIMIT - o.getType().getWidth() / 2 - o.getType().getReplaceConst()) && speed < 0) {
+                o.setCenter(World.RIGHT_LIMIT + o.getType().getWidth() / 2);
             } else {
-                o += speed;
+                o.setCenter(o.getCenter() + this.speed);
             }
         });
     }
@@ -51,8 +48,8 @@ public class LaneWithObstacles extends AbstractLane {
      * @return defensive copy of obstacles set.
      */
     @Override
-    public Set<Double> getObstacle() {
-        return new HashSet<>(this.obstacleSet);
+    public List<Obstacle> getObstacle() {
+        return new LinkedList<>(this.obstacleSet);
     }
 
     /**
@@ -69,14 +66,6 @@ public class LaneWithObstacles extends AbstractLane {
     @Override
     public void setSpeed(final int speed) {
         this.speed = speed;
-    }
-
-    /**
-     * 
-     */
-    @Override
-    public Optional<ObstacleType> getObstacleType() {
-        return Optional.of(this.obstacleType);
     }
 
 }

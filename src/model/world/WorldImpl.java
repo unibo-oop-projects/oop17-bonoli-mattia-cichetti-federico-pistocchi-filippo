@@ -4,9 +4,9 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
 import model.den.Den;
 import model.den.DenImpl;
@@ -14,7 +14,9 @@ import model.lane.AbstractLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
+import model.obstacle.ObstacleImpl;
 import model.obstacle.ObstacleType;
 import model.turtle.TurtleManager;
 import model.turtle.TurtleManagerImpl;
@@ -56,7 +58,6 @@ public final class WorldImpl implements World { //NOPMD
 
         private final Set<Obstacle> turtleReference = new HashSet<>();
         private final List<Lane> lanes = new LinkedList<>();
-        private boolean addTurtle;
 
         /**
          * Add a lane without obstacles in the world.
@@ -81,16 +82,13 @@ public final class WorldImpl implements World { //NOPMD
                 }
 
                 @Override
-                public Optional<ObstacleType> getObstacleType() {
-                    return Optional.empty();
-                }
-
-                @Override
-                public Set<Double> getObstacle() {
-                    return new HashSet<>();
+                public List<Obstacle> getObstacle() {
+                    return new LinkedList<>();
                 }
             });
+
             return this;
+
         }
 
         /**
@@ -105,7 +103,7 @@ public final class WorldImpl implements World { //NOPMD
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(obstacleType, this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
+            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
             return this;
         }
 
@@ -118,14 +116,10 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-<<<<<<< HEAD
             if (obstacleType.getBaseType() == ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
-=======
-            if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
->>>>>>> NEWB
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(obstacleType, this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
+            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
             return this;
         }
 
@@ -146,26 +140,10 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle
          * @return the obstacle set.
          */
-<<<<<<< HEAD
-        private Set<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
-            this.addTurtle = false;
+        private List<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
             return IntStream.range(0, numObstacle)
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
-                            .peek(t -> {
-                                if (!this.addTurtle) {
-                                    this.turtleReference.add(t);
-                                    this.addTurtle = true;
-                                }
-                            })
-                            .collect(Collectors.toSet());
-=======
-        private Set<Double> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
-            final Set<Double> set = new HashSet<>();
-            for (int i = 0; i < numObstacle; i++) {
-                set.add(obstacleType.getWidth() / 2 + i * obstacleType.getWidth() + i * obstacleType.getDistance() + 1);
-            }
-            return set;
->>>>>>> NEWB
+                            .collect(Collectors.toList());
         }
 
     }
