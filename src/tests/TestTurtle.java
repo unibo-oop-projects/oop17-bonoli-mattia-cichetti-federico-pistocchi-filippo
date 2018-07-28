@@ -1,8 +1,6 @@
 package tests;
 
-import javax.swing.JButton;
-import javax.swing.JFrame;
-
+import org.junit.Test;
 
 import model.obstacle.ObstacleType;
 import model.world.World;
@@ -13,33 +11,30 @@ import model.world.WorldImpl;
  */
 public class TestTurtle {
 
-    public static void main(String[] args) {
-        final World world = new WorldImpl.Builder()
+    /**
+     * WorldImpl tests.
+     */
+    @Test
+    public void testWorldCreation() {
+
+        final World world = new WorldImpl.Builder().addSafeLane()
+                .addStreet(2, ObstacleType.PURPLE_CAR, 4)
+                .addStreet(4, ObstacleType.RACE_CAR, 2)
+                .addStreet(2, ObstacleType.WHITE_CAR, 3)
+                .addStreet(2, ObstacleType.TRUCK, 3)
+                .addStreet(2, ObstacleType.TRUCK, 3)
                 .addSafeLane()
-                .addStreet(3, ObstacleType.RACE_CAR, 2)
-                .addStreet(3, ObstacleType.RACE_CAR, 2)
-                .addStreet(3, ObstacleType.RACE_CAR, 2)
-                .addStreet(3, ObstacleType.RACE_CAR, 2)
-                .addStreet(3, ObstacleType.RACE_CAR, 2)
-                .addSafeLane()
-                .addRiver(3, ObstacleType.TURTLE_SET_OF_2, 4)
-                .addRiver(3, ObstacleType.TURTLE_SET_OF_3, 2)
-                .addRiver(3, ObstacleType.BIG_LOG, 1)
-                .addRiver(3, ObstacleType.BIG_LOG, 1)
-                .addRiver(3, ObstacleType.BIG_LOG, 1)
+                .addRiverWithTurtle(2, 3, 3)
+                .addRiver(2, ObstacleType.MEDIUM_LOG, 2)
+                .addRiver(4, ObstacleType.SMALL_LOG, 4)
+                .addRiverWithTurtle(3, 3, 2)
+                .addRiver(4, ObstacleType.SMALL_LOG, 4)
                 .build();
-
-
-                final JFrame jf = new JFrame();
-                final JButton button = new JButton("TARTE");
-                button.addActionListener(a -> {
-//                    world.getLane().get(7).getObstacle().get().forEach(o -> System.out.println(world.geTurtleManager().getTurtleState(o)));
-                });
-                jf.add(button);
-                jf.pack();
-                jf.setVisible(true);
-
-
-
+        
+        world.getLane().get(7).getObstacle().forEach(o -> System.out.println(o.getCenter()));
+        
+        
+        
+        
     }
 }

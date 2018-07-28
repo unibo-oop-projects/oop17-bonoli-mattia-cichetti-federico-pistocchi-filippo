@@ -61,6 +61,7 @@ public class TestsWorld {
 
       // tests for correct obstacles position
         final Set<Double> obstacleSet1 = world.getLane().get(1).getObstacle().stream()
+                                                                             .map(o -> o.getCenter())
                                                                              .collect(Collectors.toSet());
 
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 0 * ObstacleType.PURPLE_CAR.getWidth() + 0 * ObstacleType.PURPLE_CAR.getDistance() + 1));
@@ -69,7 +70,8 @@ public class TestsWorld {
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 3 * ObstacleType.PURPLE_CAR.getWidth() + 3 * ObstacleType.PURPLE_CAR.getDistance() + 1));
 
         final Set<Double> obstacleSet2 = world.getLane().get(2).getObstacle().stream()
-                .collect(Collectors.toSet());
+                                                                             .map(o -> o.getCenter())
+                                                                             .collect(Collectors.toSet());
 
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 0 * ObstacleType.RACE_CAR.getWidth() + 0 * ObstacleType.RACE_CAR.getDistance() + 1));
         assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 1 * ObstacleType.RACE_CAR.getWidth() + 1 * ObstacleType.RACE_CAR.getDistance() + 1));

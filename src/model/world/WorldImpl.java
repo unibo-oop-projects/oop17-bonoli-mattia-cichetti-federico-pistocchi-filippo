@@ -175,7 +175,7 @@ public final class WorldImpl implements World { //NOPMD
                     }
                 }
                 flagged = true;
-                counter += ObstacleType.TURTLE.getDistance();
+                counter += ObstacleType.TURTLE.getDistance() * grouppedBy;
             }
             return turtleSet;
         }
