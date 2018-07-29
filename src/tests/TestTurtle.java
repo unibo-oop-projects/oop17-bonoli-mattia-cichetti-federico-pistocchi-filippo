@@ -30,11 +30,10 @@ public class TestTurtle {
                 .addRiverWithTurtle(3, 3, 2)
                 .addRiver(4, ObstacleType.SMALL_LOG, 4)
                 .build();
-        
-        world.getLane().get(7).getObstacle().forEach(o -> System.out.println(o.getCenter()));
-        
-        
-        
-        
+
+        world.getLane().get(10).getObstacle().forEach(o -> System.out.println(o.getCenter()));
+
+        world.getLane().get(10).getObstacle().forEach(o -> System.out.println(world.geTurtleManager().isTurtleFlagged(o)));
+
     }
 }

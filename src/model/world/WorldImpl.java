@@ -36,14 +36,13 @@ public final class WorldImpl implements World { //NOPMD
     private final List<Lane> lanes;
     private final List<Den> dens;
     private final TurtleManager turtleManager;
-    private final Set<Obstacle> turtleFlagged = new HashSet<>();
 
     /**
      * 
      * @param lanes of the world.
      * @param obstacleReferences are the turtles that can go down.
      */
-    private WorldImpl(final List<Lane> lanes) {
+    private WorldImpl(final List<Lane> lanes, final Set<Obstacle> turtleFlagged) {
         this.lanes = lanes;
         this.dens = WorldImpl.DEN_CENTERS.stream()
                                          .map(p -> new DenImpl(p))
@@ -140,11 +139,11 @@ public final class WorldImpl implements World { //NOPMD
         /**
          * @return the class World builded.
          */
-        public World build() {
+        public World build() { // gestione che le lane siano 5 street e poi 5 river
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
-                return new WorldImpl(this.lanes);
+                return new WorldImpl(this.lanes, this.turtleReference);
             }
         }
 
@@ -160,7 +159,7 @@ public final class WorldImpl implements World { //NOPMD
                             .collect(Collectors.toList());
         }
 
-        private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) {
+        private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) { // gestione input grandi e impossibili
             final List<Obstacle> turtleSet = new LinkedList<>();
             // flaggare le tarte
             int loop = 0;
