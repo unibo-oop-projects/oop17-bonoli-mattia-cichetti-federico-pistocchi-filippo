@@ -61,10 +61,10 @@ public class TurtleManagerImpl implements TurtleManager {
      */
     @Override
     public void run() {
-        for (int i = 0; !this.loop; i++) {
+        for (long i = 0; !this.loop; i++) {
             try {
-                this.turtleLevel = MY_LEVELS.get(i % 3).getX();
-                Thread.sleep(MY_LEVELS.get(i % 3).getY());
+                this.turtleLevel = MY_LEVELS.get((int) i % 3).getX();
+                Thread.sleep(MY_LEVELS.get((int) i % 3).getY());
             } catch (InterruptedException e) {
             }
         }
