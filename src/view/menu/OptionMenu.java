@@ -5,7 +5,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
-import view.MainClass;
+import view.View;
 
 /**
  * layout of optionMenu.
@@ -51,7 +51,7 @@ public class OptionMenu extends GridPane {
         setHgap(50);
         setVgap(20);
 
-        back.setOnAction(e -> MainClass.getMenuScene().setMainMenu());
+        back.setOnAction(e -> View.getMenuScene().setMainMenu());
         save.setOnAction(e -> System.out.println("Settings saved"));
 }
 }
