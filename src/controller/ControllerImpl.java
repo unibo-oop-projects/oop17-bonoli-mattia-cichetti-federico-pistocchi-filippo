@@ -1,7 +1,9 @@
 package controller;
 
 import java.util.List;
+import java.util.Optional;
 
+import model.world.World;
 import utilities.Pair;
 import view.View;
 
@@ -13,26 +15,24 @@ public class ControllerImpl implements Controller {
     private LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
+    private int fps;
+    private World world;
 
-    public ControllerImpl(final View v) {
+    public ControllerImpl(final View v, final int fps) {
         view = v;
         lm = new LeaderboardManagerImpl();
-        gameLoop = new GameLoop();
+        //JUST PLACEHOLDER FOR NOW
+        gameLoop = new GameLoop(fps, this, view);
     }
-
-    @Override
     public void startGame() {
+        gameLoop.startGameLoop();
     }
-
-    @Override
     public void stopGame() {
-
+        gameLoop.stopGameLoop();
     }
-
-    @Override
     public void pauseGame() {
+        gameLoop.pauseGameLoop();
     }
-
     public List<Pair<String, Integer>> getScoreList() {
         return lm.getScoreList();
     }
