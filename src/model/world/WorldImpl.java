@@ -38,9 +38,8 @@ public final class WorldImpl implements World { //NOPMD
      */
     private WorldImpl(final List<Lane> lanes) {
         this.lanes = lanes;
-        this.dens = WorldImpl.DEN_CENTERS.stream()
-                                         .map(p -> new DenImpl(p))
-                                         .collect(Collectors.toList());
+        this.dens = new LinkedList<>();
+        this.fillDenSet();
     }
 
     /**
@@ -129,6 +128,18 @@ public final class WorldImpl implements World { //NOPMD
     @Override
     public List<Den> getDen() {
         return this.dens;
+    }
+
+    @Override
+    public void cleanAllDens() {
+        this.dens.clear();
+        this.fillDenSet();
+    }
+
+    private void fillDenSet() {
+        WorldImpl.DEN_CENTERS.stream()
+                             .map(p -> new DenImpl(p))
+                             .peek(d -> dens.add(d));
     }
 
 }

@@ -36,4 +36,9 @@ public interface World {
      */
     List<Den> getDen();
 
+    /**
+     * Makes all den free.
+     */
+    void cleanAllDens();
+
 }
