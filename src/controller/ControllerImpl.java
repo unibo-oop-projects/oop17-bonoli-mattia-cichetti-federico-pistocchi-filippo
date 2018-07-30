@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.List;
+
 import utilities.Pair;
 import view.View;
 
@@ -19,37 +21,20 @@ public class ControllerImpl implements Controller {
     }
 
     @Override
-    public void startGameLoop() {
-
-    }
-
-    @Override
-    public void stopGameLoop() {
-
-    }
-
-    @Override
     public void startGame() {
-        // TODO Auto-generated method stub
-        
     }
 
     @Override
     public void stopGame() {
-        // TODO Auto-generated method stub
-        
+
     }
 
     @Override
     public void pauseGame() {
-        // TODO Auto-generated method stub
-        
     }
 
-    @Override
-    public Pair<String, Integer> getScoreList() {
-        // TODO Auto-generated method stub
-        return null;
+    public List<Pair<String, Integer>> getScoreList() {
+        return lm.getScoreList();
     }
 
 }

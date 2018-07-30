@@ -1,5 +1,7 @@
 package controller;
 
+import java.util.List;
+
 import utilities.Pair;
 
 /**
@@ -25,6 +27,6 @@ public interface Controller {
      * uses leaderboard manager object.
      * @return list of the scores.
      */
-    Pair<String, Integer> getScoreList();
+    List<Pair<String, Integer>> getScoreList();
 
 }
