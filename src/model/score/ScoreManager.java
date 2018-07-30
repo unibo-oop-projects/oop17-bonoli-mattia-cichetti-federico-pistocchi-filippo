@@ -10,11 +10,11 @@ public interface ScoreManager extends Observer {
     /**
      * @return the actual score.
      */
-    int getScore();
+    long getScore();
 
     /**
      * @param score to add.
      */
-    void addScore(int score);
+    void addScore(long score);
 
 }

@@ -2,22 +2,24 @@ package model.score;
 
 import java.util.Observable;
 
+import utilities.Pair;
+
 /**
  * 
  */
 public class ScoreManagerImpl implements ScoreManager {
 
-    private static final int WORLD_SIZE = 12; //da scrivere in una classe a parte
-
     private static final int POINT_PER_LANE = 20;
     private static final int POINT_PER_DEN = 200;
+    private static final int POINT_PER_DEATH = -100;
 
-    private int score; //can be long
+    private long score;
     private int laneReached;
 
     /**
      * 
      */
+    // settare in base alla difficoltà
     public ScoreManagerImpl() {
         this.score = 0;
         this.laneReached = 0;
@@ -28,21 +30,46 @@ public class ScoreManagerImpl implements ScoreManager {
      */
     @Override
     public void update(final Observable o, final Object arg) {
-        if (ScoreManagerImpl.WORLD_SIZE == (int) arg) {
+
+        final Pair<Integer, FrogState> message = (Pair<Integer, FrogState>) arg;
+
+        switch (message.getY()) {
+        case DEATH:
             this.laneReached = 0;
-            this.score += ScoreManagerImpl.POINT_PER_DEN;
+            this.score += POINT_PER_DEATH;
+            break;
+
+        case DEN_REACHED:
+            this.laneReached = 0;
+            this.score += POINT_PER_DEN;
+            break;
+
+        case MOVEMENT_SCUCCES:
+            if (laneReached <= message.getX()) {
+                this.score += ScoreManagerImpl.POINT_PER_LANE;
+                this.laneReached++;
+            }
+            break;
+
+        default:
+            break;
         }
-        if (laneReached <= (int) arg) {
-            this.score += ScoreManagerImpl.POINT_PER_LANE;
-            this.laneReached++;
-        }
+
+//        if (ScoreManagerImpl.WORLD_SIZE == (int) arg) {
+//            this.laneReached = 0;
+//            this.score += ScoreManagerImpl.POINT_PER_DEN;
+//        }
+//        if (laneReached <= (int) arg) {
+//            this.score += ScoreManagerImpl.POINT_PER_LANE;
+//            this.laneReached++;
+//        }
     }
 
     /**
      * 
      */
     @Override
-    public int getScore() {
+    public long getScore() {
         return this.score;
     }
 
@@ -50,7 +77,7 @@ public class ScoreManagerImpl implements ScoreManager {
      * 
      */
     @Override
-    public void addScore(final int score) {
+    public void addScore(final long score) {
         this.score += score;
     }
 
