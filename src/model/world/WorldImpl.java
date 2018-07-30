@@ -14,6 +14,7 @@ import model.lane.AbstractLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
+import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleType;
 
@@ -134,8 +135,8 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle
          * @return the obstacle set.
          */
-        private Set<Double> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
-            final Set<Double> set = new HashSet<>();
+        private List<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
+            final List<Obstacle> set = new LinkedList<>();
             for (int i = 0; i < numObstacle; i++) {
                 set.add(obstacleType.getWidth() / 2 + i * obstacleType.getWidth() + i * obstacleType.getDistance() + 1);
             }

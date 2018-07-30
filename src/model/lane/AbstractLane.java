@@ -1,11 +1,11 @@
 package model.lane;
 
 import java.util.HashSet;
-import java.util.Optional;
+import java.util.List;
 import java.util.Set;
 
 import model.mod.Mod;
-import model.obstacle.ObstacleType;
+import model.obstacle.Obstacle;
 
 /**
  * This class is a template that can handle Mods.
@@ -27,10 +27,13 @@ public abstract class AbstractLane implements Lane {
     public abstract void update();
 
     @Override
-    public abstract Optional<ObstacleType> getObstacleType();
+    public abstract List<Obstacle> getObstacle();
 
     @Override
-    public abstract Set<Double> getObstacle();
+    public abstract double getSpeed();
+
+    @Override
+    public abstract void setSpeed(double newSpeed);
 
     /**
      * @return the type of the lane.
