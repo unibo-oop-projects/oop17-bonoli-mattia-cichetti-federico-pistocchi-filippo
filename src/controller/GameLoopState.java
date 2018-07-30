@@ -8,6 +8,7 @@ public enum GameLoopState {
     START,
     KILL,
     PAUSE,
-    READY
+    READY,
+    END
 
 }
