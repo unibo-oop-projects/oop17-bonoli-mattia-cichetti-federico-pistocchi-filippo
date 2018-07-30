@@ -8,10 +8,10 @@ import java.util.stream.IntStream;
 
 import model.den.Den;
 import model.den.DenImpl;
-import model.lane.AbstractLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
+import model.lane.SafeLane;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
@@ -55,28 +55,7 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addSafeLane() {
-            this.lanes.add(new AbstractLane(LaneType.SAFE) {
-
-                @Override
-                public void setSpeed(final double speed) {
-
-                }
-
-                @Override
-                public double getSpeed() {
-                    return 0;
-                }
-
-                @Override
-                public void update() {
-
-                }
-
-                @Override
-                public List<Obstacle> getObstacle() {
-                    return new LinkedList<>();
-                }
-            });
+            this.lanes.add(new SafeLane());
             return this;
         }
 
