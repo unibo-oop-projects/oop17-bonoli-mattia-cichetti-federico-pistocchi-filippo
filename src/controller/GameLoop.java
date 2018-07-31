@@ -5,17 +5,21 @@ import view.View;
 
 public class GameLoop extends Thread {
 
+    private enum State{
+        READY, RUNNING, PAUSED, STOPPED
+    }
+
     private int fps;
     private View view;
     private Controller controller;
-    private GameLoopState state;
+    private State state;
    // private World world;
-    
+
     public GameLoop(final int fps, final Controller c, final View v) {
         this.fps = fps;
         view = v;
         controller = c;
-        state = GameLoopState.READY;
+        state = State.READY;
     }
  
     public void run() {
@@ -24,13 +28,16 @@ public class GameLoop extends Thread {
         //draw view
     }
     public void stopGameLoop() {
-        this.state = GameLoopState.KILL;
+        this.state = State.STOPPED;
     }
     public void pauseGameLoop() {
-        state = GameLoopState.PAUSE;
+        state = State.PAUSED;
     }
     public void startGameLoop() {
-        state = GameLoopState.START;
+        state = State.RUNNING;
         this.start();
+    }
+    public State getGameLoopState() {
+        return state;
     }
 }
