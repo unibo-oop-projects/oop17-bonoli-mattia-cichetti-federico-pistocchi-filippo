@@ -95,6 +95,7 @@ public final class WorldImpl implements World { //NOPMD
         /**
          * @return the class World builded.
          */
+        // gestire che siano 5 strade e 5 fiumi
         public World build() {
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
