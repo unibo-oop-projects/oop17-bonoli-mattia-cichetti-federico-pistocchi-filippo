@@ -18,18 +18,21 @@ public class GameLoop extends Thread {
     private State state;
     private World world;
     private WorldCreatorFactory wcFactory;
+    private GameDifficult diff;
 
     /**
      * @param fps 
      * @param c controller
      * @param v view
+     * @param d difficult
      */
-    public GameLoop(final int fps, final Controller c, final View v) {
+    public GameLoop(final int fps, final Controller c, final View v, final GameDifficult d) {
         this.fps = fps;
         view = v;
         controller = c;
         state = State.READY;
         wcFactory = new WorldCreatorFactoryImpl();
+        diff = d;
     }
  
     /**
@@ -71,6 +74,13 @@ public class GameLoop extends Thread {
      */
     public void startGameLoop() {
         // todo: create world based on difficult
+        switch (diff) {
+        case EASY: world = wcFactory.createEasyWorld(); break;
+        case NORMAL: world = wcFactory.createNormalWorld(); break;
+        case HARD: world = wcFactory.createHardWorld(); break;
+        default:
+            break;
+        }
         state = State.RUNNING;
         this.start();
     }

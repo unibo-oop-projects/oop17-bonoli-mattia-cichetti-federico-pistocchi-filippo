@@ -17,6 +17,7 @@ public class ControllerImpl implements Controller {
     private GameLoop gameLoop;
     private int fps;
     private World world;
+    private GameDifficult diff = GameDifficult.EASY;
 
     /**
      * @param v view
@@ -26,7 +27,7 @@ public class ControllerImpl implements Controller {
         view = v;
         lm = new LeaderboardManagerImpl();
         //JUST PLACEHOLDER FOR NOW
-        gameLoop = new GameLoop(fps, this, view);
+        gameLoop = new GameLoop(fps, this, view, diff);
     }
     /**
      * start the game loop.
@@ -52,6 +53,13 @@ public class ControllerImpl implements Controller {
      */
     public List<Pair<String, Integer>> getScoreList() {
         return lm.getScoreList();
+    }
+    /**
+     * set the difficult.
+     * @param d difficult
+     */
+    public void setDifficult(final GameDifficult d) {
+        diff = d;
     }
 
 }

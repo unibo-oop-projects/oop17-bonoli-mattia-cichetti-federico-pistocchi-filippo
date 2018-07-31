@@ -28,5 +28,10 @@ public interface Controller {
      * @return list of the scores.
      */
     List<Pair<String, Integer>> getScoreList();
+    /**
+     * set the difficult.
+     * @param diff 
+     */
+    void setDifficult(GameDifficult diff);
 
 }
