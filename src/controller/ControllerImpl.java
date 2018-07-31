@@ -18,21 +18,38 @@ public class ControllerImpl implements Controller {
     private int fps;
     private World world;
 
+    /**
+     * @param v view
+     * @param fps to be displayed
+     */
     public ControllerImpl(final View v, final int fps) {
         view = v;
         lm = new LeaderboardManagerImpl();
         //JUST PLACEHOLDER FOR NOW
         gameLoop = new GameLoop(fps, this, view);
     }
+    /**
+     * start the game loop.
+     */
     public void startGame() {
         gameLoop.startGameLoop();
     }
+    /**
+     * stop the game.
+     */
     public void stopGame() {
         gameLoop.stopGameLoop();
     }
+    /**
+     * pause the game.
+     */
     public void pauseGame() {
         gameLoop.pauseGameLoop();
     }
+    /**
+     * retrieve the score.
+     * @return score list
+     */
     public List<Pair<String, Integer>> getScoreList() {
         return lm.getScoreList();
     }
