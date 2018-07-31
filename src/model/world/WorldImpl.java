@@ -38,7 +38,7 @@ public final class WorldImpl implements World { //NOPMD
      * @param lanes of the world.
      */
     private WorldImpl(final List<Lane> lanes) {
-        this.lanes = lanes;
+        this.lanes = Collections.unmodifiableList(lanes);
         this.dens = Collections.unmodifiableList(WorldImpl.DEN_CENTERS.stream()
                                                                       .map(p -> new DenImpl(p))
                                                                       .collect(Collectors.toList()));
