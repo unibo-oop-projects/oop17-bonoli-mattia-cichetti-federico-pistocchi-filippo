@@ -15,7 +15,7 @@ public interface WorldCreatorFactory {
     /**
      * @return world for medium game mode
      */
-    World createMediumWorld();
+    World createNormalWorld();
 
     /**
      * @return world for hard game mode

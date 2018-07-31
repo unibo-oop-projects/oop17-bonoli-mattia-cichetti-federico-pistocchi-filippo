@@ -17,6 +17,7 @@ public class GameLoop extends Thread {
     private Controller controller;
     private State state;
     private World world;
+    private WorldCreatorFactory wcFactory;
 
     /**
      * @param fps 
@@ -28,6 +29,7 @@ public class GameLoop extends Thread {
         view = v;
         controller = c;
         state = State.READY;
+        wcFactory = new WorldCreatorFactoryImpl();
     }
  
     /**
@@ -40,10 +42,15 @@ public class GameLoop extends Thread {
                     sleep(1 / fps);
                 } catch (InterruptedException e) { }
             } else {
+                long startTime = System.currentTimeMillis();
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
                 //draw view
+                long current = System.currentTimeMillis();
+                try {
+                    sleep((1 / fps) - (current - startTime));
+                } catch (InterruptedException e) { }
             }
         }
     }
@@ -63,6 +70,7 @@ public class GameLoop extends Thread {
      * start the game loop.
      */
     public void startGameLoop() {
+        // todo: create world based on difficult
         state = State.RUNNING;
         this.start();
     }
