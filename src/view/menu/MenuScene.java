@@ -8,24 +8,21 @@ import view.GameView;
  */
 public class MenuScene extends Scene {
     /**
-     * WIDTH of the menu screen.
-     */
-    private static final int WIDTH = 600;
-    /**
-     * HEIGHT of the menu screen.
-     */
-    private static final int HEIGHT = 600;
-    /**
      * sets up the scene.
      */
-    private MainMenu mainMenu = new MainMenu();
-    private OptionMenu optionMenu = new OptionMenu();
-    private LeaderboardMenu leaderMenu = new LeaderboardMenu();
+    private final MainMenu mainMenu;
+    private final OptionMenu optionMenu;
+    private final LeaderboardMenu leaderMenu;
     /**
      * scene setup.
+     * @param width The width of the scene.
+     * @param height The height of the scene.
      */
-    public MenuScene() {
-        super(new MainMenu(), WIDTH, HEIGHT);
+    public MenuScene(final double width, final double height) {
+        super(new MainMenu(width, height), width, height);
+        this.mainMenu = new MainMenu(width, height);
+        this.optionMenu = new OptionMenu();
+        this.leaderMenu = new LeaderboardMenu();
     }
 
     /**

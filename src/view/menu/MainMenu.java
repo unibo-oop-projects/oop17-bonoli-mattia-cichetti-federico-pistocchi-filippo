@@ -14,9 +14,10 @@ import view.MainClass;
 public class MainMenu extends BorderPane {
 
     /**
-     * 
+     * @param width The width of the stage.
+     * @param height The height of the stage.
      */
-    public MainMenu() {
+    public MainMenu(final double width, final double height) {
         Text logo = new Text("FROGGER");
         Button start = new Button("START GAME");
         Button options = new Button("OPTIONS");
@@ -39,8 +40,8 @@ public class MainMenu extends BorderPane {
         start.setOnAction(e -> { 
                 MainClass.getStage().setScene(MainClass.getGameScene());
                 MainClass.getStage().centerOnScreen();
-                MainClass.getStage().setMinHeight(800);
-                MainClass.getStage().setMinWidth(600);
+                MainClass.getStage().setMinHeight(height);
+                MainClass.getStage().setMinWidth(width);
         });
     }
 

@@ -19,6 +19,9 @@ public class LeaderboardMenu extends BorderPane {
 
     private List<Label> labels;
 
+    /**
+     * 
+     */
     public LeaderboardMenu() {
             labels = new ArrayList<>();
             Button back = new Button("BACK");

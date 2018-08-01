@@ -7,15 +7,13 @@ import javafx.scene.Scene;
  */
 public class GameScene extends Scene {
 
-    private static final int HEIGHT = 945;
-    private static final int WIDTH = 700;
-    private static final GameView GAME = new GameView(HEIGHT, WIDTH);
-
     /**
      * Constructor for the scene.
+     * @param width The width of the scene.
+     * @param height The height of the scene.
      */
-    public GameScene() {
-        super(GAME, WIDTH, HEIGHT);
+    public GameScene(final double width, final double height) {
+        super(new GameView(height, width), width, height);
     }
 
 }
