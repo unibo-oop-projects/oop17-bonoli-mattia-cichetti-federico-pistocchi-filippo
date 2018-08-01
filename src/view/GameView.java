@@ -14,6 +14,7 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
@@ -45,14 +46,14 @@ public class GameView extends AnchorPane {
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
     private List<LaneView> lanes;
-    private final double heigth;
-    private final double width;
     //View elements to be changed dynamically
     private final Label scoreLabel;
     private final HBox livingRepr;
 
-    //static-access warning is suppressed because we wouldn't be able to call "setXAnchor"
-    //methods (which are static methods) without raising a warning otherwise.
+    /*  static-access warning is suppressed because we wouldn't be able to call 
+    *   "setXAnchor" methods (which are static methods)
+    *    without raising a warning otherwise.           */
+
     /**
      * Constructor for the GameView.
      * @throws Exception when building the lanes and textures are not found.
@@ -61,12 +62,9 @@ public class GameView extends AnchorPane {
      */
     @SuppressWarnings("static-access")
     public GameView(final double height, final double width) {
-
-        //In case they are needed
-        this.heigth = height;
-        this.width = width;
-
-        /*The AnchorPane which controls the outer components of the window is referred to as "this" */
+/*      The AnchorPane which controls the outer components 
+ *      of the window is referred to as "this"
+ */
 
         /*TOP*/
 
@@ -103,10 +101,12 @@ public class GameView extends AnchorPane {
 
         /*BOTTOM*/
 
-        //The following are the elements in the bottom corners of the window.
-        //The first component is a GridPane which shows the current score.
-        //This will be updated every time the frog progresses forward or does something that involves score changes.
-        //This component will be anchored in the bottom-left corner.
+/*      The following are the elements in the bottom corners of the window.
+ *       The first component is a GridPane which shows the current score.
+ *       This will be updated every time the frog progresses forward 
+ *       or does something that involves score changes.
+ *       This component will be anchored in the bottom-left corner.
+ */
         GridPane scoreGrid = new GridPane();
         scoreGrid.setAlignment(Pos.BOTTOM_LEFT);
         scoreGrid.setHgap(10);
@@ -115,9 +115,11 @@ public class GameView extends AnchorPane {
         scoreGrid.add(scoreText, 0, 0);
         scoreGrid.add(scoreLabel, 1, 0);
 
-        //The second component is another GridPane showing the current remaining lives.
-        //This will be updated when a life is lost or gained.
-        //This component will be anchored in the bottom-right corner.
+/*      The second component is another GridPane showing 
+ *      the current remaining lives.
+ *      This will be updated when a life is lost or gained.
+ *      This component will be anchored in the bottom-right corner.
+ */
         GridPane lives = new GridPane();
         lives.setHgap(LIVES_OFFSET);
         lives.setAlignment(Pos.BOTTOM_RIGHT);
@@ -141,10 +143,13 @@ public class GameView extends AnchorPane {
         //The lives Grid is anchored on the bottom-right corner with the same static offset
         this.setBottomAnchor(lives, CORNER_OFFSET);
         this.setRightAnchor(lives, CORNER_OFFSET);
-        /*  The ListView that contains the lanes in the game is anchored to both the left and
-            the right of the window, but also to the top with a sceneHeight/10 offset and 
-            to the bottom with the same offset. 1/10 of the window for each "border" is 
-            a fair proportion, but it might be changed easily                        */
+
+/*      The ListView that contains the lanes in the game is anchored 
+ *      to both the left and the right of the window, but also to the top 
+ *      with a sceneHeight/10 offset and to the bottom with the same offset. 
+ *      1/10 of the window for each "border" is a fair proportion, 
+ *      but it might be changed easily
+ */
         this.setLeftAnchor(viewStack, CORNER_OFFSET);
         this.setRightAnchor(viewStack, CORNER_OFFSET);
         this.setTopAnchor(viewStack, height / RATIO);
@@ -187,15 +192,17 @@ public class GameView extends AnchorPane {
      * in each lane with the correct parameters.
      * @param toDraw collection of entities to be drawn.
      */
-    public void drawEntities(final Collection<Pair<Pair<Integer, Double>, String>> toDraw) {
-        for (Pair<Pair<Integer, Double>, String> p : toDraw) {
-            final LaneView lane = lanes.get(p.getX().getX());
-            final Double position = p.getX().getY();
-            final String tex = p.getY();
+    public void drawEntities(final Collection<Pair<Pair<Double, Double>, Pair<Integer, String>>> toDraw) {
+        lanes.forEach(l -> l.prepare());
+        for (Pair<Pair<Double, Double>, Pair<Integer, String>> p : toDraw) {
+            final LaneView lane = lanes.get(p.getY().getX());
+            final Double center = p.getX().getY();
+            final Double width = p.getX().getX();
             try {
-                lane.drawEntity(new Pair<>(getImageView(tex), position));
+                final Image img = EntityVisualLoader.getVisualLoader().getResource(p.getY().getY());
+                lane.drawEntity(img, center, width);
             } catch (FileNotFoundException e) {
-                System.err.print(LOADING_ERROR + tex);
+                System.err.print(LOADING_ERROR + p.getY().getY());
             }
         }
     }

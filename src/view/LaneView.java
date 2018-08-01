@@ -1,9 +1,11 @@
 package view;
 
 import javafx.beans.value.ObservableDoubleValue;
+import javafx.scene.canvas.Canvas;
+import javafx.scene.effect.BlendMode;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.StackPane;
-import utilities.Pair;
 
 /**
  * The default implementation of LaneView.
@@ -11,7 +13,11 @@ import utilities.Pair;
  */
 public class LaneView extends StackPane {
 
-    private final StackPane stack;
+    /*
+     * LaneView is an extension of a StackPane where the background image is drawn.
+     * All other entities are drawn on a Canvas right on top of the the StackPane.
+     */
+    private final Canvas canvas;
 
     /**
      * The constructor for the visual lane. By default a lane is a StackPane with a background image.
@@ -24,8 +30,11 @@ public class LaneView extends StackPane {
         bg.fitWidthProperty().bind(width);
         bg.setSmooth(true);
         this.getChildren().add(bg);
-        stack = new StackPane();
-        this.getChildren().add(stack);
+        canvas = new Canvas();
+        canvas.heightProperty().bind(height);
+        canvas.widthProperty().bind(width);
+        canvas.getGraphicsContext2D().setGlobalBlendMode(BlendMode.SCREEN);
+        this.getChildren().add(canvas);
     }
 
     /**
@@ -33,14 +42,17 @@ public class LaneView extends StackPane {
      * list of stack's children
      */
     public void prepare() {
-        stack.getChildren().clear();
+        canvas.getGraphicsContext2D().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
     /**
      *  This method draws the correct entities in the correct position upon the lane.
-     *  @param e the ImageView of the entity to draw and its position on the lane.
+     * @param width The model-width of the entity to be drawn.
+     * @param center Where in the lane to draw the entity.
+     * @param img The texture of the entity to draw on the lane.
      */
-    public void drawEntity(final Pair<ImageView, Double> e) {
-        //TODO
+    public void drawEntity(final Image img, final Double center, final Double width) {
+        canvas.getGraphicsContext2D().drawImage(img, center, canvas.getHeight(), 
+                                                    width, canvas.getHeight());
     }
 }
