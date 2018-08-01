@@ -19,8 +19,20 @@ public interface Obstacle {
 
     /**
      * 
-     * @return the type of the obstacle.
+     * @return the width of the obstacle.
      */
-    ObstacleType getObstacleType();
+    double getWidth();
+
+    /**
+     * 
+     * @return the base type of the obstacle.
+     */
+    ObstacleBaseType getBaseType();
+
+    /**
+     * 
+     * @return the path of the sprite.
+     */
+    String getSprite();
 
 }

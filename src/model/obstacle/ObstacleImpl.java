@@ -38,8 +38,24 @@ public class ObstacleImpl implements Obstacle {
      * 
      */
     @Override
-    public ObstacleType getObstacleType() {
-        return this.obstacleType;
+    public double getWidth() {
+        return this.obstacleType.getWidth();
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public ObstacleBaseType getBaseType() {
+        return this.obstacleType.getBaseType();
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public String getSprite() {
+        return obstacleType.getTextureLocation();
     }
 
 }
