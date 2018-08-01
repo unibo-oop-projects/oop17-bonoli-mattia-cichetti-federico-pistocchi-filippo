@@ -69,6 +69,10 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            final int firstRiver = 6;
+            if (this.lanes.size() > firstRiver) {
+                throw new UnsupportedOperationException();
+            }
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
@@ -85,6 +89,10 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            final int firstRiver = 6;
+            if (this.lanes.size() < firstRiver) {
+                throw new UnsupportedOperationException();
+            }
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
@@ -95,7 +103,6 @@ public final class WorldImpl implements World { //NOPMD
         /**
          * @return the class World builded.
          */
-        // gestire che siano 5 strade e 5 fiumi
         public World build() {
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
@@ -112,8 +119,8 @@ public final class WorldImpl implements World { //NOPMD
          */
         private List<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
             return IntStream.range(0, numObstacle)
-                    .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
-                    .collect(Collectors.toList());
+                            .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
+                            .collect(Collectors.toList());
         }
     }
 
