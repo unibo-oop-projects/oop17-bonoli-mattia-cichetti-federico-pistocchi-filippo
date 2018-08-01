@@ -33,6 +33,6 @@ public interface Obstacle {
      * 
      * @return the path of the sprite.
      */
-    String getSprite();
+    String getTextureLocation();
 
 }

@@ -54,7 +54,7 @@ public class ObstacleImpl implements Obstacle {
      * 
      */
     @Override
-    public String getSprite() {
+    public String getTextureLocation() {
         return obstacleType.getTextureLocation();
     }
 
