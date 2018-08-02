@@ -1,7 +1,6 @@
 package view.menu;
 
 import javafx.scene.Scene;
-import view.GameView;
 
 /**
  * Scene for main menu. it manages all the various screens of the menu.
