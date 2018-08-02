@@ -6,6 +6,8 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Map;
+import java.util.Map.Entry;
 import java.util.stream.IntStream;
 
 import javafx.beans.property.IntegerProperty;
@@ -196,17 +198,15 @@ public class GameScene extends Scene {
      *          First Pair contains width and center of entity.
      *          Second Pair contains lane number and texture location.
      */
-    public void drawEntities(final Collection<Pair<Pair<Double, Double>, Pair<Integer, String>>> toDraw) {
+    public void drawEntities(final Collection<EntityViewInfo> toDraw) {
         lanes.forEach(l -> l.prepare());
-        for (Pair<Pair<Double, Double>, Pair<Integer, String>> p : toDraw) {
-            final LaneView lane = lanes.get(p.getY().getX());
-            final Double center = p.getX().getY();
-            final Double width = p.getX().getX();
+        for (EntityViewInfo p : toDraw) {
+            final LaneView lane = lanes.get(p.getLaneNum());
             try {
-                final ImageView img = getImageView(p.getY().getY());
-                lane.drawEntity(img, center, width);
+                final ImageView img = getImageView(p.getTexture());
+                lane.drawEntity(img, p.getCenter(), p.getWidth());
             } catch (FileNotFoundException e) {
-                System.err.print(LOADING_ERROR + p.getY().getY());
+                System.err.print(LOADING_ERROR + p.getTexture());
             }
         }
     }
