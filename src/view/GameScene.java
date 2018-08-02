@@ -6,8 +6,6 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Map;
-import java.util.Map.Entry;
 import java.util.stream.IntStream;
 
 import javafx.beans.property.IntegerProperty;
@@ -23,10 +21,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import utilities.Pair;
 import javafx.scene.shape.Rectangle;
 
 /**
@@ -85,8 +81,8 @@ public class GameScene extends Scene {
 
         /*MID*/
 
-        //A VBox is used to keep all lanes.
-        VBox viewStack = new VBox();
+        //A GridPane is used to keep all lanes.
+        GridPane viewStack = new GridPane();
         //Instantiate LANE_NUM lanes + 1 last lane of dens.
         lanes = new ArrayList<>();
         for (int i = 0; i < LANE_NUM; i++) {
@@ -102,7 +98,10 @@ public class GameScene extends Scene {
                 addLane(LANE_FIRST, viewStack);
             }
         }
-        lanes.forEach(l -> viewStack.getChildren().add(l));
+        lanes.forEach(l -> {
+            viewStack.addRow(lanes.indexOf(l), l);
+        });
+        viewStack.setGridLinesVisible(true);
 
         /*BOTTOM*/
 
@@ -229,3 +228,4 @@ public class GameScene extends Scene {
                                    .forEach(b -> livingRepr.getChildren().add(b));
     }
 }
+
