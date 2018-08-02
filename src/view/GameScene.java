@@ -17,6 +17,7 @@ import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
@@ -166,14 +167,12 @@ public class GameScene extends Scene {
         OUTER.getChildren().add(viewStack);
     }
 
-    /**
-     * Variant of getImageView with a string indicating just the location of the texture.
-     * @param s The location of the texture as a String.
-     * @return the needed ImageView.
-     * @throws FileNotFoundException when file is missing.
-     */
-    private ImageView getImageView(final String s) throws FileNotFoundException {
-        return new ImageView(EntityVisualLoader.getVisualLoader().getResource(s));
+    private Image getImage(final String s) throws FileNotFoundException {
+        return EntityVisualLoader.getVisualLoader().getResource(s);
+    }
+
+    private ImageView getImageView(final Image img) {
+        return new ImageView(img);
     }
 
     /**
@@ -183,7 +182,7 @@ public class GameScene extends Scene {
      */
     private void addLane(final TextureLocation t, final Pane p) {
         try {
-            lanes.add(new LaneView(getImageView(t.getUrl()),
+            lanes.add(new LaneView(getImageView(getImage(t.getUrl())),
                        p.heightProperty().divide(LANE_NUM),
                        p.widthProperty()));
         } catch (FileNotFoundException e) {
@@ -203,7 +202,7 @@ public class GameScene extends Scene {
         for (EntityViewInfo p : toDraw) {
             final LaneView lane = lanes.get(p.getLaneNum());
             try {
-                final ImageView img = getImageView(p.getTexture());
+                final Image img = getImage(p.getTexture());
                 lane.drawEntity(img, p.getCenter(), p.getWidth());
             } catch (FileNotFoundException e) {
                 System.err.print(LOADING_ERROR + p.getTexture());

@@ -18,9 +18,9 @@ public class LaneView extends StackPane {
 
     /*
      * LaneView is an extension of a StackPane where the background image is drawn.
-     * All other entities are drawn on an AnchorPane right on top of the the StackPane.
+     * All other entities are drawn on a canvas right on top of the the StackPane.
      */
-    private final AnchorPane elements;
+    private final Canvas canvas;
     private ObservableDoubleValue sHeight;
     private ObservableDoubleValue sWidth;
 
@@ -29,8 +29,8 @@ public class LaneView extends StackPane {
      * By default a lane is a StackPane with a background image 
      * and an AnchorPane keeping drawn entities in place.
      * @param bg Background image for the lane
-     * @param height observable height of the lane
-     * @param width observable width of the lane
+     * @param height Observable height of the grid cell that contains the lane
+     * @param width Observable width of the grid cell that contains the lane
      */
     public LaneView(final ImageView bg, final ObservableDoubleValue height, final ObservableDoubleValue width) {
         this.sHeight = height;
@@ -40,10 +40,10 @@ public class LaneView extends StackPane {
         bg.fitWidthProperty().bind(width);
         bg.setSmooth(true);
 
-        elements = new AnchorPane();
+        canvas = new Canvas(height.doubleValue(), width.doubleValue());
 
         this.getChildren().add(bg);
-        this.getChildren().add(elements);
+        this.getChildren().add(canvas);
     }
 
     /**
@@ -51,7 +51,7 @@ public class LaneView extends StackPane {
      * It clears the list of AnchorPane's children
      */
     public void prepare() {
-        elements.getChildren().clear();
+        getGC().clearRect(0, 0, canvas.getWidth(), canvas.getHeight());
     }
 
     /**
@@ -60,14 +60,12 @@ public class LaneView extends StackPane {
      * @param center Where in the lane to draw the entity.
      * @param img The texture of the entity to draw on the lane.
      */
-    @SuppressWarnings("static-access")
-    public void drawEntity(final ImageView img, final Double center, final Double width) {
-        img.fitHeightProperty().bind(sHeight);
-        img.fitWidthProperty().multiply((sWidth.doubleValue() / img.getFitWidth()) * width );
-        final double imgWidth = img.getFitWidth();
-        elements.setTopAnchor(img, 0.1);
-        elements.setBottomAnchor(img, 0.1);
-        elements.setLeftAnchor(img, (sWidth.doubleValue() * center) - (imgWidth / 2));
-        elements.setRightAnchor(img, (sWidth.doubleValue() * (1 - center)) - (imgWidth / 2));
+    public void drawEntity(final Image img, final Double center, final Double width) {
+        GraphicsContext gc = getGC();
+        //gc.drawImage(img, x, y, w, h);
+    }
+
+    private GraphicsContext getGC() {
+        return canvas.getGraphicsContext2D();
     }
 }
