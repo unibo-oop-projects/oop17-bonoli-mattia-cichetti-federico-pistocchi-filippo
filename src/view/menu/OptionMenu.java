@@ -19,7 +19,7 @@ public class OptionMenu extends GridPane {
         resOpt.getItems().addAll("960x640", "1280x800", "1920x1080");
         Label dif = new Label("Difficulty Level");
         ChoiceBox<String> difOpt = new ChoiceBox<>();
-        difOpt.getItems().addAll("1", "2", "3", "4");
+        difOpt.getItems().addAll("EASY", "MEDIUM", "HARD");
         Label fps = new Label("FPS");
         ChoiceBox<String> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll("60", "30");

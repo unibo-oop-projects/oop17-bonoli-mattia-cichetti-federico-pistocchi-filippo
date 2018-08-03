@@ -15,17 +15,18 @@ public class MenuScene extends Scene {
      * HEIGHT of the menu screen.
      */
     private static final int HEIGHT = 600;
-    /**
-     * sets up the scene.
-     */
-    private MainMenu mainMenu = new MainMenu();
-    private OptionMenu optionMenu = new OptionMenu();
-    private LeaderboardMenu leaderMenu = new LeaderboardMenu();
+
+    private MainMenu mainMenu;
+    private OptionMenu optionMenu;
+    private LeaderboardMenu leaderMenu;
     /**
      * scene setup.
      */
     public MenuScene() {
         super(new MainMenu(), WIDTH, HEIGHT);
+        mainMenu = (MainMenu) this.getRoot();
+        optionMenu = new OptionMenu();
+        leaderMenu = new LeaderboardMenu();
     }
 
     /**
