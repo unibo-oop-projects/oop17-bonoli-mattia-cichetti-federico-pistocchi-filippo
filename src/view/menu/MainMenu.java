@@ -6,7 +6,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import view.MainClass;
+import view.View;
 
 /**
  * Layout for main menu.
@@ -34,13 +34,13 @@ public class MainMenu extends BorderPane {
         setAlignment(credits, Pos.BOTTOM_RIGHT);
 
         exit.setOnAction(e -> Platform.exit());
-        options.setOnAction(e -> MainClass.getMenuScene().setOptionMenu());
-        leaderboard.setOnAction(e -> MainClass.getMenuScene().setLeaderMenu());
+        options.setOnAction(e -> View.getMenuScene().setOptionMenu());
+        leaderboard.setOnAction(e -> View.getMenuScene().setLeaderMenu());
         start.setOnAction(e -> { 
-                MainClass.getStage().setScene(MainClass.getGameScene());
-                MainClass.getStage().centerOnScreen();
-                MainClass.getStage().setMinHeight(800);
-                MainClass.getStage().setMinWidth(600);
+                View.getStage().setScene(View.getGameScene());
+                View.getStage().centerOnScreen();
+                View.getStage().setMinHeight(800);
+                View.getStage().setMinWidth(600);
         });
     }
 

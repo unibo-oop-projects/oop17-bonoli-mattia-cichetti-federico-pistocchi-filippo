@@ -7,7 +7,7 @@ import view.menu.MenuScene;
 /**
  * Main class of the app, it contains the main stage.
  */
-public class MainClass extends Application {
+public class View extends Application {
 
     private static Stage mainStage;
     private static MenuScene menuScene = new MenuScene();
@@ -23,13 +23,6 @@ public class MainClass extends Application {
         mainStage.setResizable(true);
         mainStage.setScene(menuScene);
         mainStage.show();
-    }
-    /**
-     * launch the app.
-     * @param args optional arguments.
-     */
-    public static void main(final String[] args) {
-        launch(args);
     }
 
     /**

@@ -10,7 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import view.MainClass;
+import view.View;
 
 /**
  * layout for leaderboard menu.
@@ -35,7 +35,7 @@ public class LeaderboardMenu extends BorderPane {
             btnBox.setSpacing(50);
             HBox.setMargin(back, new Insets(50));
             setAlignment(btnBox, Pos.BOTTOM_CENTER);
-            back.setOnAction(e -> MainClass.getMenuScene().setMainMenu());
+            back.setOnAction(e -> View.getMenuScene().setMainMenu());
     }
 
 }
