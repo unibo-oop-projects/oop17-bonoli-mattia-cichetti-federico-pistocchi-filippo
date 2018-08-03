@@ -8,7 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
-import view.MainClass;
+import view.View;
 /**
  * end menu.
  */
@@ -30,8 +30,8 @@ public class EndMenu extends BorderPane {
         topBox.setAlignment(Pos.CENTER);
         setCenter(inputBox);
         setBottom(bottomBox);
-        leaderboardMenu.setOnAction(e -> MainClass.getMenuScene().setLeaderMenu());
-        mainMenu.setOnAction(e -> MainClass.getMenuScene().setMainMenu());
+        leaderboardMenu.setOnAction(e -> View.getMenuScene().setLeaderMenu());
+        mainMenu.setOnAction(e -> View.getMenuScene().setMainMenu());
         save.setOnAction(e -> { });
         //add new leaerboard entry, if username is empty show alert
         exit.setOnAction(e -> Platform.exit());
