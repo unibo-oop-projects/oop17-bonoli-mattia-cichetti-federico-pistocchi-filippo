@@ -18,8 +18,6 @@ import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
 import model.obstacle.ObstacleType;
-import model.turtle.TurtleManager;
-import model.turtle.TurtleManagerImpl;
 
 /**
  *
@@ -35,20 +33,17 @@ public final class WorldImpl implements World { //NOPMD
 
     private final List<Lane> lanes;
     private final List<Den> dens;
-    private final TurtleManager turtleManager;
 
     /**
      * 
      * @param lanes of the world.
      * @param obstacleReferences are the turtles that can go down.
      */
-    private WorldImpl(final List<Lane> lanes, final Set<Obstacle> turtleFlagged) {
+    private WorldImpl(final List<Lane> lanes) {
         this.lanes = lanes;
         this.dens = WorldImpl.DEN_CENTERS.stream()
                                          .map(p -> new DenImpl(p))
                                          .collect(Collectors.toList());
-        this.turtleManager = new TurtleManagerImpl(turtleFlagged);
-        new Thread(this.turtleManager).start();
     }
 
     /**
@@ -56,7 +51,6 @@ public final class WorldImpl implements World { //NOPMD
      */
     public static class Builder {
 
-        private final Set<Obstacle> turtleReference = new HashSet<>();
         private final List<Lane> lanes = new LinkedList<>();
 
         /**
@@ -143,7 +137,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
-                return new WorldImpl(this.lanes, this.turtleReference);
+                return new WorldImpl(this.lanes);
             }
         }
 
@@ -198,11 +192,6 @@ public final class WorldImpl implements World { //NOPMD
     @Override
     public List<Den> getDen() {
         return this.dens;
-    }
-
-    @Override
-    public TurtleManager geTurtleManager() {
-        return this.turtleManager;
     }
 
 }

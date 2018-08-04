@@ -4,7 +4,7 @@ import java.util.List;
 
 import model.den.Den;
 import model.lane.Lane;
-import model.turtle.TurtleManager;
+
 
 /**
  * This interface represents the main game field.
@@ -36,11 +36,5 @@ public interface World {
      * @return a list of Den.
      */
     List<Den> getDen();
-
-    /**
-     * 
-     * @return the TurtleManager.
-     */
-    TurtleManager geTurtleManager();
 
 }

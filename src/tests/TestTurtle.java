@@ -33,7 +33,5 @@ public class TestTurtle {
 
         world.getLane().get(10).getObstacle().forEach(o -> System.out.println(o.getCenter()));
 
-        world.getLane().get(10).getObstacle().forEach(o -> System.out.println(world.geTurtleManager().isTurtleFlagged(o)));
-
     }
 }
