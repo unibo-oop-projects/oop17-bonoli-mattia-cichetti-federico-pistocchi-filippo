@@ -119,7 +119,7 @@ public final class WorldImpl implements World { //NOPMD
         /**
          * @return the class World builded.
          */
-        public World build() { // gestione che le lane siano 5 street e poi 5 river
+        public World build() {
             if (this.lanes.size() != World.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
