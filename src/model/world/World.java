@@ -20,7 +20,7 @@ public interface World {
     /**
      * The right limit of the field.
      */
-    int RIGHT_LIMIT = 1000;
+    int RIGHT_LIMIT = 100;
 
     /**
      * The left limit of the field.
