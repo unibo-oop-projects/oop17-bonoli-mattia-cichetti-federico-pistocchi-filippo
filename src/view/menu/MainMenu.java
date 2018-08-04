@@ -71,7 +71,7 @@ public class MainMenu extends BorderPane {
                     + "Try to avoid cars and get to the safe\n"
                     + "and warm home! Along the path you may find\n"
                     + "some strange \"things\", it's up to you to\n"
-                    + "decide if it's worth taking it!");
+                    + "decide if it's worth taking them!");
             creditsAlert.showAndWait();
         });
     }
