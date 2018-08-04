@@ -1,11 +1,7 @@
 package model.obstacle;
 
 /**
-<<<<<<< HEAD
- * 
-=======
  *
->>>>>>> MERGING
  */
 public class ObstacleImpl implements Obstacle {
 
