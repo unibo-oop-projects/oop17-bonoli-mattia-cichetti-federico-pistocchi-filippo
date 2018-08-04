@@ -1,16 +1,19 @@
 package view.menu;
 
+import java.util.Arrays;
+
 import javafx.application.Platform;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import view.GameScene;
+import view.TextureLocation;
 import view.View;
+import view.ViewableEntity;
 
 /**
  * Layout for main menu.
@@ -18,9 +21,10 @@ import view.View;
 public class MainMenu extends BorderPane {
 
     /**
-     * 
+     * @param width The width of the stage.
+     * @param height The height of the stage.
      */
-    public MainMenu() {
+    public MainMenu(final double width, final double height) {
         Text logo = new Text("FROGGER");
         Button start = new Button("START GAME");
         Button options = new Button("OPTIONS");
@@ -42,10 +46,15 @@ public class MainMenu extends BorderPane {
         options.setOnAction(e -> View.getMenuScene().setOptionMenu());
         leaderboard.setOnAction(e -> View.getMenuScene().setLeaderMenu());
         start.setOnAction(e -> { 
-                View.getStage().setScene(View.getGameScene());
-                View.getStage().centerOnScreen();
-                View.getStage().setMinHeight(800);
-                View.getStage().setMinWidth(600);
+            GameScene s = View.getGameScene();
+            View.getStage().setScene(s);
+            View.getStage().centerOnScreen();
+            View.getStage().setMinHeight(800);
+            View.getStage().setMinWidth(600);
+            s.initialize();
+
+            //this is an example of how to initially draw the frog 
+            s.drawEntities(Arrays.asList(new ViewableEntity(45, 10, TextureLocation.FROG.getUrl(), 12)));
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.INFORMATION);
@@ -66,4 +75,4 @@ public class MainMenu extends BorderPane {
             creditsAlert.showAndWait();
         });
     }
-}       
+}

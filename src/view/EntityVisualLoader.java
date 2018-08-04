@@ -42,12 +42,15 @@ public final class EntityVisualLoader {
      * @throws FileNotFoundException 
      */
     public Image getResource(final String s) throws FileNotFoundException {
-        //If Image was cached already, the method takes it from the internal map, so it's faster
-        //and doesn't need access to the filesystem.
+        /*
+         *      If Image was cached already, the method takes 
+         *      it from the internal map, so it's faster
+         *      and doesn't need access to the filesystem.
+         */ 
         if (cache.containsKey(s)) {
             return cache.get(s);
         }
-        //else: Image is loaded from file.
+        /*      Otherwise: Image is loaded from file.        */
         BufferedInputStream str = new BufferedInputStream(new FileInputStream(s));
         final Image img = new Image(str);
         cache.put(s, img);

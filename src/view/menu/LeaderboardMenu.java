@@ -19,6 +19,9 @@ public class LeaderboardMenu extends BorderPane {
 
     private List<Label> labels;
 
+    /**
+     * 
+     */
     public LeaderboardMenu() {
             labels = new ArrayList<>();
             final Label msg = new Label("No score yet");
