@@ -57,6 +57,9 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addSafeLane() {
+            if (this.lanes.size() != 0 || this.lanes.size() != LAST_STREET_LANE) {
+                throw new UnsupportedOperationException();
+            }
             this.lanes.add(new SafeLane());
             return this;
         }
