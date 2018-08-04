@@ -1,13 +1,9 @@
 package view;
 
-import java.util.HashSet;
-import java.util.Set;
-
 import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import utilities.Pair;
 import view.menu.MenuScene;
 
 /**

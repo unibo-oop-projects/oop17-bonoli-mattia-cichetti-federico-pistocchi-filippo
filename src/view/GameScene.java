@@ -5,6 +5,7 @@ import static view.TextureLocation.*;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -21,14 +22,16 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Pane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import javafx.stage.Screen;
 import javafx.scene.shape.Rectangle;
 
 /**
  * This is the main game window. Static final fields will be updated when a controller is available. 
  */
-public class GameScene extends Scene {
+public class GameScene extends Scene implements Game {
 
     //Static constants
     private static final double CORNER_OFFSET = 3.0;
@@ -36,15 +39,19 @@ public class GameScene extends Scene {
     private static final double LIVES_DIMENSION = 20.0;
     private static final double INSETS_TOP = 15;
     private static final double BASE_INSET = 25;
+    private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
     //Temporary constants
-    private static final int LANE_NUM = 13;
-    private static final double RATIO = 10;
-    private static final int TIME = 15;
+    private final int LANE_NUM = 13;
+    private final int TIME = 15;
     //Property for the timer component
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
     private List<LaneView> lanes;
+    private final GridPane viewStack;
+    private final GridPane timeGrid;
+    private final GridPane scoreGrid;
+    private final GridPane lives;
     private static final AnchorPane OUTER = new AnchorPane();
     //View elements to be changed dynamically
     private final Label scoreLabel;
@@ -70,7 +77,7 @@ public class GameScene extends Scene {
         /*TOP*/
 
         //A Grid that must be shown in the top-right corner of the window
-        GridPane timeGrid = new GridPane();
+        timeGrid = new GridPane();
         timeGrid.setHgap(10);
         //ProgressBar will show the correct remaining time #when a timer will be implemented
         ProgressBar timer = new ProgressBar();
@@ -82,26 +89,9 @@ public class GameScene extends Scene {
         /*MID*/
 
         //A GridPane is used to keep all lanes.
-        GridPane viewStack = new GridPane();
-        //Instantiate LANE_NUM lanes + 1 last lane of dens.
-        lanes = new ArrayList<>();
-        for (int i = 0; i < LANE_NUM; i++) {
-            if (i == 0) {
-                addLane(LANE_END, viewStack);
-            } else if (i > 0 && i < LANE_NUM / 2) {
-                addLane(WATER, viewStack);
-            } else if (i == LANE_NUM / 2) {
-                addLane(LANE_MID, viewStack);
-            } else if (i > LANE_NUM / 2 && i < LANE_NUM - 1) {
-                addLane(STREET, viewStack);
-            } else if (i == LANE_NUM - 1) {
-                addLane(LANE_FIRST, viewStack);
-            }
-        }
-        lanes.forEach(l -> {
-            viewStack.addRow(lanes.indexOf(l), l);
-        });
+        viewStack = new GridPane();
         viewStack.setGridLinesVisible(true);
+        lanes = new ArrayList<>();
 
         /*BOTTOM*/
 
@@ -111,7 +101,7 @@ public class GameScene extends Scene {
  *       or does something that involves score changes.
  *       This component will be anchored in the bottom-left corner.
  */
-        GridPane scoreGrid = new GridPane();
+        scoreGrid = new GridPane();
         scoreGrid.setAlignment(Pos.BOTTOM_LEFT);
         scoreGrid.setHgap(10);
         scoreLabel = new Label(Integer.toString(0));
@@ -124,7 +114,7 @@ public class GameScene extends Scene {
  *      This will be updated when a life is lost or gained.
  *      This component will be anchored in the bottom-right corner.
  */
-        GridPane lives = new GridPane();
+        lives = new GridPane();
         lives.setHgap(LIVES_OFFSET);
         lives.setAlignment(Pos.BOTTOM_RIGHT);
         livingRepr = new HBox(10);
@@ -179,11 +169,13 @@ public class GameScene extends Scene {
      * @param t The TextureLocation to be rendered on the lane (background image)
      * @param p The pane that contains the lane, so that we can use its height and width.
      */
-    private void addLane(final TextureLocation t, final Pane p) {
+    private void addLane(final TextureLocation t, final GridPane p, final int index) {
         try {
-            lanes.add(new LaneView(getImageView(getImage(t.getUrl())),
-                       p.heightProperty().divide(LANE_NUM),
-                       p.widthProperty()));
+            LaneView l = new LaneView(getImageView(getImage(t.getUrl())),
+                                        p.heightProperty().divide(LANE_NUM),
+                                        p.widthProperty());
+            lanes.add(l);
+            p.addRow(index, l);
         } catch (FileNotFoundException e) {
             System.err.print(LOADING_ERROR + t.getUrl());
         }
@@ -196,13 +188,13 @@ public class GameScene extends Scene {
      *          First Pair contains width and center of entity.
      *          Second Pair contains lane number and texture location.
      */
-    public void drawEntities(final Collection<EntityViewInfo> toDraw) {
+    public void drawEntities(final Collection<ViewableEntity> toDraw) {
         lanes.forEach(l -> l.prepare());
-        for (EntityViewInfo p : toDraw) {
+        for (ViewableEntity p : toDraw) {
             final LaneView lane = lanes.get(p.getLaneNum());
             try {
                 final Image img = getImage(p.getTexture());
-                lane.drawEntity(img, p.getCenter(), p.getWidth());
+                lane.drawEntity(img, p.getPosition(), p.getWidth());
             } catch (FileNotFoundException e) {
                 System.err.print(LOADING_ERROR + p.getTexture());
             }
@@ -226,6 +218,27 @@ public class GameScene extends Scene {
         livingRepr.getChildren().clear();
         IntStream.range(0, livesNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
                                    .forEach(b -> livingRepr.getChildren().add(b));
+    }
+
+    /**
+     * Builds the game world grid. It needs to be called after the creation of the GameScene
+     * and before drawing any Entity on the Game world.
+     */
+    public void initialize() {
+      //Instantiate LANE_NUM lanes + 1 last lane of dens.
+        for (int i = 0; i < LANE_NUM; i++) {
+            if (i == 0) {
+                addLane(LANE_END, viewStack, i);
+            } else if (i > 0 && i < LANE_NUM / 2) {
+                addLane(WATER, viewStack, i);
+            } else if (i == LANE_NUM / 2) {
+                addLane(LANE_MID, viewStack, i);
+            } else if (i > LANE_NUM / 2 && i < LANE_NUM - 1) {
+                addLane(STREET, viewStack, i);
+            } else if (i == LANE_NUM - 1) {
+                addLane(LANE_FIRST, viewStack, i);
+            }
+        }
     }
 }
 
