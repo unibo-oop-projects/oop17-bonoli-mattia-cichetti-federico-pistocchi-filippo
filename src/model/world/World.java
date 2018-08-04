@@ -20,12 +20,12 @@ public interface World {
     /**
      * The right limit of the field.
      */
-    int RIGHT_LIMIT = 100;
+    double RIGHT_LIMIT = 100;
 
     /**
      * The left limit of the field.
      */
-    int LEFT_LIMIT = 0;
+    double LEFT_LIMIT = 0;
 
     /**
      * @return a list of lane.
