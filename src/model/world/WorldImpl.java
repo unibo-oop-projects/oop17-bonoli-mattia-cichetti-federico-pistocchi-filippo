@@ -95,7 +95,6 @@ public final class WorldImpl implements World { //NOPMD
         /**
          * Add a river with turtles.
          * @param speed is the velocity of turtles.
-         * @param numOfGroup is the number of groups of turtles.
          * @param grouppedBy is the number of turtles in a group.
          * @return the builder.
          */
@@ -142,7 +141,7 @@ public final class WorldImpl implements World { //NOPMD
                     loop++;
                 }
                 distance += ObstacleType.TURTLE.getDistance() * grouppedBy;
-                if ((ObstacleType.TURTLE.getWidth() / 2 * (counter + loop + 2 * grouppedBy) + distance) > World.RIGHT_LIMIT) {
+                if ((ObstacleType.TURTLE.getWidth() / 2 * (counter + loop + grouppedBy) + distance + ObstacleType.TURTLE.getWidth() / 2) > World.RIGHT_LIMIT) {
                     stop = true;
                 }
             }
