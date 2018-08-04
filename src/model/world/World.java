@@ -5,6 +5,7 @@ import java.util.List;
 import model.den.Den;
 import model.lane.Lane;
 
+
 /**
  * This interface represents the main game field.
  * It consists of lanes and dens.

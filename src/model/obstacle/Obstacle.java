@@ -1,7 +1,12 @@
 package model.obstacle;
 
 /**
+<<<<<<< HEAD
  * This interface represents obstacle moving in lanes.
+=======
+ * This interfaces represents each objects moving in lanes.
+ *
+>>>>>>> MERGING
  */
 public interface Obstacle {
 

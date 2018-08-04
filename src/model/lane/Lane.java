@@ -25,7 +25,7 @@ public interface Lane {
     LaneType getLaneType();
 
     /**
-     * @return the set of obstacles present in the lane.
+     * @return a list of obstacles present in the lane.
      */
     List<Obstacle> getObstacle();
 

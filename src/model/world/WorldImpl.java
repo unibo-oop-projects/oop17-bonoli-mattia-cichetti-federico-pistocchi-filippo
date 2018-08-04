@@ -1,7 +1,6 @@
 package model.world;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -36,12 +35,13 @@ public final class WorldImpl implements World { //NOPMD
     /**
      * 
      * @param lanes of the world.
+     * @param obstacleReferences are the turtles that can go down.
      */
     private WorldImpl(final List<Lane> lanes) {
-        this.lanes = Collections.unmodifiableList(lanes);
-        this.dens = Collections.unmodifiableList(WorldImpl.DEN_CENTERS.stream()
-                                                                      .map(p -> new DenImpl(p))
-                                                                      .collect(Collectors.toList()));
+        this.lanes = lanes;
+        this.dens = WorldImpl.DEN_CENTERS.stream()
+                                         .map(p -> new DenImpl(p))
+                                         .collect(Collectors.toList());
     }
 
     /**
@@ -69,10 +69,6 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            final int firstRiver = 6;
-            if (this.lanes.size() > firstRiver) {
-                throw new UnsupportedOperationException();
-            }
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
@@ -81,7 +77,7 @@ public final class WorldImpl implements World { //NOPMD
         }
 
         /**
-         * Add a river in the world, only logs can pass through the river.
+         * Add a river with logs in the world.
          * 
          * @param speed is the velocity of obstacles.
          * @param obstacleType is the type of obstacles.
@@ -89,10 +85,6 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
-            final int firstRiver = 6;
-            if (this.lanes.size() < firstRiver) {
-                throw new UnsupportedOperationException();
-            }
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
@@ -101,9 +93,22 @@ public final class WorldImpl implements World { //NOPMD
         }
 
         /**
+         * Add a river with turtles.
+         * @param speed is the velocity of turtles.
+         * @param numOfGroup is the number of groups of turtles.
+         * @param grouppedBy is the number of turtles in a group.
+         * @return the builder.
+         */
+        public Builder addRiverWithTurtle(final int speed, final int numOfGroup, final int grouppedBy) {
+            // missing some checks
+            this.lanes.add(new LaneWithObstacles(this.createTurtleSet(numOfGroup, grouppedBy), speed, LaneType.RIVER));
+            return this;
+        }
+
+        /**
          * @return the class World builded.
          */
-        public World build() {
+        public World build() { // gestione che le lane siano 5 street e poi 5 river
             if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
@@ -122,6 +127,25 @@ public final class WorldImpl implements World { //NOPMD
                             .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
                             .collect(Collectors.toList());
         }
+
+        private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) { // gestione input grandi e impossibili
+            final List<Obstacle> turtleSet = new LinkedList<>();
+            // flaggare le tarte
+            int loop = 0;
+            int counter = 1;
+            double distance = 0;
+            for (int i = 0; i < numberOfGroup; i++) {
+                for (int j = 0; j < grouppedBy; j++) {
+                    final Obstacle obstacle = new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + loop) + distance, ObstacleType.TURTLE);
+                    turtleSet.add(obstacle);
+                    counter++;
+                    loop++;
+                }
+                distance += ObstacleType.TURTLE.getDistance() * grouppedBy;
+            }
+            return turtleSet;
+        }
+
     }
 
     /**

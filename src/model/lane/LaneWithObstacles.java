@@ -33,9 +33,9 @@ public class LaneWithObstacles extends AbstractLane {
     @Override
     public void update() { // dove c'è zero c'era una replace const
         this.obstacleSet.forEach(o -> {
-            if (o.getCenter() > (World.RIGHT_LIMIT + o.getWidth() / 2 + 0) && speed > 0) {
+            if (o.getCenter() >= (World.RIGHT_LIMIT + o.getWidth() / 2 + 0) && speed > 0) {
                 o.setCenter(World.LEFT_LIMIT - o.getWidth() / 2);
-            } else if (o.getCenter() < (World.LEFT_LIMIT - o.getWidth() / 2 - 0) && speed < 0) {
+            } else if (o.getCenter() <= (World.LEFT_LIMIT - o.getWidth() / 2 - 0) && speed < 0) {
                 o.setCenter(World.RIGHT_LIMIT + o.getWidth() / 2);
             } else {
                 o.setCenter(o.getCenter() + this.speed);
