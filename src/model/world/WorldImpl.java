@@ -99,7 +99,9 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiverWithTurtle(final int speed, final int grouppedBy) {
-            // missing some checks
+            if (grouppedBy == 0 || grouppedBy > 4) {
+                throw new IllegalArgumentException();
+            }
             this.lanes.add(new LaneWithObstacles(this.createTurtleSet(grouppedBy), speed, LaneType.RIVER));
             return this;
         }
