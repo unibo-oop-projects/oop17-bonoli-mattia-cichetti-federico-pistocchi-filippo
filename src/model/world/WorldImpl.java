@@ -27,7 +27,8 @@ public final class WorldImpl implements World { //NOPMD
      */
 
     private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
-    private static final int NUMBER_OF_LANE = 12;
+    private static final int FIRST_RIVER_LANE = 8;
+    private static final int LAST_STREET_LANE = 6;
 
     private final List<Lane> lanes;
     private final List<Den> dens;
@@ -69,6 +70,9 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            if (this.lanes.size() > LAST_STREET_LANE) {
+                throw new UnsupportedOperationException();
+            }
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
@@ -85,6 +89,9 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+            if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
+                throw new UnsupportedOperationException();
+            }
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
@@ -110,7 +117,7 @@ public final class WorldImpl implements World { //NOPMD
          * @return the class World builded.
          */
         public World build() { // gestione che le lane siano 5 street e poi 5 river
-            if (this.lanes.size() != WorldImpl.NUMBER_OF_LANE) {
+            if (this.lanes.size() != World.NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
                 return new WorldImpl(this.lanes);

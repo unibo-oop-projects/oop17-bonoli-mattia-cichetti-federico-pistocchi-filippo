@@ -13,43 +13,48 @@ public enum ObstacleType {
     /**
      *
      */
-    TRUCK(101, 30, ObstacleBaseType.VEHICLE, 3, "res/img/obstacles/car/car_l.png"),
+    TRUCK(12.27, 30, ObstacleBaseType.VEHICLE, 3, "res/img/obstacles/car/car_l.png"),
 
     /**
      *
      */
-    PURPLE_CAR(5, 3, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_s.png"),
+    PURPLE_CAR(7.27, 3, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_s.png"),
 
     /**
      *
      */
-    RACE_CAR(75, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m.png"),
-
-    /**
-     *
-     */
-    WHITE_CAR(75, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m2.png"),
-
-
-    /**
-     *
-     */
-    BIG_LOG(501, 30, ObstacleBaseType.LOG, 1, "res/img/obstacles/log/log_l.png"),
-
-    /**
-     *
-     */
-    MEDIUM_LOG(301, 30, ObstacleBaseType.LOG, 2, "res/img/obstacles/log/log_m.png"),
-
-    /**
-     *
-     */
-    SMALL_LOG(201, 30, ObstacleBaseType.LOG, 4, "res/img/obstacles/log/log_s.png"),
+    RACE_CAR(7.27, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m.png"),
 
     /**
      * 
      */
-    TURTLE(20, 30, ObstacleBaseType.TURTLE, 4, "TODO");
+    YELLOW_CAR(7.27, 30, ObstacleBaseType.VEHICLE, 4, "TODO"),
+
+    /**
+     *
+     */
+    WHITE_CAR(6.36, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m2.png"),
+
+
+    /**
+     *
+     */
+    BIG_LOG(40.90, 30, ObstacleBaseType.LOG, 1, "res/img/obstacles/log/log_l.png"),
+
+    /**
+     *
+     */
+    MEDIUM_LOG(26.36, 30, ObstacleBaseType.LOG, 2, "res/img/obstacles/log/log_m.png"),
+
+    /**
+     *
+     */
+    SMALL_LOG(19.09, 30, ObstacleBaseType.LOG, 4, "res/img/obstacles/log/log_s.png"),
+
+    /**
+     * 
+     */
+    TURTLE(6.36, 30, ObstacleBaseType.TURTLE, 4, "TODO");
 
 
     private final double width;
