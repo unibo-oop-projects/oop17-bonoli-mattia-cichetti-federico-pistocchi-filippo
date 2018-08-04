@@ -1,4 +1,4 @@
-package view;
+package view.game;
 
 /**
  * This class makes it easier and more readable to send information from the controller 

@@ -1,11 +1,10 @@
-package view;
+package view.game;
 
 import static view.TextureLocation.*;
 
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.IntStream;
 
@@ -21,11 +20,10 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import javafx.stage.Screen;
+import view.EntityVisualLoader;
+import view.TextureLocation;
 import javafx.scene.shape.Rectangle;
 
 /**
@@ -42,8 +40,8 @@ public class GameScene extends Scene implements Game {
     private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
     //Temporary constants
-    private final int LANE_NUM = 13;
-    private final int TIME = 15;
+    private static final int LANE_NUM = 13;
+    private static final int TIME = 15;
     //Property for the timer component
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
@@ -90,7 +88,6 @@ public class GameScene extends Scene implements Game {
 
         //A GridPane is used to keep all lanes.
         viewStack = new GridPane();
-        viewStack.setGridLinesVisible(true);
         lanes = new ArrayList<>();
 
         /*BOTTOM*/

@@ -8,7 +8,11 @@ import view.View;
  */
 public class ApplicationLauncher {
 
-    public static void main (String [] args) {
+    /**
+     * Starts the application.
+     * @param args additional command-line arguments
+     */
+    public static void main(final String[] args) {
         Application.launch(View.class);
     }
 }

@@ -1,4 +1,4 @@
-package view;
+package view.game;
 
 import javafx.beans.value.ObservableDoubleValue;
 import javafx.scene.canvas.Canvas;
@@ -69,17 +69,17 @@ public class LaneView extends AnchorPane {
 
         @Override
         public boolean isResizable() {
-                return true;
+            return true;
         }
 
         @Override
         public double prefHeight(final double width) {
-                return getHeight();
+            return getHeight();
         }
 
         @Override
         public double prefWidth(final double height) {
-                return getWidth();
+            return getWidth();
         }
     }
 }
