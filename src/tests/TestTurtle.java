@@ -24,10 +24,10 @@ public class TestTurtle {
                 .addStreet(2, ObstacleType.TRUCK, 3)
                 .addStreet(2, ObstacleType.TRUCK, 3)
                 .addSafeLane()
-                .addRiverWithTurtle(2, 3, 3)
+                .addRiverWithTurtle(2, 3)
                 .addRiver(2, ObstacleType.MEDIUM_LOG, 2)
                 .addRiver(4, ObstacleType.SMALL_LOG, 4)
-                .addRiverWithTurtle(3, 3, 2)
+                .addRiverWithTurtle(3, 2)
                 .addRiver(4, ObstacleType.SMALL_LOG, 4)
                 .build();
 

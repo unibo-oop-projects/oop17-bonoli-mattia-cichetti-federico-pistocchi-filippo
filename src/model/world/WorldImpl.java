@@ -99,9 +99,9 @@ public final class WorldImpl implements World { //NOPMD
          * @param grouppedBy is the number of turtles in a group.
          * @return the builder.
          */
-        public Builder addRiverWithTurtle(final int speed, final int numOfGroup, final int grouppedBy) {
+        public Builder addRiverWithTurtle(final int speed, final int grouppedBy) {
             // missing some checks
-            this.lanes.add(new LaneWithObstacles(this.createTurtleSet(numOfGroup, grouppedBy), speed, LaneType.RIVER));
+            this.lanes.add(new LaneWithObstacles(this.createTurtleSet(grouppedBy), speed, LaneType.RIVER));
             return this;
         }
 
@@ -128,13 +128,13 @@ public final class WorldImpl implements World { //NOPMD
                             .collect(Collectors.toList());
         }
 
-        private List<Obstacle> createTurtleSet(final int numberOfGroup, final int grouppedBy) { // gestione input grandi e impossibili
+        private List<Obstacle> createTurtleSet(final int grouppedBy) {
             final List<Obstacle> turtleSet = new LinkedList<>();
-            // flaggare le tarte
             int loop = 0;
             int counter = 1;
             double distance = 0;
-            for (int i = 0; i < numberOfGroup; i++) {
+            boolean stop = false;
+            while (!stop) {
                 for (int j = 0; j < grouppedBy; j++) {
                     final Obstacle obstacle = new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + loop) + distance, ObstacleType.TURTLE);
                     turtleSet.add(obstacle);
@@ -142,6 +142,9 @@ public final class WorldImpl implements World { //NOPMD
                     loop++;
                 }
                 distance += ObstacleType.TURTLE.getDistance() * grouppedBy;
+                if ((ObstacleType.TURTLE.getWidth() / 2 * (counter + loop + 2 * grouppedBy) + distance) > World.RIGHT_LIMIT) {
+                    stop = true;
+                }
             }
             return turtleSet;
         }
