@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import view.game.GameScene;
 import view.menu.MenuScene;
 
 /**
@@ -14,6 +15,7 @@ public class View extends Application {
     private static Stage mainStage;
     private static MenuScene menuScene;
     private static GameScene gameScene;
+
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;

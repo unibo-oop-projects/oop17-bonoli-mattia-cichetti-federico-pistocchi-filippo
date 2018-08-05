@@ -10,10 +10,10 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import view.GameScene;
+import view.game.GameScene;
 import view.TextureLocation;
 import view.View;
-import view.ViewableEntity;
+import view.game.ViewableEntity;
 
 /**
  * Layout for main menu.
