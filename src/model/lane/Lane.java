@@ -30,23 +30,6 @@ public interface Lane {
     List<Obstacle> getObstacle();
 
     /**
-     * @return a set containing the mods that are present the lane.
-     */
-    Set<Mod> getMod();
-
-    /**
-     * Adds a mod in the lane.
-     * @param mod the mod to add.
-     */
-    void attachMod(Mod mod);
-
-    /**
-     * Removes a given mod in the lane.
-     * @param mod the mod to remove.
-     */
-    void detachMod(Mod mod);
-
-    /**
      * @return the speed of obstacles in the lane. 
      */
     double getSpeed();

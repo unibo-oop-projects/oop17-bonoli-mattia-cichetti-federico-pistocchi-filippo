@@ -12,9 +12,9 @@ public enum ModType {
    /**
     * FASTERSPEED is a malus that modifies lane objects' speed.
     */
-   FASTERSPEED(g -> {
-       g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() * 2));
-   }),
+   FASTERSPEED(g -> g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() * 2)),
+               g -> g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() / 2)),
+               600),
 
    /**
     * INVERTEDCONTROLS is a malus that modifies how the frog reacts to player's commands.
@@ -23,50 +23,53 @@ public enum ModType {
     * LEFT will move the frog RIGHT
     * RIGHT will move the frog LEFT
     */
-   INVERTEDCONTROLS(g -> { }),
+   INVERTEDCONTROLS(g -> { }, g -> { }, 600),
 
    /**
     * LESSTIME malus simply subtracts some time from the timer.
     */
-   LESSTIME(g -> { }),
+   LESSTIME(g -> { }, g -> { }, 1),
 
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART(g -> { }),
+   RESTART(g -> { }, g -> { }, 1),
 
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
     * bonus) doubles each of the frog's movement by two.
     */
-   DOUBLEJUMP(g -> { }),
+   DOUBLEJUMP(g -> { }, g -> { }, 600),
 
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
     */
-   ADDSCORE(g -> { }),
+   ADDSCORE(g -> { }, g -> { }, 1),
 
    /**
     * ADDLIFE adds a life to the frog.
     */
-   ADDLIFE(g -> { }),
+   ADDLIFE(g -> { }, g -> { }, 1),
 
    /**
     * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
     * the game ends.
     */
-   SUBTRACTLIFE(g -> { });
+   SUBTRACTLIFE(g -> { }, g -> { }, 1);
 
 /********************************************************************************/
 
     /* All mods visually look the same, so LENGTH and TEXTURE are constants.    */
     private static final double LENGTH = 1;
     private static final String TEXTURE = "res/img/mod.png";
-    /* A ModType also contains the mod it gives name to.                        */
     private final Mod mod;
+    private final Mod fixer;
+    private final double timeActive;
 
-    ModType(final Mod m) {
+    ModType(final Mod m, final Mod fixer, final double timeActive) {
         this.mod = m;
+        this.fixer = fixer;
+        this.timeActive = timeActive;
     }
 
     /**
@@ -96,5 +99,22 @@ public enum ModType {
      */
     public Mod getMod() {
         return this.mod;
+    }
+
+    /**
+     * This method is a getter for the fixer, that is what the mod does once it is
+     * deactivated.
+     * @return the fixer to be executed.
+     */
+    public Mod getFixer() {
+        return this.fixer;
+    }
+
+    /**
+     * This method is a getter for the time this mod stays activated.
+     * @return the time this mod stays active for.
+     */
+    public double getTimeActive() {
+        return this.timeActive;
     }
 }
