@@ -23,18 +23,17 @@ public enum ObstacleType {
     /**
      *
      */
-    RACE_CAR(7.27, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m.png"),
+    RACE_CAR(7.27, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m3.png"),
 
     /**
      * 
      */
-    YELLOW_CAR(7.27, 30, ObstacleBaseType.VEHICLE, 4, "TODO"),
+    YELLOW_CAR(7.27, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m.png"),
 
     /**
      *
      */
     WHITE_CAR(6.36, 30, ObstacleBaseType.VEHICLE, 4, "res/img/obstacles/car/car_m2.png"),
-
 
     /**
      *
@@ -54,7 +53,7 @@ public enum ObstacleType {
     /**
      * 
      */
-    TURTLE(6.36, 30, ObstacleBaseType.TURTLE, 4, "TODO");
+    TURTLE(6.36, 30, ObstacleBaseType.TURTLE, 4, "res/img/turtle/turtle.png");
 
 
     private final double width;
