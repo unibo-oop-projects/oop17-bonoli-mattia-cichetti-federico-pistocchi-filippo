@@ -12,50 +12,66 @@ public enum ModType {
    /**
     * FASTERSPEED is a malus that modifies lane objects' speed.
     */
-   FASTERSPEED,
+   FASTERSPEED(g -> {
+       g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() * 2));
+   }),
+
    /**
-    * INVERTEDCONTROLS is a malus that modifies howmalus the frog reacts to player's commands.
+    * INVERTEDCONTROLS is a malus that modifies how the frog reacts to player's commands.
     * UP will move the frog DOWN
     * DOWN will move the frog UP
     * LEFT will move the frog RIGHT
     * RIGHT will move the frog LEFT
     */
-   INVERTEDCONTROLS,
+   INVERTEDCONTROLS(g -> { }),
+
    /**
     * LESSTIME malus simply subtracts some time from the timer.
     */
-   LESSTIME,
+   LESSTIME(g -> { }),
+
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART,
+   RESTART(g -> { }),
+
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
     * bonus) doubles each of the frog's movement by two.
     */
-   DOUBLEJUMP,
+   DOUBLEJUMP(g -> { }),
+
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
     */
-   ADDSCORE,
+   ADDSCORE(g -> { }),
+
    /**
     * ADDLIFE adds a life to the frog.
     */
-   ADDLIFE,
+   ADDLIFE(g -> { }),
+
    /**
     * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
     * the game ends.
     */
-   SUBTRACTLIFE;
+   SUBTRACTLIFE(g -> { });
 
-    /* All Mods visually look the same, so the LENGTH constant defines the square length */
+/********************************************************************************/
+
+    /* All mods visually look the same, so LENGTH and TEXTURE are constants.    */
     private static final double LENGTH = 1;
-    /* Also, all Mods look the same (but this is easily changeable creating a constructor
-     * similar to ObstacleBaseType's enum                                               */
     private static final String TEXTURE = "res/img/mod.png";
+    /* A ModType also contains the mod it gives name to.                        */
+    private final Mod mod;
+
+    ModType(final Mod m) {
+        this.mod = m;
+    }
 
     /**
-     * This method returns the length of the Mod object. A Mod object is a square sized length*length
+     * This method returns the length of the Mod object.
+     * A Mod object is a square sized length*length.
      * @return length of the Mod object
      */
     public double getLength() {
@@ -63,12 +79,22 @@ public enum ModType {
     }
 
     /**
-     * This method returns the String indicating the location of the texture for the mod type.
-     * In the original game all mods look the same, but with changes in the future
-     * any mod might have a different texture.
+     * This method returns the String indicating 
+     * the location of the texture for the mod type.
+     * In the original game all mods look the same, 
+     * but with changes in the future any mod might 
+     * have a different texture.
      * @return texture The location of the mod.
      */
     public String getTextureLocation() {
         return TEXTURE;
+    }
+
+    /**
+     * This method is a getter for the mod.
+     * @return the mod to be executed.
+     */
+    public Mod getMod() {
+        return this.mod;
     }
 }

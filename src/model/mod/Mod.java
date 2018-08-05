@@ -1,19 +1,16 @@
 package model.mod;
 
+import controller.GameLoop;
+
 /**
- *
+ * Functional interface for a Mod object. It takes the GameLoop the mod has effects on as an argument
+ * and makes changes to the elements inside it.
  */
 public interface Mod {
 
     /**
-     * 
-     * @return Mod type as a value of the ModType enumeration
+     * Changes the elements of the GameLoop passed as an argument.
+     * @param game The GameLoop this mod has effects on
      */
-    ModType getType();
-
-    /**
-     * 
-     * @return center of the Mod
-     */
-    int getCenter();
+    void execute(GameLoop game);
 }
