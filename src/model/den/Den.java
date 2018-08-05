@@ -2,7 +2,7 @@ package model.den;
 
 /**
  * This interface represents the top lane of the game world.
- * It's a lane with many dens the frog can safely jump into.
+ * It's a lane with many dens the frog can safely jumps into.
  * Dens can be free or not.
  * A frog can only jump into free dens.
  */
