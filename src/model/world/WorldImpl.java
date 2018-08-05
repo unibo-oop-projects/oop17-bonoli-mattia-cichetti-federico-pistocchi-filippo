@@ -22,7 +22,8 @@ import model.obstacle.ObstacleType;
  */
 public final class WorldImpl implements World { //NOPMD
 
-    /* Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
+    /* 
+     * Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
      * This is not correct because there's a public constructor so class can be instantiated.
      */
 
