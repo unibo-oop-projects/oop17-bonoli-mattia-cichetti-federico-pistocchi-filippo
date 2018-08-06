@@ -18,5 +18,10 @@ public enum ObstacleBaseType {
     /**
      * TURTLE moves only in the river, turtles can go up and down in the water.
      */
-    TURTLE;
+    TURTLE,
+
+    /**
+     * MOD is the base type for all mods. Mods do not move.
+     */
+    MOD;
 }

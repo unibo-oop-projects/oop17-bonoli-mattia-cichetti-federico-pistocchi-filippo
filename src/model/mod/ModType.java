@@ -111,7 +111,8 @@ public enum ModType {
     }
 
     /**
-     * This method is a getter for the time this mod stays activated.
+     * This method is a getter for the time (as in, GameLoop ticks) this mod stays 
+     * active for.
      * @return the time this mod stays active for.
      */
     public double getTimeActive() {
