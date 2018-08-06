@@ -9,7 +9,6 @@ import view.menu.EndMenu;
 import view.menu.LeaderboardMenu;
 import view.menu.MainMenu;
 import view.menu.OptionMenu;
-
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,14 +36,19 @@ public class ViewImpl implements View {
         scenes.put(GameScreen.LEADERBOARD, new LeaderboardMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.ENDMENU, new EndMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
     }
-    @Override
+    /**
+     * start the view and showing main menu.
+     */
     public void startMenu() {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
         mainStage.show();
     }
-    @Override
-    public void changeScene(GameScreen s) {
+    /**
+     * change the scene to be displayed on mainStage.
+     * @param s GameScreen selection.
+     */
+    public void changeScene(final GameScreen s) {
         if (scenes.containsKey(s)) {
             mainStage.setScene(scenes.get(s));
         } else {
@@ -71,7 +75,7 @@ public class ViewImpl implements View {
 
 
     /**
-     * 
+     * screens of the app.
      */
     public enum GameScreen {
         GAME, MAINMENU, OPTIONS, LEADERBOARD, ENDMENU
