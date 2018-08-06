@@ -12,6 +12,7 @@ import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
+import model.mod.ModdedLane;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
@@ -60,7 +61,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() != 0 && this.lanes.size() != LAST_STREET_LANE) {
                 throw new UnsupportedOperationException();
             }
-            this.lanes.add(new SafeLane());
+            this.lanes.add(new ModdedLane(new SafeLane()));
             return this;
         }
 
@@ -79,7 +80,7 @@ public final class WorldImpl implements World { //NOPMD
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
+            this.lanes.add(new ModdedLane(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET)));
             return this;
         }
 
@@ -98,7 +99,7 @@ public final class WorldImpl implements World { //NOPMD
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
+            this.lanes.add(new ModdedLane(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER)));
             return this;
         }
 
@@ -112,7 +113,7 @@ public final class WorldImpl implements World { //NOPMD
             if (grouppedBy == 0 || grouppedBy > 4) {
                 throw new IllegalArgumentException();
             }
-            this.lanes.add(new LaneWithObstacles(this.createTurtleSet(grouppedBy), speed, LaneType.RIVER));
+            this.lanes.add(new ModdedLane(new LaneWithObstacles(this.createTurtleSet(grouppedBy), speed, LaneType.RIVER)));
             return this;
         }
 
