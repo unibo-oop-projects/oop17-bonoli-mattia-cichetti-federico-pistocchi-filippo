@@ -5,13 +5,18 @@ import javafx.scene.Scene;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import view.game.GameScene;
+import view.menu.EndMenu;
+import view.menu.LeaderboardMenu;
+import view.menu.MainMenu;
+import view.menu.OptionMenu;
+
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * Main class of the app, it contains the main stage.
  */
-public class ViewImpl implements View{
+public class ViewImpl implements View {
 
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
@@ -27,10 +32,10 @@ public class ViewImpl implements View{
         mainStage = s;
         scenes = new HashMap<>();
         scenes.put(GameScreen.GAME, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
-        scenes.put(GameScreen.MAINMENU, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
-        scenes.put(GameScreen.OPTIONS, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
-        scenes.put(GameScreen.LEADERBOARD, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
-        scenes.put(GameScreen.ENDMENU, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+        scenes.put(GameScreen.MAINMENU, new MainMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
+        scenes.put(GameScreen.OPTIONS, new OptionMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
+        scenes.put(GameScreen.LEADERBOARD, new LeaderboardMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
+        scenes.put(GameScreen.ENDMENU, new EndMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
     }
     @Override
     public void start() {
