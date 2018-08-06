@@ -4,6 +4,7 @@ import java.util.List;
 import java.util.Set;
 
 import model.mod.Mod;
+import model.mod.ModEntity;
 import model.obstacle.Obstacle;
 
 /**
@@ -28,6 +29,23 @@ public interface Lane {
      * @return a list of obstacles present in the lane.
      */
     List<Obstacle> getObstacle();
+
+    /**
+     * @return a list of present mods in the lane.
+     */
+    List<Obstacle> getMods();
+
+    /**
+     * Adds a mod to the lane.
+     * @param m The mod to add.
+     */
+    void addMod(ModEntity m);
+
+    /**
+     * Removes a mod from the lane.
+     * @param m The mod to remove.
+     */
+    void removeMod(ModEntity m);
 
     /**
      * @return the speed of obstacles in the lane. 
