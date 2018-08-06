@@ -2,6 +2,7 @@ package controller;
 
 import model.world.World;
 import view.View;
+import view.ViewImpl;
 
 /**
  * game loop.

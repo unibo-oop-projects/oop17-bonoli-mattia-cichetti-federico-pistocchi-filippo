@@ -1,0 +1,73 @@
+package view;
+
+import javafx.geometry.Rectangle2D;
+import javafx.scene.Scene;
+import javafx.stage.Screen;
+import javafx.stage.Stage;
+import view.game.GameScene;
+import java.util.HashMap;
+import java.util.Map;
+
+/**
+ * Main class of the app, it contains the main stage.
+ */
+public class ViewImpl implements View{
+
+    private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+    private static final double HEIGHT_MULTIPLIER = 1.2;
+    private static final double WIDTH_MULTIPLIER = 3;
+
+    private Stage mainStage;
+    private Map<GameScreen, Scene> scenes;
+    /**
+     * constructor.
+     * @param s main stage
+     */
+    public ViewImpl(final Stage s) {
+        mainStage = s;
+        scenes = new HashMap<>();
+        scenes.put(GameScreen.GAME, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+        scenes.put(GameScreen.MAINMENU, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+        scenes.put(GameScreen.OPTIONS, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+        scenes.put(GameScreen.LEADERBOARD, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+        scenes.put(GameScreen.ENDMENU, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+    }
+    @Override
+    public void start() {
+        mainStage.setScene(scenes.get(GameScreen.MAINMENU));
+        mainStage.show();
+    }
+    @Override
+    public void changeScene(GameScreen s) {
+        if (scenes.containsKey(s)) {
+            mainStage.setScene(scenes.get(s));
+        } else {
+            throw new IllegalArgumentException();
+        }
+    }
+    /**
+     * Calculates the execution height depending on
+     * the screen resolution.
+     * @return The height of the game.
+     */
+    private double getExecutionHeight() {
+        return screenBounds.getHeight() / HEIGHT_MULTIPLIER;
+    }
+
+    /**
+     * Calculates the execution width depending on
+     * the screen resolution.
+     * @return The width of the game.
+     */
+    private double getExecutionWidth() {
+        return screenBounds.getWidth() / WIDTH_MULTIPLIER;
+    }
+
+
+    /**
+     * 
+     */
+    public enum GameScreen {
+        GAME, MAINMENU, OPTIONS, LEADERBOARD, ENDMENU
+    }
+}
