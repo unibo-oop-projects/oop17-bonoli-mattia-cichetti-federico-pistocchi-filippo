@@ -1,7 +1,7 @@
 package model.obstacle;
 
 /**
- * This interfaces represents each objects moving in lanes.
+ * This interface represents an obstacle moving in a lane.
  */
 public interface Obstacle {
 

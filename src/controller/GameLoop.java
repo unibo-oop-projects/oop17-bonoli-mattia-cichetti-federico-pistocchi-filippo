@@ -91,4 +91,8 @@ public class GameLoop extends Thread {
     public State getGameLoopState() {
         return state;
     }
+
+    public World getWorld() {
+        return this.world;
+    }
 }

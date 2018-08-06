@@ -6,6 +6,7 @@ import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.transform.Rotate;
 
 /**
  * The default implementation of LaneView.
@@ -55,10 +56,18 @@ public class LaneView extends AnchorPane {
      * @param width The model-width of the entity to be drawn.
      * @param position The position of the top-left corner of the rectangle that contains the drawing of the entity.
      * @param img The texture of the entity to draw on the lane.
+     * @param angle The rotation degrees this image will be drawn with.
      */
-    public void drawEntity(final Image img, final Double position, final Double width) {
+    public void drawEntity(final Image img, final Double position, final Double width,
+                            final double angle) {
+        getGC().save();
+        Rotate r = new Rotate(angle, (canvas.getWidth() / 100 * position)
+                                      + (canvas.getWidth() / 100 * width / 2),
+                                        canvas.getHeight() / 2);
+        getGC().setTransform(r.getMxx(), r.getMyx(), r.getMxy(), r.getMyy(), r.getTx(), r.getTy());
         getGC().drawImage(img, canvas.getWidth() / 100 * position, 0, 
                             canvas.getWidth() / 100 * width, canvas.getHeight());
+        getGC().restore();
     }
 
     private GraphicsContext getGC() {

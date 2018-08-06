@@ -55,9 +55,9 @@ public class GameScene extends Scene implements Game {
     private final Label scoreLabel;
     private final HBox livingRepr;
 
-    /*  static-access warning is suppressed because we wouldn't be able to call 
-    *   "setXAnchor" methods (which are static methods)
-    *    without raising a warning otherwise.           */
+/*  static-access warning is suppressed because we wouldn't be able to call 
+*   "setXAnchor" methods (which are static methods)
+*    without raising a warning otherwise.           */
 
     /**
      * Constructor for the GameView.
@@ -191,7 +191,7 @@ public class GameScene extends Scene implements Game {
             final LaneView lane = lanes.get(p.getLaneNum());
             try {
                 final Image img = getImage(p.getTexture());
-                lane.drawEntity(img, p.getPosition(), p.getWidth());
+                lane.drawEntity(img, p.getPosition(), p.getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
                 System.err.print(LOADING_ERROR + p.getTexture());
             }

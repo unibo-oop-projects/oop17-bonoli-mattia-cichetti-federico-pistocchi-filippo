@@ -1,26 +1,30 @@
 package model.lane;
 
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
-import java.util.Set;
 
-import model.mod.Mod;
+import model.mod.ModAlreadyPresentException;
+import model.mod.ModEntity;
 import model.obstacle.Obstacle;
 
 /**
  * This class is a template that can handle Mods.
+ * Only one mod per lane can be added.
  */
 public abstract class AbstractLane implements Lane {
 
-    private final Set<Mod> mods;
+    private final List<ModEntity> mods;
     private final LaneType laneType;
+    private boolean isModPresent;
 
     /**
      * @param laneType is the type of the lane.
      */
     protected AbstractLane(final LaneType laneType) {
-        this.mods = new HashSet<>();
         this.laneType = laneType;
+        mods = new ArrayList<>();
+        this.isModPresent = false;
     }
 
     @Override
@@ -43,24 +47,37 @@ public abstract class AbstractLane implements Lane {
     }
 
     /**
-     * @return defensive copy of mods in the lane.
+     * @return a list of present mods in the lane.
      */
-    public final Set<Mod> getMod() {
-        return new HashSet<>(this.mods);
+    public List<Obstacle> getMods() {
+        return Collections.unmodifiableList(mods);
     }
 
     /**
-     * @param mod to add.
+     * Adds a mod to the lane.
+     * @param m The mod to add.
+     * @throws ModAlreadyPresentException 
      */
-    public void attachMod(final Mod mod) {
-        this.mods.add(mod);
+    public void addMod(final ModEntity m) throws ModAlreadyPresentException {
+        if (!isModPresent) {
+            this.mods.add(m);
+            this.isModPresent = true;
+        } else {
+            throw new ModAlreadyPresentException();
+        }
     }
 
     /**
-     * @param mod to be removed.
+     * Removes a mod from the lane.
+     * @param m The mod to remove.
      */
-    public void detachMod(final Mod mod) {
-        this.mods.remove(mod);
+    public void removeMod(final ModEntity m) {
+        if (isModPresent) {
+            this.mods.remove(m);
+            this.isModPresent = false;
+        } else {
+            throw new IllegalStateException();
+        }
     }
 
 }

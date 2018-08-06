@@ -4,6 +4,8 @@ import java.util.List;
 import java.util.Set;
 
 import model.mod.Mod;
+import model.mod.ModAlreadyPresentException;
+import model.mod.ModEntity;
 import model.obstacle.Obstacle;
 
 /**
@@ -30,21 +32,23 @@ public interface Lane {
     List<Obstacle> getObstacle();
 
     /**
-     * @return a set containing the mods that are present the lane.
+     * @return a list of present mods in the lane.
      */
-    Set<Mod> getMod();
+    List<Obstacle> getMods();
 
     /**
-     * Adds a mod in the lane.
-     * @param mod the mod to add.
+     * Adds a mod to the lane.
+     * @param m The mod to add.
+     * @throws ModAlreadyPresentException if trying to add a second mod to a lane.
      */
-    void attachMod(Mod mod);
+    void addMod(ModEntity m) throws ModAlreadyPresentException;
 
     /**
-     * Removes a given mod in the lane.
-     * @param mod the mod to remove.
+     * Removes a mod from the lane.
+     * @param m The mod to remove.
+     * @throws IllegalStateException when mod is not present on the lane.
      */
-    void detachMod(Mod mod);
+    void removeMod(ModEntity m) throws IllegalStateException;
 
     /**
      * @return the speed of obstacles in the lane. 

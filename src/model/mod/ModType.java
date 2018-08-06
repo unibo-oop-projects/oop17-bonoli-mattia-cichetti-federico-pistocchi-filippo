@@ -12,50 +12,69 @@ public enum ModType {
    /**
     * FASTERSPEED is a malus that modifies lane objects' speed.
     */
-   FASTERSPEED,
+   FASTERSPEED(g -> g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() * 2)),
+               g -> g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() / 2)),
+               600),
+
    /**
-    * INVERTEDCONTROLS is a malus that modifies howmalus the frog reacts to player's commands.
+    * INVERTEDCONTROLS is a malus that modifies how the frog reacts to player's commands.
     * UP will move the frog DOWN
     * DOWN will move the frog UP
     * LEFT will move the frog RIGHT
     * RIGHT will move the frog LEFT
     */
-   INVERTEDCONTROLS,
+   INVERTEDCONTROLS(g -> { }, g -> { }, 600),
+
    /**
     * LESSTIME malus simply subtracts some time from the timer.
     */
-   LESSTIME,
+   LESSTIME(g -> { }, g -> { }, 1),
+
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART,
+   RESTART(g -> { }, g -> { }, 1),
+
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
     * bonus) doubles each of the frog's movement by two.
     */
-   DOUBLEJUMP,
+   DOUBLEJUMP(g -> { }, g -> { }, 600),
+
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
     */
-   ADDSCORE,
+   ADDSCORE(g -> { }, g -> { }, 1),
+
    /**
     * ADDLIFE adds a life to the frog.
     */
-   ADDLIFE,
+   ADDLIFE(g -> { }, g -> { }, 1),
+
    /**
     * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
     * the game ends.
     */
-   SUBTRACTLIFE;
+   SUBTRACTLIFE(g -> { }, g -> { }, 1);
 
-    /* All Mods visually look the same, so the LENGTH constant defines the square length */
+/********************************************************************************/
+
+    /* All mods visually look the same, so LENGTH and TEXTURE are constants.    */
     private static final double LENGTH = 1;
-    /* Also, all Mods look the same (but this is easily changeable creating a constructor
-     * similar to ObstacleBaseType's enum                                               */
     private static final String TEXTURE = "res/img/mod.png";
+    private final Mod mod;
+    private final Mod fixer;
+    private final double timeActive;
+
+    ModType(final Mod m, final Mod fixer, final double timeActive) {
+        this.mod = m;
+        this.fixer = fixer;
+        this.timeActive = timeActive;
+    }
 
     /**
-     * This method returns the length of the Mod object. A Mod object is a square sized length*length
+     * This method returns the length of the Mod object.
+     * A Mod object is a square sized length*length.
      * @return length of the Mod object
      */
     public double getLength() {
@@ -63,12 +82,40 @@ public enum ModType {
     }
 
     /**
-     * This method returns the String indicating the location of the texture for the mod type.
-     * In the original game all mods look the same, but with changes in the future
-     * any mod might have a different texture.
+     * This method returns the String indicating 
+     * the location of the texture for the mod type.
+     * In the original game all mods look the same, 
+     * but with changes in the future any mod might 
+     * have a different texture.
      * @return texture The location of the mod.
      */
     public String getTextureLocation() {
         return TEXTURE;
+    }
+
+    /**
+     * This method is a getter for the mod.
+     * @return the mod to be executed.
+     */
+    public Mod getMod() {
+        return this.mod;
+    }
+
+    /**
+     * This method is a getter for the fixer, that is what the mod does once it is
+     * deactivated.
+     * @return the fixer to be executed.
+     */
+    public Mod getFixer() {
+        return this.fixer;
+    }
+
+    /**
+     * This method is a getter for the time (as in, GameLoop ticks) this mod stays 
+     * active for.
+     * @return the time this mod stays active for.
+     */
+    public double getTimeActive() {
+        return this.timeActive;
     }
 }

@@ -47,7 +47,7 @@ public class LaneWithObstacles extends AbstractLane {
     }
 
     /**
-     * @return defensive copy of obstacles set.
+     * @return Defensive copy of obstacles set.
      */
     @Override
     public List<Obstacle> getObstacle() {
@@ -69,5 +69,4 @@ public class LaneWithObstacles extends AbstractLane {
     public void setSpeed(final double speed) {
         this.speed = speed;
     }
-
 }

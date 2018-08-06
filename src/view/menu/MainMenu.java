@@ -10,6 +10,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import utilities.Direction;
 import view.game.GameScene;
 import view.TextureLocation;
 import view.View;
@@ -54,7 +55,15 @@ public class MainMenu extends BorderPane {
             s.initialize();
 
             //this is an example of how to initially draw the frog 
-            s.drawEntities(Arrays.asList(new ViewableEntity(45, 10, TextureLocation.FROG.getUrl(), 12)));
+            s.drawEntities(Arrays.asList(new ViewableEntity(30, 10, 
+                                        TextureLocation.FROG.getUrl(), 12,
+                                        Direction.FACING_UP),
+                                        new ViewableEntity(60, 10, TextureLocation.FROG.getUrl(),
+                                                            12, Direction.FACING_DOWN),
+                                        new ViewableEntity(90, 10, TextureLocation.FROG.getUrl(),
+                                                            12, Direction.FACING_RIGHT),
+                                        new ViewableEntity(0, 10, TextureLocation.FROG.getUrl(),
+                                                12, Direction.FACING_LEFT)));
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.INFORMATION);
