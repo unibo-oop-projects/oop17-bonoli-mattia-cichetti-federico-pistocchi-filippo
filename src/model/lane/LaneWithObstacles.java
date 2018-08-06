@@ -3,7 +3,6 @@ package model.lane;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.mod.ModEntity;
 import model.obstacle.Obstacle;
 import model.world.World;
 

@@ -191,7 +191,7 @@ public class GameScene extends Scene implements Game {
             final LaneView lane = lanes.get(p.getLaneNum());
             try {
                 final Image img = getImage(p.getTexture());
-                lane.drawEntity(img, p.getPosition(), p.getWidth());
+                lane.drawEntity(img, p.getPosition(), p.getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
                 System.err.print(LOADING_ERROR + p.getTexture());
             }

@@ -1,5 +1,7 @@
 package view.game;
 
+import utilities.Direction;
+
 /**
  * This class makes it easier and more readable to send information from the controller 
  * to the main Game View.
@@ -10,6 +12,7 @@ public class ViewableEntity {
     private final double width;
     private final String texture;
     private final int laneNum;
+    private final Direction dir;
 
     /**
      * Simple constructor for an EntityView element.
@@ -17,13 +20,16 @@ public class ViewableEntity {
      * @param width how "long" is the entity.
      * @param texture the texture of this entity.
      * @param laneNum the number of the lane this entity is currently on.
+     * @param dir the direction this entity is facing.
      */
     public ViewableEntity(final double position, final double width, 
-                            final String texture, final int laneNum) {
+                            final String texture, final int laneNum,
+                            final Direction dir) {
         this.position = position;
         this.width = width;
         this.texture = texture;
         this.laneNum = laneNum;
+        this.dir = dir;
     }
 
     /**
@@ -56,6 +62,14 @@ public class ViewableEntity {
      */
     public int getLaneNum() {
         return laneNum;
+    }
+
+    /**
+     * Getter for the direction this entity is facing.
+     * @return direction
+     */
+    public Direction getDir() {
+        return this.dir;
     }
 
     /**
