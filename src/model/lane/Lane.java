@@ -34,7 +34,7 @@ public interface Lane {
     /**
      * @return a list of present mods in the lane.
      */
-    List<Obstacle> getMods();
+    List<ModEntity> getMods();
 
     /**
      * Adds a mod to the lane.

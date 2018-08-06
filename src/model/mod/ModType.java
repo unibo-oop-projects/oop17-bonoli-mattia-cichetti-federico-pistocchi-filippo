@@ -64,9 +64,9 @@ public enum ModType {
     private static final String TEXTURE = "res/img/mod.png";
     private final Mod mod;
     private final Mod fixer;
-    private final double timeActive;
+    private final int timeActive;
 
-    ModType(final Mod m, final Mod fixer, final double timeActive) {
+    ModType(final Mod m, final Mod fixer, final int timeActive) {
         this.mod = m;
         this.fixer = fixer;
         this.timeActive = timeActive;
@@ -115,7 +115,7 @@ public enum ModType {
      * active for.
      * @return the time this mod stays active for.
      */
-    public double getTimeActive() {
+    public int getTimeActive() {
         return this.timeActive;
     }
 }

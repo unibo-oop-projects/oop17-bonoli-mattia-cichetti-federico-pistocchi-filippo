@@ -49,7 +49,7 @@ public abstract class AbstractLane implements Lane {
     /**
      * @return a list of present mods in the lane.
      */
-    public List<Obstacle> getMods() {
+    public List<ModEntity> getMods() {
         return Collections.unmodifiableList(mods);
     }
 
