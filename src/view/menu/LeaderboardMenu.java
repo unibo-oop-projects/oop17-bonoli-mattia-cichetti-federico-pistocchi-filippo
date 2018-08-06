@@ -29,23 +29,16 @@ public class LeaderboardMenu extends Scene {
         final View view = v;
         final BorderPane pane = (BorderPane) getRoot();
         labels = new ArrayList<>();
-        final Label msg = new Label("No score yet");
         Button back = new Button("BACK");
         Button reset = new Button("RESET");
         VBox scoreBox = new VBox();
         HBox btnBox = new HBox(back, reset);
-        HBox infoLabel = new HBox(msg);
         scoreBox.getChildren().addAll(labels);
         scoreBox.setSpacing(40);
-        pane.setTop(infoLabel);
-        infoLabel.setAlignment(Pos.CENTER);
 
         if (labels.isEmpty()) {
-            msg.setVisible(true);
-        } else {
-            msg.setVisible(false);
+           labels.add(new Label("No score yet"));
         }
-        
         scoreBox.setAlignment(Pos.CENTER);
         pane.setCenter(scoreBox);
         pane.setBottom(btnBox);
