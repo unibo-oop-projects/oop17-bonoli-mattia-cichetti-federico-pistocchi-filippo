@@ -16,6 +16,11 @@ import view.ViewImpl;
  */
 public class EndMenu extends Scene {
 
+    /**
+     * @param width of the scene
+     * @param height of the scene
+     * @param v view reference
+     */
     public EndMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
         final View view = v;

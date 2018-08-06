@@ -13,7 +13,11 @@ import view.ViewImpl;
  * layout of optionMenu.
  */
 public class OptionMenu extends Scene {
-
+    /**
+     * @param width of the scene
+     * @param height of the scene
+     * @param v view reference
+     */
     public OptionMenu(final double width, final double height, final View v) {
         super(new GridPane(), width, height);
         final GridPane pane = (GridPane) getRoot();

@@ -1,5 +1,7 @@
 package view;
-
+/**
+ * View interface.
+ */
 public interface View {
     /**
      * start the menu showing the main menu.

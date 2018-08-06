@@ -22,7 +22,9 @@ public class LeaderboardMenu extends Scene {
     private List<Label> labels;
 
     /**
-     * 
+     * @param width of the scene
+     * @param height of the scene
+     * @param v view reference
      */
     public LeaderboardMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
