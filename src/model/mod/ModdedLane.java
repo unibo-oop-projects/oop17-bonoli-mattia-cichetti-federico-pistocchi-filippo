@@ -1,7 +1,10 @@
 package model.mod;
 
+import java.util.Set;
+
 import model.lane.AbstractLaneDecorator;
 import model.lane.Lane;
+import model.obstacle.Obstacle;
 
 /**
  * ModdedLane is a decorator for Lanes. In the default case, it can both decorate
@@ -13,6 +16,7 @@ import model.lane.Lane;
 public class ModdedLane extends AbstractLaneDecorator {
 
     private boolean isModPresent;
+    private Set<Obstacle> mods;
 
     /**
      * Default constructor for the ModdedLane.
@@ -30,7 +34,7 @@ public class ModdedLane extends AbstractLaneDecorator {
      */
     public void addMod(final ModEntity m) throws ModAlreadyPresentException {
         if (!isModPresent) {
-            this.getLane().getObstacle().add(m);
+            this.mods.add(m);
             this.isModPresent = true;
         } else {
             throw new ModAlreadyPresentException();
@@ -42,8 +46,12 @@ public class ModdedLane extends AbstractLaneDecorator {
      * @param m The ModEntity to remove.
      */
     public void removeMod(final ModEntity m) {
-        this.getLane().getObstacle().remove(m);
-        this.isModPresent = false;
+        if (isModPresent) {
+            this.mods.remove(m);
+            this.isModPresent = false;
+        } else {
+            throw new IllegalStateException();
+        }
     }
 
 }

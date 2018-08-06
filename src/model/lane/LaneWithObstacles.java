@@ -1,5 +1,6 @@
 package model.lane;
 
+import java.util.LinkedList;
 import java.util.List;
 
 import model.obstacle.Obstacle;
@@ -43,11 +44,11 @@ public class LaneWithObstacles extends AbstractLane {
     }
 
     /**
-     * @return obstacles set.
+     * @return Defensive copy of obstacles set.
      */
     @Override
     public List<Obstacle> getObstacle() {
-        return this.obstacleSet;
+        return new LinkedList<>(this.obstacleSet);
     }
 
     /**

@@ -37,19 +37,19 @@ public abstract class AbstractLaneDecorator implements Lane {
     /**/
     @Override
     public List<Obstacle> getObstacle() {
-        return this.getObstacle();
+        return this.lane.getObstacle();
     }
 
     /**/
     @Override
     public double getSpeed() {
-        return this.getSpeed();
+        return this.lane.getSpeed();
     }
 
     /**/
     @Override
     public void setSpeed(final double speed) {
-        this.setSpeed(speed);
+        this.lane.setSpeed(speed);
     }
 
     /**
