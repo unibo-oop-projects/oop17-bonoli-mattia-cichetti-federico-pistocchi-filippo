@@ -24,6 +24,6 @@ public class ApplicationLauncher extends Application {
     @Override
     public void start(final Stage primaryStage) throws Exception {
         final View view = new ViewImpl(primaryStage);
-        view.start();
+        view.startMenu();
     }
 }

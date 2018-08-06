@@ -38,8 +38,9 @@ public class ViewImpl implements View {
         scenes.put(GameScreen.ENDMENU, new EndMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
     }
     @Override
-    public void start() {
+    public void startMenu() {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
+        mainStage.centerOnScreen();
         mainStage.show();
     }
     @Override

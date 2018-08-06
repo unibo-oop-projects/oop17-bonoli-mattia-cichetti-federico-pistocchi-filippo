@@ -4,7 +4,7 @@ public interface View {
     /**
      * start the menu showing the main menu.
      */
-    void start();
+    void startMenu();
 
     /**
      * change the current displayed scene.
