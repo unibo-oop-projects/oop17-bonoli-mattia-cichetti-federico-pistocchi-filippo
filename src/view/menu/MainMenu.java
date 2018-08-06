@@ -1,7 +1,5 @@
 package view.menu;
 
-import java.util.Arrays;
-
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -11,12 +9,8 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import utilities.Direction;
-import view.game.GameScene;
-import view.TextureLocation;
 import view.View;
 import view.ViewImpl;
-import view.game.ViewableEntity;
 
 /**
  * Layout for main menu.
@@ -26,6 +20,7 @@ public class MainMenu extends Scene {
     /**
      * @param width The width of the stage.
      * @param height The height of the stage.
+     * @param v view
      */
     public MainMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
