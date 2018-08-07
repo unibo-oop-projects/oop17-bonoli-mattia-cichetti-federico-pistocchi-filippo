@@ -5,7 +5,7 @@ import java.util.Collections;
 import java.util.List;
 
 import model.mod.ModAlreadyPresentException;
-import model.mod.ModEntity;
+import model.mod.ModObstacle;
 import model.obstacle.Obstacle;
 
 /**
@@ -14,7 +14,7 @@ import model.obstacle.Obstacle;
  */
 public abstract class AbstractLane implements Lane {
 
-    private final List<ModEntity> mods;
+    private final List<ModObstacle> mods;
     private final LaneType laneType;
     private boolean isModPresent;
 
@@ -49,7 +49,7 @@ public abstract class AbstractLane implements Lane {
     /**
      * @return a list of present mods in the lane.
      */
-    public List<ModEntity> getMods() {
+    public List<ModObstacle> getMods() {
         return Collections.unmodifiableList(mods);
     }
 
@@ -58,7 +58,7 @@ public abstract class AbstractLane implements Lane {
      * @param m The mod to add.
      * @throws ModAlreadyPresentException 
      */
-    public void addMod(final ModEntity m) throws ModAlreadyPresentException {
+    public void addMod(final ModObstacle m) throws ModAlreadyPresentException {
         if (!isModPresent) {
             this.mods.add(m);
             this.isModPresent = true;
@@ -71,7 +71,7 @@ public abstract class AbstractLane implements Lane {
      * Removes a mod from the lane.
      * @param m The mod to remove.
      */
-    public void removeMod(final ModEntity m) {
+    public void removeMod(final ModObstacle m) {
         if (isModPresent) {
             this.mods.remove(m);
             this.isModPresent = false;
