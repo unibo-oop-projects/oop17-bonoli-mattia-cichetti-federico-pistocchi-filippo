@@ -1,20 +1,29 @@
 package model.score;
 
-import java.util.Observer;
-
 /**
  * This interface manages score.
  */
-public interface ScoreManager extends Observer {
+public interface ScoreManager {
 
     /**
      * @return the actual score.
      */
-    int getScore();
+    long getScore();
 
     /**
      * @param score to add.
      */
-    void addScore(int score);
+    void addScore(long score);
+
+    /**
+     * 
+     * @param lane where frog is.
+     */
+    void frogMovedSuccesfully(int lane);
+
+    /**
+     * 
+     */
+    void frogDies();
 
 }
