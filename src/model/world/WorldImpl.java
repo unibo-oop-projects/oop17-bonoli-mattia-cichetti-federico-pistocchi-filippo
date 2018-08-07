@@ -73,7 +73,7 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle is the number of obstacles.
          * @return the builder.
          */
-        public Builder addStreet(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+        public Builder addStreet(final double speed, final ObstacleType obstacleType, final int numObstacle) {
             if (this.lanes.size() > LAST_STREET_LANE) {
                 throw new UnsupportedOperationException();
             }
@@ -92,7 +92,7 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle is the number of obstacles.
          * @return the builder.
          */
-        public Builder addRiver(final int speed, final ObstacleType obstacleType, final int numObstacle) {
+        public Builder addRiver(final double speed, final ObstacleType obstacleType, final int numObstacle) {
             if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
                 throw new UnsupportedOperationException();
             }
@@ -109,7 +109,7 @@ public final class WorldImpl implements World { //NOPMD
          * @param grouppedBy is the number of turtles in a group.
          * @return the builder.
          */
-        public Builder addRiverWithTurtle(final int speed, final int grouppedBy) {
+        public Builder addRiverWithTurtle(final double speed, final int grouppedBy) {
             if (grouppedBy == 0 || grouppedBy > 4) {
                 throw new IllegalArgumentException();
             }
