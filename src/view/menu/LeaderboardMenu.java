@@ -19,7 +19,8 @@ import view.ViewImpl;
  */
 public class LeaderboardMenu extends Scene {
 
-    private List<Label> labels;
+    private final List<Label> labels;
+    private final VBox scoreBox;
 
     /**
      * @param width of the scene
@@ -31,16 +32,12 @@ public class LeaderboardMenu extends Scene {
         final View view = v;
         final BorderPane pane = (BorderPane) getRoot();
         labels = new ArrayList<>();
-        Button back = new Button("BACK");
-        Button reset = new Button("RESET");
-        VBox scoreBox = new VBox();
-        HBox btnBox = new HBox(back, reset);
+        final Button back = new Button("BACK");
+        final Button reset = new Button("RESET");
+        scoreBox = new VBox();
+        final HBox btnBox = new HBox(back, reset);
         scoreBox.getChildren().addAll(labels);
         scoreBox.setSpacing(40);
-
-        if (labels.isEmpty()) {
-           labels.add(new Label("No score yet"));
-        }
         scoreBox.setAlignment(Pos.CENTER);
         pane.setCenter(scoreBox);
         pane.setBottom(btnBox);
@@ -50,5 +47,4 @@ public class LeaderboardMenu extends Scene {
         BorderPane.setAlignment(btnBox, Pos.BOTTOM_CENTER);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
     }
-
 }
