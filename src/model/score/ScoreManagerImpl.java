@@ -1,8 +1,6 @@
 package model.score;
 
-import java.util.Observable;
-
-import utilities.Pair;
+import model.world.World;
 
 /**
  * 
@@ -25,45 +23,7 @@ public class ScoreManagerImpl implements ScoreManager {
         this.laneReached = 0;
     }
 
-    /**
-     * 
-     */
-    @Override
-    public void update(final Observable o, final Object arg) {
 
-        final Pair<Integer, FrogState> message = (Pair<Integer, FrogState>) arg;
-
-        switch (message.getY()) {
-        case DEATH:
-            this.laneReached = 0;
-            this.score += POINT_PER_DEATH;
-            break;
-
-        case DEN_REACHED:
-            this.laneReached = 0;
-            this.score += POINT_PER_DEN;
-            break;
-
-        case MOVEMENT_SCUCCES:
-            if (laneReached <= message.getX()) {
-                this.score += ScoreManagerImpl.POINT_PER_LANE;
-                this.laneReached++;
-            }
-            break;
-
-        default:
-            break;
-        }
-
-//        if (ScoreManagerImpl.WORLD_SIZE == (int) arg) {
-//            this.laneReached = 0;
-//            this.score += ScoreManagerImpl.POINT_PER_DEN;
-//        }
-//        if (laneReached <= (int) arg) {
-//            this.score += ScoreManagerImpl.POINT_PER_LANE;
-//            this.laneReached++;
-//        }
-    }
 
     /**
      * 
@@ -79,6 +39,31 @@ public class ScoreManagerImpl implements ScoreManager {
     @Override
     public void addScore(final long score) {
         this.score += score;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void frogMovedSuccesfully(final int lane) {
+        if (World.NUMBER_OF_LANE + 1 == lane) {
+            this.laneReached = 0;
+            this.score += ScoreManagerImpl.POINT_PER_DEN;
+        } else {
+            if (laneReached < lane) {
+                this.score += ScoreManagerImpl.POINT_PER_LANE;
+                this.laneReached++;
+            }
+        }
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public void frogDies() {
+        this.score += ScoreManagerImpl.POINT_PER_DEATH;
+        this.laneReached = 0;
     }
 
 }
