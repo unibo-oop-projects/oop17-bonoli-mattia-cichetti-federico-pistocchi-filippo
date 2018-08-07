@@ -23,40 +23,26 @@ public class OptionMenu extends Scene {
         final GridPane pane = (GridPane) getRoot();
         final View view = v;
         final Button back = new Button("Back");
-        final Label res = new Label("Resolution");
-        final ChoiceBox<String> resOpt = new ChoiceBox<>();
-        resOpt.getItems().addAll("960x640", "1280x800", "1920x1080");
-        final Label dif = new Label("Difficulty Level");
+        final Label difLabel = new Label("Difficulty Level");
         final ChoiceBox<String> difOpt = new ChoiceBox<>();
         difOpt.getItems().addAll("EASY", "MEDIUM", "HARD");
-        final Label fps = new Label("FPS");
+        final Label fpsLabel = new Label("FPS");
         final ChoiceBox<String> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll("60", "30");
         final Button save = new Button("Save");
 
         pane.setAlignment(Pos.CENTER);
-        GridPane.setRowIndex(res, 0);
-        GridPane.setColumnIndex(res, 0);
-        GridPane.setRowIndex(resOpt, 0);
-        GridPane.setColumnIndex(resOpt, 2);
  
-        GridPane.setRowIndex(dif, 1);
-        GridPane.setColumnIndex(dif, 0);
-        GridPane.setRowIndex(difOpt, 1);
-        GridPane.setColumnIndex(difOpt, 2);
+        pane.add(difLabel, 0, 1);
+        pane.add(difOpt, 2, 1);
 
-        GridPane.setRowIndex(fps, 2);
-        GridPane.setColumnIndex(fps, 0);
-        GridPane.setRowIndex(fpsOpt, 2);
-        GridPane.setColumnIndex(fpsOpt, 2);
+        pane.add(fpsLabel, 0, 2);
+        pane.add(fpsOpt, 2, 2);
 
-        GridPane.setRowIndex(back, 4);
-        GridPane.setColumnIndex(back, 0);
+        pane.add(back, 0, 4);
+        pane.add(save, 2, 4);
 
-        GridPane.setRowIndex(save, 4);
-        GridPane.setColumnIndex(save, 2);
-
-        pane.getChildren().addAll(res, resOpt, dif, difOpt, fps, fpsOpt, back, save);
+        pane.getChildren().addAll(difLabel, difOpt, fpsLabel, fpsOpt, back, save);
         pane.setHgap(50);
         pane.setVgap(20);
 
