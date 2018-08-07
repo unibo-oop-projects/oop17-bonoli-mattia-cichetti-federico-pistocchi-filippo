@@ -24,4 +24,10 @@ public interface ModManager {
      * @param w The world to set on this ModManager
      */
     void setWorld(World w);
+
+    /**
+     * Sets a new mod creation delay time.
+     * @param newModDelay The new delay time for spawning mods.
+     */
+    void setModDelay(int newModDelay);
 }
