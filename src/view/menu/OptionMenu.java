@@ -3,6 +3,7 @@ package view.menu;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
@@ -23,6 +24,8 @@ public class OptionMenu extends Scene {
         final GridPane pane = (GridPane) getRoot();
         final View view = v;
         final Button back = new Button("Back");
+        final Label modLabel = new Label("Mod Spawing");
+        final CheckBox modOpt = new CheckBox();
         final Label difLabel = new Label("Difficulty Level");
         final ChoiceBox<String> difOpt = new ChoiceBox<>();
         difOpt.getItems().addAll("EASY", "MEDIUM", "HARD");
@@ -30,22 +33,17 @@ public class OptionMenu extends Scene {
         final ChoiceBox<String> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll("60", "30");
         final Button save = new Button("Save");
-
-        pane.setAlignment(Pos.CENTER);
- 
+        pane.setAlignment(Pos.CENTER); 
+        pane.add(modLabel, 0, 0);
+        pane.add(modOpt, 2, 0);
         pane.add(difLabel, 0, 1);
         pane.add(difOpt, 2, 1);
-
         pane.add(fpsLabel, 0, 2);
         pane.add(fpsOpt, 2, 2);
-
         pane.add(back, 0, 4);
         pane.add(save, 2, 4);
-
-        pane.getChildren().addAll(difLabel, difOpt, fpsLabel, fpsOpt, back, save);
         pane.setHgap(50);
         pane.setVgap(20);
-
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> System.out.println("Settings saved"));
 }
