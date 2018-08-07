@@ -34,17 +34,18 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      */
     public World createEasyWorld() {
         return new WorldImpl.Builder()
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
                 .addSafeLane()
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
-                .addRiverWithTurtle(0, this.getRandomInRange(2, 4))
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
-                .addRiverWithTurtle(0, this.getRandomInRange(2, 4))
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addSafeLane()
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
                 .build();
     }
 
@@ -53,17 +54,18 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      */
     public World createNormalWorld() {
         return new WorldImpl.Builder()
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
                 .addSafeLane()
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
-                .addRiverWithTurtle(0, this.getRandomInRange(2, 4))
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
-                .addRiverWithTurtle(0, this.getRandomInRange(2, 4))
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addSafeLane()
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
                 .build();
     }
     /**
@@ -71,17 +73,18 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      */
     public World createHardWorld() {
         return new WorldImpl.Builder()
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
-                .addStreet(0, roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
                 .addSafeLane()
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
-                .addRiverWithTurtle(0, this.getRandomInRange(2, 4))
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
-                .addRiverWithTurtle(0, this.getRandomInRange(2, 4))
-                .addRiver(0, riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
+                .addSafeLane()
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
                 .build();
     }
 
@@ -93,5 +96,12 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      */
     private int getRandomInRange(final int lower, final int upper) {
         return rand.nextInt(upper - lower) + lower;
+    }
+    /**
+     * generate a random speed: the sign determines the direction of movement.
+     * @return random double between -1 and 1
+     */
+    private double getRandomSpeed() {
+        return rand.nextDouble() * (rand.nextBoolean() ? -1 : 1);
     }
 }
