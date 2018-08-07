@@ -27,7 +27,7 @@ public class ControllerImpl implements Controller {
         view = v;
         lm = new LeaderboardManagerImpl();
         //JUST PLACEHOLDER FOR NOW
-        gameLoop = new GameLoop(fps, this, view, diff);
+        gameLoop = new GameLoop(fps, view, diff);
     }
     /**
      * start the game loop.

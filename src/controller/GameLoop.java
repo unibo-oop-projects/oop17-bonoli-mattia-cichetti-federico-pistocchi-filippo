@@ -14,22 +14,19 @@ public class GameLoop extends Thread {
 
     private int fps;
     private View view;
-    private Controller controller;
     private State state;
     private World world;
     private WorldCreatorFactory wcFactory;
-    private GameDifficult diff;
+    private GameDifficult diff = GameDifficult.NORMAL;
 
     /**
      * @param fps 
-     * @param c controller
      * @param v view
      * @param d difficult
      */
-    public GameLoop(final int fps, final Controller c, final View v, final GameDifficult d) {
+    public GameLoop(final int fps, final View v, final GameDifficult d) {
         this.fps = fps;
         view = v;
-        controller = c;
         state = State.READY;
         wcFactory = new WorldCreatorFactoryImpl();
         diff = d;
@@ -83,16 +80,5 @@ public class GameLoop extends Thread {
         }
         state = State.RUNNING;
         this.start();
-    }
-    /**
-     * get game loop state.
-     * @return state
-     */
-    public State getGameLoopState() {
-        return state;
-    }
-
-    public World getWorld() {
-        return this.world;
     }
 }
