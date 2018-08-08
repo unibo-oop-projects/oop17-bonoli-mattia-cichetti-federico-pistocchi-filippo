@@ -4,6 +4,8 @@ import controller.GameDifficult;
 
 /**
  * This interface manages score.
+ * Score increase when frog moves up or reaches den.
+ * Score decrease when frog dies.
  */
 public interface ScoreManager {
 
