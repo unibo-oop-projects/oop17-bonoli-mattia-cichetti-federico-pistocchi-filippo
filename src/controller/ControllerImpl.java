@@ -1,8 +1,6 @@
 package controller;
 
 import java.util.List;
-import java.util.Optional;
-
 import model.world.World;
 import utilities.Pair;
 import view.View;
@@ -12,12 +10,16 @@ import view.View;
  */
 public class ControllerImpl implements Controller {
 
+    private final int FPS_DEFAULT = 60;
+    private final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
+    private final boolean MOD_DEFAULT = true;
+
     private LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
-    private int fps;
-    private World world;
-    private GameDifficult diff = GameDifficult.EASY;
+    private int fps = FPS_DEFAULT;
+    private GameDifficult diff = DIFF_DEFAULT;
+    private boolean modSpawn = MOD_DEFAULT;
 
     /**
      * @param v view
@@ -49,6 +51,12 @@ public class ControllerImpl implements Controller {
         gameLoop.pauseGameLoop();
     }
     /**
+     * resume the game from pause.
+     */
+    public void resumeGame() {
+        gameLoop.resumeGameLoop();
+    }
+    /**
      * retrieve the score.
      * @return score list
      */
@@ -63,18 +71,12 @@ public class ControllerImpl implements Controller {
         diff = d;
     }
     @Override
-    public void resumeGame() {
-        gameLoop.resumeGameLoop();
-    }
-    @Override
     public void setFPS(int fps) {
-        // TODO Auto-generated method stub
-        
+       this.fps = fps;
     }
     @Override
     public void setModSpawing(boolean spawn) {
-        // TODO Auto-generated method stub
-        
+        this.modSpawn = spawn;
     }
 
 }
