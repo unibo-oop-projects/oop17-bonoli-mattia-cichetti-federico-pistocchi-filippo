@@ -12,7 +12,7 @@ public interface ModManager {
      * This method adds a Mod to the current Set of active Mods.
      * @param m The mod to be activated.
      */
-    void addMod(ModEntity m);
+    void activateMod(ModEntity m);
 
     /**
      * Tick is called once per GameLoop cycle and decreases the time-to-live of each active Mod.

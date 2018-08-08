@@ -20,7 +20,7 @@ import model.world.World;
 public class ModManagerImpl implements ModManager {
 
     private int modDelay;
-    private int counter;
+    private long counter;
     private final ModType[] modArray = ModType.values();
     private Map<ModEntity, Integer> activeMods;
     private World w;
@@ -33,14 +33,14 @@ public class ModManagerImpl implements ModManager {
     public ModManagerImpl(final GameLoop g, final int defaultModDelay) {
         this.activeMods = new HashMap<>();
         g.registerObserver(() -> this.tick());
-        /* g.getCollisionManager().registerObserver(m -> addMod(m));*/
+        /* g.getCollisionManager().registerObserver(m -> activateMod(m));*/
         this.modDelay = defaultModDelay;
         this.counter = 0;
     }
 
     /**/
     @Override
-    public void addMod(final ModEntity m) {
+    public void activateMod(final ModEntity m) {
         this.activeMods.put(m, m.getModType().getTimeActive());
         /*m.getModType().getMod().execute(game);*/
     }
