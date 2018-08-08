@@ -1,9 +1,16 @@
 package model.score;
 
+import controller.GameDifficult;
+
 /**
  * This interface manages score.
  */
 public interface ScoreManager {
+
+    /**
+     * @param difficult of the game.
+     */
+    void setDifficult(GameDifficult difficult);
 
     /**
      * @return the actual score.

@@ -14,16 +14,22 @@ public class ScoreManagerImpl implements ScoreManager {
 
     private long score;
     private int laneReached;
-    private final int scoreMultiplier;
+    private int scoreMultiplier;
 
     /**
      * 
-     * @param difficult is the difficult of the game.
      */
-    public ScoreManagerImpl(final GameDifficult difficult) {
+    public ScoreManagerImpl() {
         this.score = 0;
         this.laneReached = 0;
+        this.scoreMultiplier = 0;
+    }
 
+    /**
+     * 
+     */
+    @Override
+    public void setDifficult(final GameDifficult difficult) {
         switch (difficult) {
         case EASY:
             this.scoreMultiplier = 1;
@@ -35,7 +41,6 @@ public class ScoreManagerImpl implements ScoreManager {
             this.scoreMultiplier = 3;
             break;
         default:
-            this.scoreMultiplier = 0;
             break;
         }
     }
@@ -53,6 +58,7 @@ public class ScoreManagerImpl implements ScoreManager {
      */
     @Override
     public void addScore(final long score) {
+        this.missingDifficultException();
         this.score += score * this.scoreMultiplier;
     }
 
@@ -61,6 +67,7 @@ public class ScoreManagerImpl implements ScoreManager {
      */
     @Override
     public void frogMovedSuccesfully(final int lane) {
+        this.missingDifficultException();
         if (World.NUMBER_OF_LANE + 1 == lane) {
             this.laneReached = 0;
             this.score += ScoreManagerImpl.POINT_PER_DEN;
@@ -77,8 +84,15 @@ public class ScoreManagerImpl implements ScoreManager {
      */
     @Override
     public void frogDies() {
+        this.missingDifficultException();
         this.score += ScoreManagerImpl.POINT_PER_DEATH * this.scoreMultiplier;
         this.laneReached = 0;
+    }
+
+    private void missingDifficultException() {
+        if (this.scoreMultiplier == 0) {
+            throw new UnsupportedOperationException();
+        }
     }
 
 }
