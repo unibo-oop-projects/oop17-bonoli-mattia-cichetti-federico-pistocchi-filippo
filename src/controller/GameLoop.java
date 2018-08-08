@@ -14,7 +14,7 @@ public class GameLoop extends Thread {
 
     private int fps;
     private View view;
-    private State state;
+    private volatile State state;
     private World world;
     private WorldCreatorFactory wcFactory;
     private GameDifficult diff = GameDifficult.NORMAL;
@@ -57,19 +57,19 @@ public class GameLoop extends Thread {
     /**
      * stop the game loop.
      */
-    public void stopGameLoop() {
+    public synchronized void stopGameLoop() {
         this.state = State.STOPPED;
     }
     /**
      * pause the game loop.
      */
-    public void pauseGameLoop() {
+    public synchronized void pauseGameLoop() {
         state = State.PAUSED;
     }
     /**
      * start the game loop.
      */
-    public void startGameLoop() {
+    public synchronized void startGameLoop() {
         // todo: create world based on difficult
         switch (diff) {
         case EASY: world = wcFactory.createEasyWorld(); break;
@@ -84,7 +84,7 @@ public class GameLoop extends Thread {
     /**
      * resume game loop.
      */
-    public void resumeGameLoop() {
+    public synchronized void resumeGameLoop() {
         state = State.RUNNING;
     }
     
