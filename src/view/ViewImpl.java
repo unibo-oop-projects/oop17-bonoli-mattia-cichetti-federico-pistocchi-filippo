@@ -22,7 +22,7 @@ public class ViewImpl implements View {
     private static final double WIDTH_MULTIPLIER = 3;
 
     private Stage mainStage;
-    private Map<GameScreen, Scene> scenes;
+    private Map<GameScreen, AbstractScene> scenes;
     /**
      * constructor.
      * @param s main stage
