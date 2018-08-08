@@ -53,7 +53,7 @@ public enum ObstacleType {
     /**
      * 
      */
-    TURTLE(6.36, 1.5, ObstacleBaseType.TURTLE, 1, "res/img/turtle/turtle.png");
+    TURTLE(20, 30, ObstacleBaseType.TURTLE, 1, "res/img/turtle/turtle.png");
 
     private final double width;
     private final double distance;

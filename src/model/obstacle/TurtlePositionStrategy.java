@@ -1,0 +1,65 @@
+package model.obstacle;
+
+import model.world.World;
+
+/**
+ * 
+ *
+ */
+public class TurtlePositionStrategy implements CentersIterator {
+
+    private static final double BASE_DISTANCE = 30.0;
+
+    private final int groupBy;
+    private double distance;
+
+    private int multiplier;
+
+    private int numberOfGroup;
+    private int calculatedOfGroup;
+
+    private double nextCenter;
+
+    /**
+     * @param groupBy number of turtle in a group.
+     */
+    public TurtlePositionStrategy(final int groupBy) {
+        this.groupBy = groupBy;
+        this.distance = BASE_DISTANCE * groupBy;
+        this.multiplier = 1;
+        this.numberOfGroup = 1;
+        this.calculatedOfGroup = 0;
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public boolean hasNext() {
+        if (this.calculatedOfGroup == 0) {
+            return (ObstacleType.TURTLE.getWidth() / 2 * (multiplier + (2 * (groupBy - 1))) + distance * (numberOfGroup - 1)) + ObstacleType.TURTLE.getWidth() / 2 <= World.RIGHT_LIMIT;
+        } else {
+            return true;
+        }
+    }
+
+    /**
+     * 
+     */
+    @Override
+    public Double next() {
+        this.calculateNext();
+        return this.nextCenter;
+    }
+
+    private void calculateNext() {
+        this.nextCenter = ObstacleType.TURTLE.getWidth() / 2 * (multiplier) + distance * (numberOfGroup - 1);
+        this.calculatedOfGroup++;
+        this.multiplier += 2;
+        if (this.calculatedOfGroup == groupBy) {
+            this.numberOfGroup++;
+            this.calculatedOfGroup = 0;
+        }
+    }
+
+}

@@ -2,7 +2,9 @@ package tests;
 
 import org.junit.Test;
 
+import model.obstacle.CentersIterator;
 import model.obstacle.ObstacleType;
+import model.obstacle.TurtlePositionStrategy;
 import model.world.World;
 import model.world.WorldImpl;
 
@@ -31,7 +33,13 @@ public class TestTurtle {
                 .addRiver(4, ObstacleType.SMALL_LOG, 4)
                 .build();
 
-        world.getLane().get(10).getObstacle().forEach(o -> System.out.println(o.getCenter()));
+        CentersIterator c = new TurtlePositionStrategy(2);
+
+        System.out.println(c.next());
+        System.out.println(c.next());
+        System.out.println(c.hasNext());
+
+
 
     }
 }
