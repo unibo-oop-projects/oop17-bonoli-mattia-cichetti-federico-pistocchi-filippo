@@ -1,8 +1,5 @@
 package model.obstacle;
 
-import java.util.LinkedList;
-import java.util.List;
-
 /**
  * ObstacleType represents what the object is.
  * The first parameter is the width of the obstacle
