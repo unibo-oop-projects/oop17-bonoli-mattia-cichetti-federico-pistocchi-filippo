@@ -1,5 +1,6 @@
 package model.obstacle;
 
+import model.obstacle.ObstacleImpl.ObstacleType;
 import model.world.World;
 
 /**
@@ -11,7 +12,7 @@ public class TurtlePositionStrategy implements CentersIterator {
     private static final double BASE_DISTANCE = 30.0;
 
     private final int groupBy;
-    private double distance;
+    private final double distance;
 
     private int multiplier;
 

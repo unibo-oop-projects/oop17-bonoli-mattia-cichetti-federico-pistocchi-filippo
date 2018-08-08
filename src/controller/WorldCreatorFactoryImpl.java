@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import model.obstacle.ObstacleType;
+import model.obstacle.ObstacleImpl.ObstacleType;
 import model.world.World;
 import model.world.WorldImpl;
 

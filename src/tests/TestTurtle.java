@@ -3,7 +3,7 @@ package tests;
 import org.junit.Test;
 
 import model.obstacle.CentersIterator;
-import model.obstacle.ObstacleType;
+import model.obstacle.ObstacleImpl.ObstacleType;
 import model.obstacle.TurtlePositionStrategy;
 import model.world.World;
 import model.world.WorldImpl;

@@ -3,7 +3,112 @@ package model.obstacle;
 /**
  *
  */
-public class ObstacleImpl implements Obstacle {
+public final class ObstacleImpl implements Obstacle { // NOPMD
+
+    /* 
+     * Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
+     * This is not correct because there's a public constructor so class can be instantiated.
+     */
+
+    /**
+     * ObstacleType represents what the object is.
+     * The first parameter is the width of the obstacle
+     * The second parameter is a constant for replacing the object at the beginning of the lane when it goes out.
+     * The third parameter is the distance within obstacles in the same lane.
+     * The fourth parameter is the actual type of the obstacle.
+    */
+
+    public enum ObstacleType {
+
+        /**
+         *
+         */
+        TRUCK(12.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_l.png"),
+
+        /**
+         *
+         */
+        PURPLE_CAR(7.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_s.png"),
+
+        /**
+         *
+         */
+        RACE_CAR(7.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m3.png"),
+
+        /**
+         * 
+         */
+        YELLOW_CAR(7.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m.png"),
+
+        /**
+         *
+         */
+        WHITE_CAR(6.4, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m2.png"),
+
+        /**
+         *
+         */
+        BIG_LOG(40, ObstacleBaseType.LOG, "res/img/obstacles/log/log_l.png"),
+
+        /**
+         *
+         */
+        MEDIUM_LOG(26.4, ObstacleBaseType.LOG, "res/img/obstacles/log/log_m.png"),
+
+        /**
+         *
+         */
+        SMALL_LOG(19.1, ObstacleBaseType.LOG, "res/img/obstacles/log/log_s.png"),
+
+        /**
+         * 
+         */
+        TURTLE(20, ObstacleBaseType.TURTLE, "res/img/turtle/turtle.png");
+
+        private final double width;
+        private final ObstacleBaseType baseType;
+        private final String textureLocation;
+
+        ObstacleType(final double width, final ObstacleBaseType baseType, final String texture) {
+            this.width = width;
+            this.baseType = baseType;
+            this.textureLocation = texture;
+        }
+
+        /**
+         * @return the width of the obstacle.
+         */
+        public double getWidth() {
+            return this.width;
+        }
+
+        /**
+         *
+         * @return the baseType effective type of the obstacle.
+         */
+        public ObstacleBaseType getBaseType() {
+            return this.baseType;
+        }
+
+        /**
+         * 
+         * 
+         * @return the location of this obstacle's texture.
+         */
+        public String getTextureLocation() {
+            return this.textureLocation;
+        }
+
+        /**
+         * 
+         * @param center the center of the obstacle to create.
+         * @return the new obstacle.
+         */
+        public Obstacle create(final double center) {
+            return new ObstacleImpl(center, this);
+        }
+
+    }
 
     private double center;
     private final ObstacleType obstacleType;
@@ -13,7 +118,7 @@ public class ObstacleImpl implements Obstacle {
      * @param center is the center of the obstacle.
      * @param obstacleType is the type of the obstacle.
      */
-    public ObstacleImpl(final double center, final ObstacleType obstacleType) {
+    private ObstacleImpl(final double center, final ObstacleType obstacleType) {
         this.center = center;
         this.obstacleType = obstacleType;
     }

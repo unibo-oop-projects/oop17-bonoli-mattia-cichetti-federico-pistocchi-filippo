@@ -9,7 +9,7 @@ import model.lane.Lane;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
 import model.mod.ModType;
-import model.obstacle.ObstacleType;
+import model.obstacle.ObstacleImpl.ObstacleType;
 import model.world.World;
 import model.world.WorldImpl;
 

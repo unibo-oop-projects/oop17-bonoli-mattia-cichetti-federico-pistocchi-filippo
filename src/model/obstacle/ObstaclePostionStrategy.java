@@ -2,6 +2,7 @@ package model.obstacle;
 
 import java.util.Random;
 
+import model.obstacle.ObstacleImpl.ObstacleType;
 import model.world.World;
 
 /**

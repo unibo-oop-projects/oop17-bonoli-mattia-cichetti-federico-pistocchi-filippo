@@ -3,7 +3,6 @@ package model.lane;
 import java.util.List;
 
 import model.mod.ModAlreadyPresentException;
-import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.obstacle.Obstacle;
 

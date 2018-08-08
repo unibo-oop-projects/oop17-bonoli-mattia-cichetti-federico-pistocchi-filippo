@@ -14,9 +14,8 @@ import model.lane.SafeLane;
 import model.obstacle.CentersIterator;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
-import model.obstacle.ObstacleImpl;
+import model.obstacle.ObstacleImpl.ObstacleType;
 import model.obstacle.ObstaclePostionStrategy;
-import model.obstacle.ObstacleType;
 import model.obstacle.TurtlePositionStrategy;
 
 /**
@@ -140,7 +139,7 @@ public final class WorldImpl implements World { //NOPMD
             final CentersIterator obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
             final List<Obstacle> l = new LinkedList<>();
             for (int i = 0; i < numObstacle && obstacleStrategy.hasNext(); i++) {
-                l.add(new ObstacleImpl(obstacleStrategy.next(), obstacleType));
+                l.add(obstacleType.create(obstacleStrategy.next()));
             }
             return l;
         }
@@ -149,7 +148,7 @@ public final class WorldImpl implements World { //NOPMD
             final CentersIterator obstacleStrategy = new TurtlePositionStrategy(groupBy);
             final List<Obstacle> l = new LinkedList<>();
             while (obstacleStrategy.hasNext()) {
-                l.add(new ObstacleImpl(obstacleStrategy.next(), ObstacleType.TURTLE));
+                l.add(ObstacleType.TURTLE.create(obstacleStrategy.next()));
             }
             return l;
         }
