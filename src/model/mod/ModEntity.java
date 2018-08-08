@@ -1,12 +1,11 @@
 package model.mod;
 
-import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 
 /**
  *
  */
-public class ModEntity implements Obstacle {
+public class ModEntity implements ModObstacle {
 
     private double center;
     private final ModType modType;
@@ -78,6 +77,12 @@ public class ModEntity implements Obstacle {
             return false;
         }
         return true;
+    }
+
+    /**/
+    @Override
+    public ModType getModType() {
+        return this.modType;
     }
 
 }
