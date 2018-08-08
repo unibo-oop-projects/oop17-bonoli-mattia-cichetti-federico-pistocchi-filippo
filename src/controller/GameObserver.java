@@ -7,7 +7,8 @@ public interface GameObserver {
 
     /**
      * Called once every tick. Tells the Observer that something has happened.
+     * @param o The object that has changed.
      */
-    void update();
+    void update(Object o);
 
 }

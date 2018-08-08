@@ -15,6 +15,8 @@ public class GameLoop extends Thread {
         READY, RUNNING, PAUSED, STOPPED
     }
 
+    private static final Integer PLACEHOLDER = 0;
+
     private int fps;
     private View view;
     private Controller controller;
@@ -55,7 +57,7 @@ public class GameLoop extends Thread {
                 //update model
                 world.getLane().forEach(l -> l.update());
                 //draw view
-                observers.forEach(o -> o.update());
+                observers.forEach(o -> o.update(PLACEHOLDER));
                 long current = System.currentTimeMillis();
                 try {
                     sleep((1 / fps) - (current - startTime));

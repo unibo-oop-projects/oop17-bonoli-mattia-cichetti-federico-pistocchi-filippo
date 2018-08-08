@@ -32,7 +32,7 @@ public class ModManagerImpl implements ModManager {
      */
     public ModManagerImpl(final GameLoop g, final int defaultModDelay) {
         this.activeMods = new HashMap<>();
-        g.registerObserver(() -> this.tick());
+        g.registerObserver(i -> this.tick());
         /* g.getCollisionManager().registerObserver(m -> activateMod(m));*/
         this.modDelay = defaultModDelay;
         this.counter = 0;
