@@ -5,6 +5,7 @@ import java.util.Set;
 
 import model.world.World;
 import view.View;
+import view.ViewImpl;
 
 /**
  * game loop.

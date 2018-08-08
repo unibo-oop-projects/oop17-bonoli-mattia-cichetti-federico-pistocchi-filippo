@@ -1,18 +1,15 @@
 package view.game;
 
 import static view.TextureLocation.*;
-
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.IntStream;
-
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
@@ -22,6 +19,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import view.AbstractGameScene;
 import view.EntityVisualLoader;
 import view.TextureLocation;
 import javafx.scene.shape.Rectangle;
@@ -29,7 +27,7 @@ import javafx.scene.shape.Rectangle;
 /**
  * This is the main game window. Static final fields will be updated when a controller is available. 
  */
-public class GameScene extends Scene implements Game {
+public class GameScene extends AbstractGameScene implements Game {
 
     //Static constants
     private static final double CORNER_OFFSET = 3.0;
@@ -236,6 +234,10 @@ public class GameScene extends Scene implements Game {
                 addLane(LANE_FIRST, viewStack, i);
             }
         }
+    }
+
+    @Override
+    public void initialize(String... args) {
     }
 }
 

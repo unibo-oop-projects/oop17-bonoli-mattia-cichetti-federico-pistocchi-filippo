@@ -2,56 +2,52 @@ package view.menu;
 
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import view.AbstractScene;
 import view.View;
+import view.ViewImpl;
 
 /**
  * layout of optionMenu.
  */
-public class OptionMenu extends GridPane {
-
-    public OptionMenu() {
-        Button back = new Button("Back");
-        Label res = new Label("Resolution");
-        ChoiceBox<String> resOpt = new ChoiceBox<>();
-        resOpt.getItems().addAll("960x640", "1280x800", "1920x1080");
-        Label dif = new Label("Difficulty Level");
-        ChoiceBox<String> difOpt = new ChoiceBox<>();
+public class OptionMenu extends AbstractScene {
+    /**
+     * @param width of the scene
+     * @param height of the scene
+     * @param v view reference
+     */
+    public OptionMenu(final double width, final double height, final View v) {
+        super(new GridPane(), width, height);
+        final GridPane pane = (GridPane) getRoot();
+        final View view = v;
+        final Button back = new Button("Back");
+        final Label modLabel = new Label("Mod Spawing");
+        final CheckBox modOpt = new CheckBox();
+        final Label difLabel = new Label("Difficulty Level");
+        final ChoiceBox<String> difOpt = new ChoiceBox<>();
         difOpt.getItems().addAll("EASY", "MEDIUM", "HARD");
-        Label fps = new Label("FPS");
-        ChoiceBox<String> fpsOpt = new ChoiceBox<>();
+        final Label fpsLabel = new Label("FPS");
+        final ChoiceBox<String> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll("60", "30");
-        Button save = new Button("Save");
-
-        setAlignment(Pos.CENTER);
-        setRowIndex(res, 0);
-        setColumnIndex(res, 0);
-        setRowIndex(resOpt, 0);
-        setColumnIndex(resOpt, 2);
- 
-        setRowIndex(dif, 1);
-        setColumnIndex(dif, 0);
-        setRowIndex(difOpt, 1);
-        setColumnIndex(difOpt, 2);
-
-        setRowIndex(fps, 2);
-        setColumnIndex(fps, 0);
-        setRowIndex(fpsOpt, 2);
-        setColumnIndex(fpsOpt, 2);
-
-        setRowIndex(back, 4);
-        setColumnIndex(back, 0);
-
-        setRowIndex(save, 4);
-        setColumnIndex(save, 2);
-
-        getChildren().addAll(res, resOpt, dif, difOpt, fps, fpsOpt, back, save);
-        setHgap(50);
-        setVgap(20);
-
-        back.setOnAction(e -> View.getMenuScene().setMainMenu());
+        final Button save = new Button("Save");
+        pane.setAlignment(Pos.CENTER); 
+        pane.add(modLabel, 0, 0);
+        pane.add(modOpt, 2, 0);
+        pane.add(difLabel, 0, 1);
+        pane.add(difOpt, 2, 1);
+        pane.add(fpsLabel, 0, 2);
+        pane.add(fpsOpt, 2, 2);
+        pane.add(back, 0, 4);
+        pane.add(save, 2, 4);
+        pane.setHgap(50);
+        pane.setVgap(20);
+        back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> System.out.println("Settings saved"));
 }
+
+    @Override
+    public void initialize() {   }
 }
