@@ -11,7 +11,8 @@ public interface View {
     /**
      * change the current displayed scene.
      * @param s to be displayed.
+     * @return current displayed scene after change
      */
-    void changeScene(ViewImpl.GameScreen s);
+    AbstractScene changeScene(ViewImpl.GameScreen s);
 
 }

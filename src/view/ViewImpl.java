@@ -22,6 +22,7 @@ public class ViewImpl implements View {
     private static final double WIDTH_MULTIPLIER = 3;
 
     private Stage mainStage;
+    private AbstractScene currentScene;
     private Map<GameScreen, AbstractScene> scenes;
     /**
      * constructor.
@@ -47,13 +48,16 @@ public class ViewImpl implements View {
     /**
      * change the scene to be displayed on mainStage.
      * @param s GameScreen selection.
+     * @return currentScene displayed scene
      */
-    public void changeScene(final GameScreen s) {
+    public AbstractScene changeScene(final GameScreen s) {
         if (scenes.containsKey(s)) {
-            mainStage.setScene(scenes.get(s));
+            currentScene = scenes.get(s);
+            mainStage.setScene(currentScene);
         } else {
             throw new IllegalArgumentException();
         }
+        return currentScene;
     }
     /**
      * Calculates the execution height depending on
