@@ -49,6 +49,9 @@ public class TurtlePositionStrategy implements CentersIterator {
      */
     @Override
     public Double next() {
+        if (!hasNext()) {
+            throw new UnsupportedOperationException();
+        }
         this.calculateNext();
         return this.nextCenter;
     }

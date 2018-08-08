@@ -23,47 +23,47 @@ public final class ObstacleImpl implements Obstacle { // NOPMD
         /**
          *
          */
-        TRUCK(12.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_l.png"),
+        TRUCK(12.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_l.png"),
 
         /**
          *
          */
-        PURPLE_CAR(7.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_s.png"),
+        PURPLE_CAR(7.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_s.png"),
 
         /**
          *
          */
-        RACE_CAR(7.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m3.png"),
+        RACE_CAR(7.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m3.png"),
 
         /**
          * 
          */
-        YELLOW_CAR(7.3, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m.png"),
+        YELLOW_CAR(7.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m.png"),
 
         /**
          *
          */
-        WHITE_CAR(6.4, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m2.png"),
+        WHITE_CAR(6.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m2.png"),
 
         /**
          *
          */
-        BIG_LOG(40, ObstacleBaseType.LOG, "res/img/obstacles/log/log_l.png"),
+        BIG_LOG(40.0, ObstacleBaseType.LOG, "res/img/obstacles/log/log_l.png"),
 
         /**
          *
          */
-        MEDIUM_LOG(26.4, ObstacleBaseType.LOG, "res/img/obstacles/log/log_m.png"),
+        MEDIUM_LOG(26.0, ObstacleBaseType.LOG, "res/img/obstacles/log/log_m.png"),
 
         /**
          *
          */
-        SMALL_LOG(19.1, ObstacleBaseType.LOG, "res/img/obstacles/log/log_s.png"),
+        SMALL_LOG(19.0, ObstacleBaseType.LOG, "res/img/obstacles/log/log_s.png"),
 
         /**
          * 
          */
-        TURTLE(20, ObstacleBaseType.TURTLE, "res/img/turtle/turtle.png");
+        TURTLE(6.0, ObstacleBaseType.TURTLE, "res/img/turtle/turtle.png");
 
         private final double width;
         private final ObstacleBaseType baseType;
