@@ -87,4 +87,8 @@ public class GameLoop extends Thread {
     public void resumeGameLoop() {
         state = State.RUNNING;
     }
+    
+    public World getWorld() {
+        return world;
+    }
 }
