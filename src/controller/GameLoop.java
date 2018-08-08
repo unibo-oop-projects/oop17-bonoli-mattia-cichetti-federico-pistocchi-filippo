@@ -98,11 +98,19 @@ public class GameLoop extends Thread {
         return state;
     }
 
+    /**
+     * Simple getter for the World.
+     * @return the world this GameLoop is updating
+     */
     public World getWorld() {
         return this.world;
     }
 
-    public void registerObserver(GameObserver o) {
+    /**
+     * Registers a GameObserver to the list of observers that is updated once per tick.
+     * @param o The GameObserver to register.
+     */
+    public void registerObserver(final GameObserver o) {
         this.observers.add(o);
     }
 }

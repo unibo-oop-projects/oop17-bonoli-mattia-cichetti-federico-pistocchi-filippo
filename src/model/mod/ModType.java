@@ -14,7 +14,7 @@ public enum ModType {
     */
    FASTERSPEED(g -> g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() * 2)),
                g -> g.getWorld().getLane().forEach(l -> l.setSpeed(l.getSpeed() / 2)),
-               600),
+               600, 0.80),
 
    /**
     * INVERTEDCONTROLS is a malus that modifies how the frog reacts to player's commands.
@@ -23,39 +23,39 @@ public enum ModType {
     * LEFT will move the frog RIGHT
     * RIGHT will move the frog LEFT
     */
-   INVERTEDCONTROLS(g -> { }, g -> { }, 600),
+   INVERTEDCONTROLS(g -> { }, g -> { }, 600, 0.45),
 
    /**
     * LESSTIME malus simply subtracts some time from the timer.
     */
-   LESSTIME(g -> { }, g -> { }, 1),
+   LESSTIME(g -> { }, g -> { }, 1, 0.80),
 
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART(g -> { }, g -> { }, 1),
+   RESTART(g -> { }, g -> { }, 1, 0.30),
 
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
     * bonus) doubles each of the frog's movement by two.
     */
-   DOUBLEJUMP(g -> { }, g -> { }, 600),
+   DOUBLEJUMP(g -> { }, g -> { }, 600, 0.30),
 
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
     */
-   ADDSCORE(g -> { }, g -> { }, 1),
+   ADDSCORE(g -> { }, g -> { }, 1, 0.85),
 
    /**
     * ADDLIFE adds a life to the frog.
     */
-   ADDLIFE(g -> { }, g -> { }, 1),
+   ADDLIFE(g -> { }, g -> { }, 1, 0.50),
 
    /**
     * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
     * the game ends.
     */
-   SUBTRACTLIFE(g -> { }, g -> { }, 1);
+   SUBTRACTLIFE(g -> { }, g -> { }, 1, 0.50);
 
 /********************************************************************************/
 
@@ -65,11 +65,13 @@ public enum ModType {
     private final Mod mod;
     private final Mod fixer;
     private final int timeActive;
+    private final double chance;
 
-    ModType(final Mod m, final Mod fixer, final int timeActive) {
+    ModType(final Mod m, final Mod fixer, final int timeActive, final double chance) {
         this.mod = m;
         this.fixer = fixer;
         this.timeActive = timeActive;
+        this.chance = chance;
     }
 
     /**
@@ -117,5 +119,14 @@ public enum ModType {
      */
     public int getTimeActive() {
         return this.timeActive;
+    }
+
+    /**
+     * This method is a getter for the spawn chance, a double between 0 and 1 which indicates how rare
+     * the spawning of a mod is.
+     * @return chance The spawn chance, a double between 0 and 1.
+     */
+    public double getChance() {
+        return this.chance;
     }
 }

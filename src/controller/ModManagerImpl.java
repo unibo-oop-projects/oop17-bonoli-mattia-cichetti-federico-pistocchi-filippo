@@ -3,9 +3,14 @@ package controller;
 
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Random;
 import java.util.stream.Collectors;
 
+import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
+import model.mod.ModObstacle;
+import model.mod.ModType;
+import model.obstacle.ObstacleBaseType;
 import model.world.World;
 
 /**
@@ -16,12 +21,14 @@ public class ModManagerImpl implements ModManager {
 
     private int modDelay;
     private int counter;
+    private final ModType[] modArray = ModType.values();
     private Map<ModEntity, Integer> activeMods;
     private World w;
 
     /**
      * Constructor that adds two listeners to GameLoop and CollisionManager components.
      * @param g the GameLoop
+     * @param defaultModDelay The delay between the spawning of two mods. It changes with difficulty.
      */
     public ModManagerImpl(final GameLoop g, final int defaultModDelay) {
         this.activeMods = new HashMap<>();
@@ -41,6 +48,7 @@ public class ModManagerImpl implements ModManager {
     /**/
     @Override
     public void tick() {
+        counter++;
         if (!this.activeMods.isEmpty()) {
             this.activeMods.entrySet().forEach(e -> e.setValue(e.getValue() - 1));
             final Map<ModEntity, Integer> toFix = this.activeMods.entrySet().stream()
@@ -53,9 +61,24 @@ public class ModManagerImpl implements ModManager {
                  * }*/
             }
         }
-        counter++;
         if (counter >= modDelay) {
-            /*tryAddMod();*/
+            tryAddingMod();
+        }
+    }
+
+    private void tryAddingMod() {
+        double spawnChance = new Random().nextDouble();
+        if (spawnChance > 0.50) {
+            spawnChance = new Random().nextDouble();
+            final ModType chosenType = modArray[new Random().nextInt(modArray.length)];
+            if (spawnChance > chosenType.getChance()) {
+                final int chosenLane = new Random().nextInt(w.getLane().size());
+                final double center = new Random().nextDouble() * 100;
+                try {
+                    w.getLane().get(chosenLane).addMod(new ModEntity(center, chosenType));
+                } catch (ModAlreadyPresentException e) {
+                }
+            }
         }
     }
 
