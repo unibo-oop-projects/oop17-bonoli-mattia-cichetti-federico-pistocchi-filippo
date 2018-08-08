@@ -16,7 +16,7 @@ public enum ObstacleBaseType {
     LOG,
 
     /**
-     * TURTLE moves only in the river, turtles can go up and down in the water.
+     * TURTLE moves only in the river.
      */
     TURTLE,
 
