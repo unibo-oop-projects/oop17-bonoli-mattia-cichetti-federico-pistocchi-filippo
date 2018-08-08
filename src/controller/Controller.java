@@ -24,6 +24,11 @@ public interface Controller {
     void pauseGame();
 
     /**
+     * resume game from pause state.
+     */
+    void resumeGame();
+
+    /**
      * uses leaderboard manager object.
      * @return list of the scores.
      */
@@ -33,5 +38,16 @@ public interface Controller {
      * @param diff 
      */
     void setDifficult(GameDifficult diff);
+    /**
+     * set fps option.
+     * @param fps to be execute from gameloop.
+     */
+    void setFPS(int fps);
+
+    /**
+     * allow mod to spawn.
+     * @param spawn 
+     */
+    void setModSpawing(boolean spawn);
 
 }
