@@ -21,7 +21,7 @@ public class LaneWithObstacles extends AbstractLane {
      * @param speed lane will have.
      * @param type of lane.
      */
-    public LaneWithObstacles(final List<Obstacle> obstacleSet, final int speed, final LaneType type) {
+    public LaneWithObstacles(final List<Obstacle> obstacleSet, final double speed, final LaneType type) {
         super(type);
         if (type == LaneType.SAFE) {
             throw new IllegalArgumentException();
