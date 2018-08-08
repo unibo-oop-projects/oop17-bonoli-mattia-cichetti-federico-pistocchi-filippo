@@ -11,13 +11,14 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
 
 /**
  * layout for leaderboard menu.
  */
-public class LeaderboardMenu extends Scene {
+public class LeaderboardMenu extends AbstractScene {
 
     private final List<Label> labels;
     private final VBox scoreBox;
@@ -46,5 +47,10 @@ public class LeaderboardMenu extends Scene {
         HBox.setMargin(back, new Insets(50));
         BorderPane.setAlignment(btnBox, Pos.BOTTOM_CENTER);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
+    }
+
+    @Override
+    public void initialize() {
+        
     }
 }

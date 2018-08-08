@@ -9,13 +9,14 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
 
 /**
  * Layout for main menu.
  */
-public class MainMenu extends Scene {
+public class MainMenu extends AbstractScene {
 
     /**
      * @param width The width of the stage.
@@ -85,4 +86,7 @@ public class MainMenu extends Scene {
             creditsAlert.showAndWait();
         });
     }
+
+    @Override
+    public void initialize() {   }
 }

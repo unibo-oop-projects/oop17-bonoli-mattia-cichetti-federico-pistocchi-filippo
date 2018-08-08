@@ -7,13 +7,14 @@ import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
 
 /**
  * layout of optionMenu.
  */
-public class OptionMenu extends Scene {
+public class OptionMenu extends AbstractScene {
     /**
      * @param width of the scene
      * @param height of the scene
@@ -47,4 +48,7 @@ public class OptionMenu extends Scene {
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> System.out.println("Settings saved"));
 }
+
+    @Override
+    public void initialize() {   }
 }

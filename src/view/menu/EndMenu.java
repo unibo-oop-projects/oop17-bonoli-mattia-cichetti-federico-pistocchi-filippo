@@ -9,12 +9,13 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
 /**
  * end menu.
  */
-public class EndMenu extends Scene {
+public class EndMenu extends AbstractScene {
 
     /**
      * @param width of the scene
@@ -46,5 +47,8 @@ public class EndMenu extends Scene {
         //add new leaerboard entry, if username is empty show alert
         exit.setOnAction(e -> Platform.exit());
     }
+
+    @Override
+    public void initialize() { }
 
 }
