@@ -6,11 +6,12 @@ import model.obstacle.ObstacleImpl.ObstacleType;
 import model.world.World;
 
 /**
- * 
+ * This class manages positions of a generic obstacle.
  *
  */
 public class ObstaclePostionStrategy implements CentersIterator {
 
+    private static final String ERROR_MESSAGE = "Must use TurtlePositionStrategy to manages turtle centers.";
     private static final double MIN_DISTANCE = 10.0;
 
     private final ObstacleType obstacleType;
@@ -23,6 +24,9 @@ public class ObstaclePostionStrategy implements CentersIterator {
      * @param obstacleType is the type of the obstacle.
      */
     public ObstaclePostionStrategy(final ObstacleType obstacleType) {
+        if (obstacleType == ObstacleType.TURTLE) {
+            throw new UnsupportedOperationException(ObstaclePostionStrategy.ERROR_MESSAGE);
+        }
         this.obstacleType = obstacleType;
         this.distance = new Random().nextInt(10) + MIN_DISTANCE;
         this.numberOfObstacleCreated = 0;
