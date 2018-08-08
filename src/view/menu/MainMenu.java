@@ -1,5 +1,7 @@
 package view.menu;
 
+import java.util.Arrays;
+
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -8,9 +10,14 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import utilities.Direction;
 import view.AbstractScene;
+import view.TextureLocation;
 import view.View;
 import view.ViewImpl;
+import view.ViewImpl.GameScreen;
+import view.game.GameScene;
+import view.game.ViewableEntity;
 
 /**
  * Layout for main menu.
@@ -49,11 +56,8 @@ public class MainMenu extends AbstractScene {
         start.setOnAction(e -> { 
             view.changeScene(ViewImpl.GameScreen.GAME);
             //to be implemented
-            /*ViewImpl.getStage().centerOnScreen();
-            ViewImpl.getStage().setMinHeight(800);
-            ViewImpl.getStage().setMinWidth(600);
+            GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
             s.initialize();
-
             //this is an example of how to initially draw the frog 
             s.drawEntities(Arrays.asList(new ViewableEntity(30, 10, 
                                         TextureLocation.FROG.getUrl(), 12,
@@ -64,7 +68,7 @@ public class MainMenu extends AbstractScene {
                                                             12, Direction.FACING_RIGHT),
                                         new ViewableEntity(0, 10, TextureLocation.FROG.getUrl(),
                                                 12, Direction.FACING_LEFT)));
-                                                */
+                                                
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.INFORMATION);
