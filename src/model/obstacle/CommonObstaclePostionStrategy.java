@@ -9,12 +9,13 @@ import model.world.World;
  * 
  *
  */
-public class CommonObstaclePostionStrategy implements ObstaclePositionsStartegy {
+public class CommonObstaclePostionStrategy implements CentersIterator {
 
     private static final Map<ObstacleType, Double> DISTANCES = new HashMap<>();
 
     private final ObstacleType obstacleType;
     private double numberOfObstacleCreated;
+    private double nextCenter;
 
     /**
      * 
@@ -34,6 +35,7 @@ public class CommonObstaclePostionStrategy implements ObstaclePositionsStartegy 
 
         this.obstacleType = obstacleType;
         this.numberOfObstacleCreated = 0;
+        this.calculateNext();
     }
 
     /**
@@ -41,7 +43,7 @@ public class CommonObstaclePostionStrategy implements ObstaclePositionsStartegy 
      */
     @Override
     public boolean hasNext() {
-        return obstacleType.getWidth() + numberOfObstacleCreated + 1 * obstacleType.getWidth() + numberOfObstacleCreated + 1 * DISTANCES.get(obstacleType) + 1 < World.RIGHT_LIMIT;
+        return this.nextCenter < World.RIGHT_LIMIT;
     }
 
     /**
@@ -52,7 +54,14 @@ public class CommonObstaclePostionStrategy implements ObstaclePositionsStartegy 
         if (!this.hasNext()) {
             throw new UnsupportedOperationException();
         }
-        return obstacleType.getWidth() / 2 + numberOfObstacleCreated++ * obstacleType.getWidth() + numberOfObstacleCreated++ * DISTANCES.get(obstacleType) + 1;
+        final double tmp = nextCenter;
+        this.calculateNext();
+        return tmp;
+    }
+
+    private void calculateNext() {
+        this.nextCenter = this.obstacleType.getWidth() / 2 + (this.numberOfObstacleCreated * this.obstacleType.getWidth()) + (this.numberOfObstacleCreated * this.obstacleType.getDistance());
+        this.numberOfObstacleCreated++;
     }
 
 }

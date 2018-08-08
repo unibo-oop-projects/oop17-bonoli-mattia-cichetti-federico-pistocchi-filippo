@@ -4,7 +4,6 @@ import java.util.Arrays;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import model.den.Den;
 import model.den.DenImpl;
@@ -12,6 +11,8 @@ import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
+import model.obstacle.CentersIterator;
+import model.obstacle.CommonObstaclePostionStrategy;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
@@ -77,7 +78,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() > LAST_STREET_LANE) {
                 throw new UnsupportedOperationException();
             }
-            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE || numObstacle > obstacleType.getMaxPerLane()) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
@@ -96,7 +97,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
                 throw new UnsupportedOperationException();
             }
-            if (obstacleType.getBaseType() != ObstacleBaseType.LOG || numObstacle > obstacleType.getMaxPerLane()) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
@@ -135,9 +136,14 @@ public final class WorldImpl implements World { //NOPMD
          * @return the obstacle set.
          */
         private List<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
-            return IntStream.range(0, numObstacle)
-                            .mapToObj(a -> new ObstacleImpl(obstacleType.getWidth() / 2 + a * obstacleType.getWidth() + a * obstacleType.getDistance() + 1, obstacleType))
-                            .collect(Collectors.toList());
+            final CentersIterator obstacleStrategy = new CommonObstaclePostionStrategy(obstacleType);
+            final List<Obstacle> l = new LinkedList<>();
+
+            for (int i = 0; i < numObstacle && obstacleStrategy.hasNext(); i++) {
+                l.add(new ObstacleImpl(obstacleStrategy.next(), obstacleType));
+            }
+
+            return l;
         }
 
         private List<Obstacle> createTurtleSet(final int grouppedBy) {

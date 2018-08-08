@@ -6,6 +6,6 @@ import java.util.Iterator;
  * 
  *
  */
-public interface ObstaclePositionsStartegy extends Iterator<Double> {
+public interface CentersIterator extends Iterator<Double> {
 
 }

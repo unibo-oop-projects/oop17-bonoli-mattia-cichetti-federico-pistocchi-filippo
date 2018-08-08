@@ -38,7 +38,7 @@ public enum ObstacleType {
     /**
      *
      */
-    BIG_LOG(40.9, 5, ObstacleBaseType.LOG, 2, "res/img/obstacles/log/log_l.png"),
+    BIG_LOG(40, 5, ObstacleBaseType.LOG, 2, "res/img/obstacles/log/log_l.png"),
 
     /**
      *

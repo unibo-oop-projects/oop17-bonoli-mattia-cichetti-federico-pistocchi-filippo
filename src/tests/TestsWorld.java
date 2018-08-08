@@ -64,17 +64,17 @@ public class TestsWorld {
                                                                              .map(o -> o.getCenter())
                                                                              .collect(Collectors.toSet());
 
-        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 0 * ObstacleType.PURPLE_CAR.getWidth() + 0 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 1 * ObstacleType.PURPLE_CAR.getWidth() + 1 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 2 * ObstacleType.PURPLE_CAR.getWidth() + 2 * ObstacleType.PURPLE_CAR.getDistance() + 1));
-        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 3 * ObstacleType.PURPLE_CAR.getWidth() + 3 * ObstacleType.PURPLE_CAR.getDistance() + 1));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 0 * ObstacleType.PURPLE_CAR.getWidth() + 0 * ObstacleType.PURPLE_CAR.getDistance()));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 1 * ObstacleType.PURPLE_CAR.getWidth() + 1 * ObstacleType.PURPLE_CAR.getDistance()));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 2 * ObstacleType.PURPLE_CAR.getWidth() + 2 * ObstacleType.PURPLE_CAR.getDistance()));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet1.contains(ObstacleType.PURPLE_CAR.getWidth() / 2 + 3 * ObstacleType.PURPLE_CAR.getWidth() + 3 * ObstacleType.PURPLE_CAR.getDistance()));
 
         final Set<Double> obstacleSet2 = world.getLane().get(2).getObstacle().stream()
                                                                              .map(o -> o.getCenter())
                                                                              .collect(Collectors.toSet());
 
-        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 0 * ObstacleType.RACE_CAR.getWidth() + 0 * ObstacleType.RACE_CAR.getDistance() + 1));
-        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 1 * ObstacleType.RACE_CAR.getWidth() + 1 * ObstacleType.RACE_CAR.getDistance() + 1));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 0 * ObstacleType.RACE_CAR.getWidth() + 0 * ObstacleType.RACE_CAR.getDistance()));
+        assertTrue(TestsWorld.MESSAGE_TRUE, obstacleSet2.contains(ObstacleType.RACE_CAR.getWidth() / 2 + 1 * ObstacleType.RACE_CAR.getWidth() + 1 * ObstacleType.RACE_CAR.getDistance()));
 
         // tests check errors of min and max number of lane
         try {
