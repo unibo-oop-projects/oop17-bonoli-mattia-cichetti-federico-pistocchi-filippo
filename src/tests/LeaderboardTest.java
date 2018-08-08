@@ -3,6 +3,9 @@ package tests;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
+
+import java.io.File;
+
 import org.junit.Test;
 import controller.LeaderboardManagerImpl;
 import utilities.Pair;
@@ -53,7 +56,7 @@ public class LeaderboardTest {
         lm.addScore(score2);
         lm.addScore(score3);
         lm.addScore(score1);
-        lm.getScoreList().forEach(s -> System.out.println(s.getX() + " - " + s.getY()));
+        //lm.getScoreList().forEach(s -> System.out.println(s.getX() + " - " + s.getY()));
         assertEquals(lm.getScoreList().get(0).getX(), score1.getX());
         assertEquals(lm.getScoreList().get(0).getY(), score1.getY());
         assertEquals(lm.getScoreList().get(1).getX(), score2.getX());
@@ -62,5 +65,44 @@ public class LeaderboardTest {
         assertEquals(lm.getScoreList().get(2).getY(), score3.getY());
         assertEquals(lm.getScoreList().get(3).getX(), score4.getX());
         assertEquals(lm.getScoreList().get(3).getY(), score4.getY());
+    }
+
+    @Test
+    public void testWriteFile() {
+        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final Pair<String, Integer> score1 = new Pair<>("S1", 100);
+        final Pair<String, Integer> score2 = new Pair<>("S2", 75);
+        final Pair<String, Integer> score3 = new Pair<>("S3", 50);
+        final Pair<String, Integer> score4 = new Pair<>("S4", 25);
+        lm.addScore(score4);
+        lm.addScore(score2);
+        lm.addScore(score3);
+        lm.addScore(score1);
+        lm.updateFile();
+        File file = new File("leaderboard.dat");
+        assertTrue(file.exists());
+        assertTrue(file.delete());
+    }
+
+    @Test
+    public void testReadFile() { 
+        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final Pair<String, Integer> score1 = new Pair<>("S1", 100);
+        final Pair<String, Integer> score2 = new Pair<>("S2", 75);
+        final Pair<String, Integer> score3 = new Pair<>("S3", 50);
+        lm.addScore(score1);
+        lm.addScore(score2);
+        lm.addScore(score3);
+        lm.updateFile();
+        File file = new File("leaderboard.dat");
+        assertTrue(file.exists());
+        final LeaderboardManager lm2 = new LeaderboardManagerImpl();
+        assertEquals(lm.getScoreList().get(0).getX(), lm2.getScoreList().get(0).getX());
+        assertEquals(lm.getScoreList().get(0).getY(), lm2.getScoreList().get(0).getY());
+        assertEquals(lm.getScoreList().get(1).getX(), lm2.getScoreList().get(1).getX());
+        assertEquals(lm.getScoreList().get(1).getY(), lm2.getScoreList().get(1).getY());
+        assertEquals(lm.getScoreList().get(2).getX(), lm2.getScoreList().get(2).getX());
+        assertEquals(lm.getScoreList().get(2).getY(), lm2.getScoreList().get(2).getY());
+        assertTrue(file.delete());
     }
 }
