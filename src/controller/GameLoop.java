@@ -81,4 +81,10 @@ public class GameLoop extends Thread {
         state = State.RUNNING;
         this.start();
     }
+    /**
+     * resume game loop.
+     */
+    public void resumeGameLoop() {
+        state = State.RUNNING;
+    }
 }

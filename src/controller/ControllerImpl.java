@@ -26,8 +26,6 @@ public class ControllerImpl implements Controller {
     public ControllerImpl(final View v, final int fps) {
         view = v;
         lm = new LeaderboardManagerImpl();
-        //JUST PLACEHOLDER FOR NOW
-        gameLoop = new GameLoop(fps, view, diff);
     }
     /**
      * start the game loop.
@@ -60,6 +58,20 @@ public class ControllerImpl implements Controller {
      */
     public void setDifficult(final GameDifficult d) {
         diff = d;
+    }
+    @Override
+    public void resumeGame() {
+        gameLoop.resumeGameLoop();
+    }
+    @Override
+    public void setFPS(int fps) {
+        // TODO Auto-generated method stub
+        
+    }
+    @Override
+    public void setModSpawing(boolean spawn) {
+        // TODO Auto-generated method stub
+        
     }
 
 }
