@@ -12,11 +12,12 @@ import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
 import model.obstacle.CentersIterator;
-import model.obstacle.CommonObstaclePostionStrategy;
 import model.obstacle.Obstacle;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl;
+import model.obstacle.ObstaclePostionStrategy;
 import model.obstacle.ObstacleType;
+import model.obstacle.TurtlePositionStrategy;
 
 /**
  *
@@ -136,35 +137,21 @@ public final class WorldImpl implements World { //NOPMD
          * @return the obstacle set.
          */
         private List<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
-            final CentersIterator obstacleStrategy = new CommonObstaclePostionStrategy(obstacleType);
+            final CentersIterator obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
             final List<Obstacle> l = new LinkedList<>();
-
             for (int i = 0; i < numObstacle && obstacleStrategy.hasNext(); i++) {
                 l.add(new ObstacleImpl(obstacleStrategy.next(), obstacleType));
             }
-
             return l;
         }
 
-        private List<Obstacle> createTurtleSet(final int grouppedBy) {
-            final List<Obstacle> turtleSet = new LinkedList<>();
-            int loop = 0;
-            int counter = 1;
-            double distance = 0;
-            boolean stop = false;
-            while (!stop) {
-                for (int j = 0; j < grouppedBy; j++) {
-                    final Obstacle obstacle = new ObstacleImpl(ObstacleType.TURTLE.getWidth() / 2 * (counter + loop) + distance, ObstacleType.TURTLE);
-                    turtleSet.add(obstacle);
-                    counter++;
-                    loop++;
-                }
-                distance += ObstacleType.TURTLE.getDistance() * grouppedBy;
-                if ((ObstacleType.TURTLE.getWidth() / 2 * (counter + loop + grouppedBy) + distance + ObstacleType.TURTLE.getWidth() / 2) > World.RIGHT_LIMIT) {
-                    stop = true;
-                }
+        private List<Obstacle> createTurtleSet(final int groupBy) {
+            final CentersIterator obstacleStrategy = new TurtlePositionStrategy(groupBy);
+            final List<Obstacle> l = new LinkedList<>();
+            while (obstacleStrategy.hasNext()) {
+                l.add(new ObstacleImpl(obstacleStrategy.next(), ObstacleType.TURTLE));
             }
-            return turtleSet;
+            return l;
         }
 
     }

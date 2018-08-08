@@ -8,7 +8,7 @@ import model.world.World;
  * 
  *
  */
-public class CommonObstaclePostionStrategy implements CentersIterator {
+public class ObstaclePostionStrategy implements CentersIterator {
 
     private static final double MIN_DISTANCE = 10.0;
 
@@ -21,7 +21,7 @@ public class CommonObstaclePostionStrategy implements CentersIterator {
      * 
      * @param obstacleType is the type of the obstacle.
      */
-    public CommonObstaclePostionStrategy(final ObstacleType obstacleType) {
+    public ObstaclePostionStrategy(final ObstacleType obstacleType) {
         this.obstacleType = obstacleType;
         this.distance = new Random().nextInt(10) + MIN_DISTANCE;
         this.numberOfObstacleCreated = 0;
