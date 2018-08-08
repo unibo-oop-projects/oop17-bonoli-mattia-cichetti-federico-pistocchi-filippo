@@ -1,18 +1,15 @@
 package view.game;
 
 import static view.TextureLocation.*;
-
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.IntStream;
-
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
@@ -241,7 +238,6 @@ public class GameScene extends AbstractGameScene implements Game {
 
     @Override
     public void initialize(String... args) {
-        
     }
 }
 
