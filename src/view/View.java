@@ -1,4 +1,7 @@
 package view;
+
+import controller.Controller;
+
 /**
  * View interface.
  */
@@ -14,5 +17,10 @@ public interface View {
      * @return current displayed scene after change
      */
     AbstractScene changeScene(ViewImpl.GameScreen s);
+    /**
+     * set controller reference in view.
+     * @param c controller
+     */
+    void setController(Controller c);
 
 }

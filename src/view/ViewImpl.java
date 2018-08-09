@@ -12,6 +12,8 @@ import view.menu.OptionMenu;
 import java.util.HashMap;
 import java.util.Map;
 
+import controller.Controller;
+
 /**
  * Main class of the app, it contains the main stage.
  */
@@ -24,6 +26,7 @@ public class ViewImpl implements View {
     private Stage mainStage;
     private AbstractScene currentScene;
     private Map<GameScreen, AbstractScene> scenes;
+    private Controller controller;
     /**
      * constructor.
      * @param s main stage
@@ -76,6 +79,13 @@ public class ViewImpl implements View {
      */
     private double getExecutionWidth() {
         return screenBounds.getWidth() / WIDTH_MULTIPLIER;
+    }
+    /**
+     * set controller reference.
+     * @param c controller
+     */
+    public void setController(final Controller c) {
+        this.controller = c;
     }
 
 
