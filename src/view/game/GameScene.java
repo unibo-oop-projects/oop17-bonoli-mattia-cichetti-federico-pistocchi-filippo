@@ -216,7 +216,8 @@ public class GameScene extends AbstractGameScene implements Game {
     }
 
     /**
-     * Builds the game world grid. It needs to be called after the creation of the GameScene
+     * Builds the game world grid and gets score, lives and other elements. 
+     * It needs to be called after the creation of the GameScene
      * and before drawing any Entity on the Game world.
      */
     public void initialize() {
