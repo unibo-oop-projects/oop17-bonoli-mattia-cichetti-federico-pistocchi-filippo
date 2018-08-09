@@ -1,7 +1,7 @@
 package utilities;
 
 /**
- * This enum indicates where the entity is facing. It assumes all images are 
+ * This enumeration indicates where the entity is facing. It assumes all images are 
  * FACING_RIGHT by default.
  */
 public enum Direction {

@@ -19,9 +19,10 @@ import model.world.World;
  */
 public class ModManagerImpl implements ModManager {
 
+    private static final ModType[] MODARRAY = ModType.values();
+
     private int modDelay;
     private long counter;
-    private final ModType[] modArray = ModType.values();
     private Map<ModEntity, Integer> activeMods;
     private World w;
 
@@ -34,6 +35,7 @@ public class ModManagerImpl implements ModManager {
         this.activeMods = new HashMap<>();
         g.registerObserver(i -> this.tick());
         /* g.getCollisionManager().registerObserver(m -> activateMod(m));*/
+        this.w = g.getWorld();
         this.modDelay = defaultModDelay;
         this.counter = 0;
     }
@@ -70,8 +72,8 @@ public class ModManagerImpl implements ModManager {
         double spawnChance = new Random().nextDouble();
         if (spawnChance > 0.50) {
             spawnChance = new Random().nextDouble();
-            final ModType chosenType = modArray[new Random().nextInt(modArray.length)];
-            if (spawnChance > chosenType.getChance()) {
+            final ModType chosenType = MODARRAY[new Random().nextInt(MODARRAY.length)];
+            if (spawnChance >= (1 - chosenType.getChance())) {
                 final int chosenLane = new Random().nextInt(w.getLane().size());
                 final double center = new Random().nextDouble() * 100;
                 try {
