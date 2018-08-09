@@ -18,6 +18,11 @@ public enum LaneType {
     /**
      * A lane where logs are spawned.
      */
-    RIVER;
+    RIVER,
+
+    /**
+     * A lane where there are dens.
+     */
+    END_LANE;
 
 }
