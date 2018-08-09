@@ -65,6 +65,7 @@ public class ModManagerImpl implements ModManager {
         }
         if (counter >= modDelay) {
             tryAddingMod();
+            counter = 0;
         }
     }
 
