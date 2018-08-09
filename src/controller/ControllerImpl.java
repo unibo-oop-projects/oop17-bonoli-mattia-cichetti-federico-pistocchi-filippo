@@ -1,10 +1,8 @@
 package controller;
 
 import java.util.List;
-import model.world.World;
 import utilities.Pair;
 import view.View;
-import view.ViewImpl;
 
 /**
  * controller implementation.
@@ -15,7 +13,7 @@ public class ControllerImpl implements Controller {
     private final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
     private final boolean MOD_DEFAULT = true;
 
-    private LeaderboardManager lm;
+    private final  LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
     private int fps = FPS_DEFAULT;
@@ -24,9 +22,8 @@ public class ControllerImpl implements Controller {
 
     /**
      * @param v view
-     * @param fps to be displayed
      */
-    public ControllerImpl(final View v, final int fps) {
+    public ControllerImpl(final View v) {
         view = v;
         lm = new LeaderboardManagerImpl();
     }
@@ -71,12 +68,18 @@ public class ControllerImpl implements Controller {
     public void setDifficult(final GameDifficult d) {
         diff = d;
     }
-    @Override
-    public void setFPS(int fps) {
+    /**
+     * set the FPS.
+     * @param fps to be displayed
+     */
+    public void setFPS(final int fps) {
        this.fps = fps;
     }
-    @Override
-    public void setModSpawing(boolean spawn) {
+    /**
+     *  enable/disable mod spawning.
+     *  @param spawn 
+     */
+    public void setModSpawing(final boolean spawn) {
         this.modSpawn = spawn;
     }
 
