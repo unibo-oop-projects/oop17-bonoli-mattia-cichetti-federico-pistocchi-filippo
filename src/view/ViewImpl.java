@@ -18,6 +18,12 @@ import controller.Controller;
  * Main class of the app, it contains the main stage.
  */
 public class ViewImpl implements View {
+    /**
+     * screens of the app.
+     */
+    public enum GameScreen {
+        GAME, MAINMENU, OPTIONS, LEADERBOARD, ENDMENU
+    }
 
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
@@ -64,23 +70,6 @@ public class ViewImpl implements View {
         return currentScene;
     }
     /**
-     * Calculates the execution height depending on
-     * the screen resolution.
-     * @return The height of the game.
-     */
-    private double getExecutionHeight() {
-        return screenBounds.getHeight() / HEIGHT_MULTIPLIER;
-    }
-
-    /**
-     * Calculates the execution width depending on
-     * the screen resolution.
-     * @return The width of the game.
-     */
-    private double getExecutionWidth() {
-        return screenBounds.getWidth() / WIDTH_MULTIPLIER;
-    }
-    /**
      * set controller reference.
      * @param c controller
      */
@@ -97,9 +86,20 @@ public class ViewImpl implements View {
 
 
     /**
-     * screens of the app.
+     * Calculates the execution height depending on
+     * the screen resolution.
+     * @return The height of the game.
      */
-    public enum GameScreen {
-        GAME, MAINMENU, OPTIONS, LEADERBOARD, ENDMENU
+    private double getExecutionHeight() {
+        return screenBounds.getHeight() / HEIGHT_MULTIPLIER;
+    }
+
+    /**
+     * Calculates the execution width depending on
+     * the screen resolution.
+     * @return The width of the game.
+     */
+    private double getExecutionWidth() {
+        return screenBounds.getWidth() / WIDTH_MULTIPLIER;
     }
 }
