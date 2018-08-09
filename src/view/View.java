@@ -22,5 +22,10 @@ public interface View {
      * @param c controller
      */
     void setController(Controller c);
+    /**
+     * getter for controller.
+     * @return controller
+     */
+    Controller getController();
 
 }

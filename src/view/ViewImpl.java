@@ -87,6 +87,13 @@ public class ViewImpl implements View {
     public void setController(final Controller c) {
         this.controller = c;
     }
+    /**
+     * getter for controller.
+     * @return controller
+     */
+    public Controller getController() {
+        return this.controller;
+    }
 
 
     /**
