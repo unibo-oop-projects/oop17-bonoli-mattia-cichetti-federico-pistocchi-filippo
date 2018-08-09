@@ -7,7 +7,7 @@ import model.obstacle.Obstacle;
 import utilities.Constants;
 
 /**
- * This class is a specialisation of class AbstractLaneWithMod.
+ * This class is a specialization of class AbstractLaneWithMod.
  * This class represents lanes that have obstacles.
  */
 public class LaneWithObstacles extends AbstractLane {
