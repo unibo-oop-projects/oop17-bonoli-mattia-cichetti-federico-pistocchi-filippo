@@ -59,17 +59,8 @@ public class MainMenu extends AbstractScene {
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
             s.initialize();
             //this is an example of how to initially draw the frog 
-            s.drawEntities(Arrays.asList(new ViewableEntity(30, 10, 
-                                        TextureLocation.FROG.getUrl(), 12,
-                                        Direction.FACING_UP),
-                                        new ViewableEntity(60, 10, TextureLocation.FROG.getUrl(),
-                                                            12, Direction.FACING_DOWN),
-                                        new ViewableEntity(90, 10, TextureLocation.FROG.getUrl(),
-                                                            12, Direction.FACING_RIGHT),
-                                        new ViewableEntity(0, 10, TextureLocation.FROG.getUrl(),
-                                                12, Direction.FACING_LEFT)));
+            s.drawEntities(Arrays.asList(new ViewableEntity(45, 10, TextureLocation.FROG.getUrl(), 12, Direction.FACING_UP)));
             view.getController().startGame();
-                                                
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.INFORMATION);

@@ -44,6 +44,7 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
+        System.out.println("game loop started");
         while (!(state.equals(State.STOPPED))) {
             if (!state.equals(State.PAUSED)) {
                 try {
