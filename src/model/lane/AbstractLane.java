@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.List;
 
 import model.mod.ModAlreadyPresentException;
-import model.mod.ModEntity;
-import model.obstacle.Obstacle;
+import model.mod.ModObstacle;
+import model.obstacle.GameObject;
 
 /**
  * This class is a template that can handle Mods.
@@ -14,9 +14,8 @@ import model.obstacle.Obstacle;
  */
 public abstract class AbstractLane implements Lane {
 
-    private final List<ModEntity> mods;
+    private final List<ModObstacle> mods;
     private final LaneType laneType;
-    private boolean isModPresent;
 
     /**
      * @param laneType is the type of the lane.
@@ -24,14 +23,13 @@ public abstract class AbstractLane implements Lane {
     protected AbstractLane(final LaneType laneType) {
         this.laneType = laneType;
         mods = new ArrayList<>();
-        this.isModPresent = false;
     }
 
     @Override
     public abstract void update();
 
     @Override
-    public abstract List<Obstacle> getObstacle();
+    public abstract List<GameObject> getObstacle();
 
     @Override
     public abstract double getSpeed();
@@ -49,7 +47,7 @@ public abstract class AbstractLane implements Lane {
     /**
      * @return a list of present mods in the lane.
      */
-    public List<Obstacle> getMods() {
+    public List<ModObstacle> getMods() {
         return Collections.unmodifiableList(mods);
     }
 
@@ -58,10 +56,9 @@ public abstract class AbstractLane implements Lane {
      * @param m The mod to add.
      * @throws ModAlreadyPresentException 
      */
-    public void addMod(final ModEntity m) throws ModAlreadyPresentException {
-        if (!isModPresent) {
+    public void addMod(final ModObstacle m) throws ModAlreadyPresentException {
+        if (this.mods.isEmpty()) {
             this.mods.add(m);
-            this.isModPresent = true;
         } else {
             throw new ModAlreadyPresentException();
         }
@@ -71,10 +68,9 @@ public abstract class AbstractLane implements Lane {
      * Removes a mod from the lane.
      * @param m The mod to remove.
      */
-    public void removeMod(final ModEntity m) {
-        if (isModPresent) {
+    public void removeMod(final ModObstacle m) {
+        if (this.mods.contains(m)) {
             this.mods.remove(m);
-            this.isModPresent = false;
         } else {
             throw new IllegalStateException();
         }

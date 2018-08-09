@@ -3,16 +3,16 @@ package model.lane;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.obstacle.Obstacle;
-import model.world.World;
+import model.obstacle.GameObject;
+import utilities.Constants;
 
 /**
- * This class is a specialisation of class AbstractLaneWithMod.
+ * This class is a specialization of class AbstractLaneWithMod.
  * This class represents lanes that have obstacles.
  */
 public class LaneWithObstacles extends AbstractLane {
 
-    private final List<Obstacle> obstacleSet;
+    private final List<GameObject> obstacleSet;
     private double speed;
 
     /**
@@ -21,7 +21,7 @@ public class LaneWithObstacles extends AbstractLane {
      * @param speed lane will have.
      * @param type of lane.
      */
-    public LaneWithObstacles(final List<Obstacle> obstacleSet, final double speed, final LaneType type) {
+    public LaneWithObstacles(final List<GameObject> obstacleSet, final double speed, final LaneType type) {
         super(type);
         if (type == LaneType.SAFE) {
             throw new IllegalArgumentException();
@@ -36,10 +36,10 @@ public class LaneWithObstacles extends AbstractLane {
     @Override
     public void update() {
         this.obstacleSet.forEach(o -> {
-            if (o.getCenter() >= (World.RIGHT_LIMIT + o.getWidth() / 2) && speed > 0) {
-                o.setCenter(World.LEFT_LIMIT - o.getWidth() / 2);
-            } else if (o.getCenter() <= (World.LEFT_LIMIT - o.getWidth() / 2) && speed < 0) {
-                o.setCenter(World.RIGHT_LIMIT + o.getWidth() / 2);
+            if (o.getCenter() >= (Constants.WORLD_RIGHT_LIMIT + o.getWidth() / 2) && speed > 0) {
+                o.setCenter(Constants.WORLD_LEFT_LIMIT - o.getWidth() / 2);
+            } else if (o.getCenter() <= (Constants.WORLD_LEFT_LIMIT - o.getWidth() / 2) && speed < 0) {
+                o.setCenter(Constants.WORLD_RIGHT_LIMIT + o.getWidth() / 2);
             } else {
                 o.setCenter(o.getCenter() + this.speed);
             }
@@ -50,7 +50,7 @@ public class LaneWithObstacles extends AbstractLane {
      * @return Defensive copy of obstacles set.
      */
     @Override
-    public List<Obstacle> getObstacle() {
+    public List<GameObject> getObstacle() {
         return new LinkedList<>(this.obstacleSet);
     }
 

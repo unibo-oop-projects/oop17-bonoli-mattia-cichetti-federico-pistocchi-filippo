@@ -1,7 +1,11 @@
 package controller;
 
+import java.util.HashSet;
+import java.util.Set;
+
 import model.world.World;
 import view.View;
+import view.ViewImpl;
 
 /**
  * game loop.
@@ -12,12 +16,15 @@ public class GameLoop extends Thread {
         READY, RUNNING, PAUSED, STOPPED
     }
 
+    private static final Integer PLACEHOLDER = 0;
+
     private int fps;
     private View view;
     private volatile State state;
     private World world;
     private WorldCreatorFactory wcFactory;
-    private GameDifficult diff = GameDifficult.NORMAL;
+    private GameDifficult diff;
+    private Set<GameObserver> observers;
 
     /**
      * @param fps 
@@ -30,6 +37,7 @@ public class GameLoop extends Thread {
         state = State.READY;
         wcFactory = new WorldCreatorFactoryImpl();
         diff = d;
+        observers = new HashSet<>();
     }
  
     /**
@@ -47,6 +55,7 @@ public class GameLoop extends Thread {
                 //update model
                 world.getLane().forEach(l -> l.update());
                 //draw view
+                observers.forEach(o -> o.update(PLACEHOLDER));
                 long current = System.currentTimeMillis();
                 try {
                     sleep((1 / fps) - (current - startTime));
@@ -87,8 +96,19 @@ public class GameLoop extends Thread {
     public synchronized void resumeGameLoop() {
         state = State.RUNNING;
     }
-    
+    /**
+     * Simple getter for the World.
+     * @return the world this GameLoop is updating
+     */
     public World getWorld() {
         return world;
+    }
+
+    /**
+     * Registers a GameObserver to the list of observers that is updated once per tick.
+     * @param o The GameObserver to register.
+     */
+    public void registerObserver(final GameObserver o) {
+        this.observers.add(o);
     }
 }

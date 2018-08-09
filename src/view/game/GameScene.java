@@ -1,18 +1,15 @@
 package view.game;
 
-import static view.TextureLocation.*;
-
+import view.TextureLocation;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.IntStream;
-
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
 import javafx.scene.image.Image;
@@ -22,14 +19,14 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import view.AbstractGameScene;
 import view.EntityVisualLoader;
-import view.TextureLocation;
 import javafx.scene.shape.Rectangle;
 
 /**
  * This is the main game window. Static final fields will be updated when a controller is available. 
  */
-public class GameScene extends Scene implements Game {
+public class GameScene extends AbstractGameScene implements Game {
 
     //Static constants
     private static final double CORNER_OFFSET = 3.0;
@@ -218,24 +215,29 @@ public class GameScene extends Scene implements Game {
     }
 
     /**
-     * Builds the game world grid. It needs to be called after the creation of the GameScene
+     * Builds the game world grid and gets score, lives and other elements. 
+     * It needs to be called after the creation of the GameScene
      * and before drawing any Entity on the Game world.
      */
     public void initialize() {
       //Instantiate LANE_NUM lanes + 1 last lane of dens.
         for (int i = 0; i < LANE_NUM; i++) {
             if (i == 0) {
-                addLane(LANE_END, viewStack, i);
+                addLane(TextureLocation.LANE_END, viewStack, i);
             } else if (i > 0 && i < LANE_NUM / 2) {
-                addLane(WATER, viewStack, i);
+                addLane(TextureLocation.WATER, viewStack, i);
             } else if (i == LANE_NUM / 2) {
-                addLane(LANE_MID, viewStack, i);
+                addLane(TextureLocation.LANE_MID, viewStack, i);
             } else if (i > LANE_NUM / 2 && i < LANE_NUM - 1) {
-                addLane(STREET, viewStack, i);
+                addLane(TextureLocation.STREET, viewStack, i);
             } else if (i == LANE_NUM - 1) {
-                addLane(LANE_FIRST, viewStack, i);
+                addLane(TextureLocation.LANE_FIRST, viewStack, i);
             }
         }
+    }
+
+    @Override
+    public void initialize(final String... args) {
     }
 }
 

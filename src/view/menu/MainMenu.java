@@ -11,49 +11,53 @@ import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import utilities.Direction;
-import view.game.GameScene;
+import view.AbstractScene;
 import view.TextureLocation;
 import view.View;
+import view.ViewImpl;
+import view.ViewImpl.GameScreen;
+import view.game.GameScene;
 import view.game.ViewableEntity;
 
 /**
  * Layout for main menu.
  */
-public class MainMenu extends BorderPane {
+public class MainMenu extends AbstractScene {
 
     /**
      * @param width The width of the stage.
      * @param height The height of the stage.
+     * @param v view
      */
-    public MainMenu(final double width, final double height) {
-        Text logo = new Text("FROGGER");
-        Button start = new Button("START GAME");
-        Button options = new Button("OPTIONS");
-        Button leaderboard = new Button("LEADERBOARD");
-        Button exit = new Button("EXIT");
-        Button credits = new Button("CREDITS");
-        Button rules = new Button("ISTRUCTIONS");
-        VBox box = new VBox(start, options, leaderboard, rules, exit);
+    public MainMenu(final double width, final double height, final View v) {
+        super(new BorderPane(), width, height);
+        final View view = v;
+        final BorderPane pane = (BorderPane) getRoot();
+        final Text logo = new Text("FROGGER");
+        final Button start = new Button("START GAME");
+        final Button options = new Button("OPTIONS");
+        final Button leaderboard = new Button("LEADERBOARD");
+        final Button exit = new Button("EXIT");
+        final Button credits = new Button("CREDITS");
+        final Button rules = new Button("ISTRUCTIONS");
+        final VBox box = new VBox(start, options, leaderboard, rules, exit);
         box.setAlignment(Pos.CENTER);
         box.setSpacing(30);
 
-        setTop(logo);
-        setAlignment(logo, Pos.BASELINE_CENTER);
-        setCenter(box);
-        setBottom(credits);
-        setAlignment(credits, Pos.BOTTOM_RIGHT);
+        pane.setTop(logo);
+        BorderPane.setAlignment(logo, Pos.BASELINE_CENTER);
+        pane.setCenter(box);
+        pane.setBottom(credits);
+        BorderPane.setAlignment(credits, Pos.BOTTOM_RIGHT);
 
         exit.setOnAction(e -> Platform.exit());
-        options.setOnAction(e -> View.getMenuScene().setOptionMenu());
-        leaderboard.setOnAction(e -> View.getMenuScene().setLeaderMenu());
+        options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
+        leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD));
         start.setOnAction(e -> { 
-            GameScene s = View.getGameScene();
-            View.getStage().setScene(s);
-            View.getStage().centerOnScreen();
-            View.getStage().setMinHeight(800);
-            View.getStage().setMinWidth(600);
+            view.changeScene(ViewImpl.GameScreen.GAME);
+            //to be implemented
+            GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
             s.initialize();
-
             //this is an example of how to initially draw the frog 
             s.drawEntities(Arrays.asList(new ViewableEntity(30, 10, 
                                         TextureLocation.FROG.getUrl(), 12,
@@ -64,6 +68,7 @@ public class MainMenu extends BorderPane {
                                                             12, Direction.FACING_RIGHT),
                                         new ViewableEntity(0, 10, TextureLocation.FROG.getUrl(),
                                                 12, Direction.FACING_LEFT)));
+                                                
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.INFORMATION);
@@ -84,4 +89,7 @@ public class MainMenu extends BorderPane {
             creditsAlert.showAndWait();
         });
     }
+
+    @Override
+    public void initialize() {   }
 }

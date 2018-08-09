@@ -3,7 +3,7 @@ package model.lane;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.obstacle.Obstacle;
+import model.obstacle.GameObject;
 
 /**
  * This class represents a lane where there's no obstacle.
@@ -26,7 +26,7 @@ public class SafeLane extends AbstractLane {
      * 
      */
     @Override
-    public List<Obstacle> getObstacle() {
+    public List<GameObject> getObstacle() {
         return new LinkedList<>();
     }
 
