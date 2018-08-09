@@ -1,11 +1,17 @@
 package controller;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 
+import model.lane.LaneWithObstacles;
 import model.world.World;
+import utilities.Direction;
+import view.TextureLocation;
 import view.View;
 import view.ViewImpl;
+import view.game.ViewableEntity;
 
 /**
  * game loop.
@@ -46,20 +52,32 @@ public class GameLoop extends Thread {
     public void run() {
         System.out.println("game loop started");
         while (!(state.equals(State.STOPPED))) {
-            if (!state.equals(State.PAUSED)) {
+            if (state.equals(State.PAUSED)) {
                 try {
                     sleep(1 / fps);
                 } catch (InterruptedException e) { }
             } else {
                 long startTime = System.currentTimeMillis();
+                System.out.println("started");
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
+                List<ViewableEntity> entityToDraw = new ArrayList<>();
+                for (int l = 0; l < world.getLane().size(); l++) {
+                    if (world.getLane().get(l) instanceof LaneWithObstacles) {
+                        int lane = l;
+                        world.getLane().get(l).getObstacle().forEach(o -> {
+                            System.out.println(o);
+                            entityToDraw.add(new ViewableEntity(o.getCenter(), o.getWidth(), TextureLocation.STREET.getUrl(), lane, Direction.FACING_LEFT));
+                        });
+                    }
+                }
                 //draw view
                 observers.forEach(o -> o.update(PLACEHOLDER));
+                view.draw(entityToDraw);
                 long current = System.currentTimeMillis();
                 try {
-                    sleep((1 / fps) - (current - startTime));
+                    sleep((1000 / fps) - (current -startTime));
                 } catch (InterruptedException e) { }
             }
         }

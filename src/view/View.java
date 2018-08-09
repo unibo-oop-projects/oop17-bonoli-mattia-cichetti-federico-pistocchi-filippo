@@ -1,6 +1,9 @@
 package view;
 
+import java.util.List;
+
 import controller.Controller;
+import view.game.ViewableEntity;
 
 /**
  * View interface.
@@ -27,5 +30,7 @@ public interface View {
      * @return controller
      */
     Controller getController();
+    
+    void draw(List<ViewableEntity> l);
 
 }

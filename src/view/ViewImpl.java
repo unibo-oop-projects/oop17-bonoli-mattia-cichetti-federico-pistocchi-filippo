@@ -5,11 +5,13 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 import view.game.GameScene;
+import view.game.ViewableEntity;
 import view.menu.EndMenu;
 import view.menu.LeaderboardMenu;
 import view.menu.MainMenu;
 import view.menu.OptionMenu;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import controller.Controller;
@@ -82,6 +84,11 @@ public class ViewImpl implements View {
      */
     public Controller getController() {
         return this.controller;
+    }
+    
+    public void draw(List<ViewableEntity> l) {
+        GameScene s = (GameScene) scenes.get(GameScreen.GAME);
+        s.drawEntities(l);
     }
 
 
