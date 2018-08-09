@@ -9,7 +9,7 @@ import utilities.Constants;
  */
 public class TurtlePositionStrategy implements CentersIterator {
 
-    private static final double BASE_DISTANCE = 30.0;
+    private static final double BASE_DISTANCE = 1.5;
 
     private final int groupBy;
     private final double distance;
