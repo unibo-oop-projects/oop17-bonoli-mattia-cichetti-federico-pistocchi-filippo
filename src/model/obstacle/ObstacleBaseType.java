@@ -25,6 +25,16 @@ public enum ObstacleBaseType {
     /**
      * Mod can be in each lane.
      */
-    MOD;
+    MOD,
+
+    /**
+     * 
+     */
+    FROG,
+
+    /**
+     * 
+     */
+    DEN;
 
 }

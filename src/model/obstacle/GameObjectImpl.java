@@ -23,56 +23,64 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          *
          */
-        TRUCK(12.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_l.png"),
+        TRUCK(12.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        PURPLE_CAR(7.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_s.png"),
+        PURPLE_CAR(7.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        RACE_CAR(7.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m3.png"),
+        RACE_CAR(7.0, ObstacleBaseType.VEHICLE),
 
         /**
          * 
          */
-        YELLOW_CAR(7.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m.png"),
+        YELLOW_CAR(7.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        WHITE_CAR(6.0, ObstacleBaseType.VEHICLE, "res/img/obstacles/car/car_m2.png"),
+        WHITE_CAR(6.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        BIG_LOG(40.0, ObstacleBaseType.LOG, "res/img/obstacles/log/log_l.png"),
+        BIG_LOG(40.0, ObstacleBaseType.LOG),
 
         /**
          *
          */
-        MEDIUM_LOG(26.0, ObstacleBaseType.LOG, "res/img/obstacles/log/log_m.png"),
+        MEDIUM_LOG(26.0, ObstacleBaseType.LOG),
 
         /**
          *
          */
-        SMALL_LOG(19.0, ObstacleBaseType.LOG, "res/img/obstacles/log/log_s.png"),
+        SMALL_LOG(19.0, ObstacleBaseType.LOG),
 
         /**
          * 
          */
-        TURTLE(6.0, ObstacleBaseType.TURTLE, "res/img/turtle/turtle.png");
+        TURTLE(6.0, ObstacleBaseType.TURTLE),
+
+        /**
+         * 
+         */
+        MOD(6.0, ObstacleBaseType.MOD),
+
+        /**
+         * 
+         */
+        FROG(6.0, ObstacleBaseType.FROG);
 
         private final double width;
         private final ObstacleBaseType baseType;
-        private final String textureLocation;
 
-        GameObjectType(final double width, final ObstacleBaseType baseType, final String texture) {
+        GameObjectType(final double width, final ObstacleBaseType baseType) {
             this.width = width;
             this.baseType = baseType;
-            this.textureLocation = texture;
         }
 
         /**
@@ -88,15 +96,6 @@ public final class GameObjectImpl implements GameObject { // NOPMD
          */
         public ObstacleBaseType getBaseType() {
             return this.baseType;
-        }
-
-        /**
-         * 
-         * 
-         * @return the location of this obstacle's texture.
-         */
-        public String getTextureLocation() {
-            return this.textureLocation;
         }
 
         /**
