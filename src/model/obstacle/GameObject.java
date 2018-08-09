@@ -1,5 +1,7 @@
 package model.obstacle;
 
+import model.obstacle.GameObjectImpl.GameObjectType;
+
 /**
  * This interface represents an obstacle moving in a lane.
  */
@@ -19,6 +21,12 @@ public interface GameObject {
 
     /**
      * 
+     * @return the type of the object.
+     */
+    GameObjectType getGameObjectType();
+
+    /**
+     * 
      * @return the width of the obstacle.
      */
     double getWidth();
@@ -28,11 +36,5 @@ public interface GameObject {
      * @return the base type of the obstacle.
      */
     ObstacleBaseType getBaseType();
-
-    /**
-     * 
-     * @return the path of the sprite.
-     */
-    String getTextureLocation();
 
 }

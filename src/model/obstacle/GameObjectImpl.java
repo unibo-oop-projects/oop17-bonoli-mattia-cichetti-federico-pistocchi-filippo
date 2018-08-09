@@ -143,6 +143,14 @@ public final class GameObjectImpl implements GameObject { // NOPMD
      * 
      */
     @Override
+    public GameObjectType getGameObjectType() {
+        return this.obstacleType;
+    }
+
+    /**
+     * 
+     */
+    @Override
     public double getWidth() {
         return this.obstacleType.getWidth();
     }
@@ -153,14 +161,6 @@ public final class GameObjectImpl implements GameObject { // NOPMD
     @Override
     public ObstacleBaseType getBaseType() {
         return this.obstacleType.getBaseType();
-    }
-
-    /**
-     * 
-     */
-    @Override
-    public String getTextureLocation() {
-        return obstacleType.getTextureLocation();
     }
 
 }
