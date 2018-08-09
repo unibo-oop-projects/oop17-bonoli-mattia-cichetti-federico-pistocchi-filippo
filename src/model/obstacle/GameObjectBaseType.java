@@ -5,7 +5,7 @@ package model.obstacle;
  * Now is easier distinguish obstacles.
  *
  */
-public enum ObstacleBaseType {
+public enum GameObjectBaseType {
 
     /**
      * Logs moves in the river.

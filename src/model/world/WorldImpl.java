@@ -14,7 +14,7 @@ import model.lane.SafeLane;
 import model.obstacle.CentersIterator;
 import model.obstacle.GameObject;
 import model.obstacle.GameObjectImpl.GameObjectType;
-import model.obstacle.ObstacleBaseType;
+import model.obstacle.GameObjectBaseType;
 import model.obstacle.ObstaclePostionStrategy;
 import model.obstacle.TurtlePositionStrategy;
 import utilities.Constants;
@@ -79,7 +79,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() > LAST_STREET_LANE) {
                 throw new UnsupportedOperationException();
             }
-            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
+            if (obstacleType.getBaseType() != GameObjectBaseType.VEHICLE) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
@@ -98,7 +98,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
                 throw new UnsupportedOperationException();
             }
-            if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
+            if (obstacleType.getBaseType() != GameObjectBaseType.LOG) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));

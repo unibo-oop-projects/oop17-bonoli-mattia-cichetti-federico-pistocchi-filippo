@@ -20,62 +20,62 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          *
          */
-        TRUCK(12.0, ObstacleBaseType.VEHICLE),
+        TRUCK(12.0, GameObjectBaseType.VEHICLE),
 
         /**
          *
          */
-        PURPLE_CAR(7.0, ObstacleBaseType.VEHICLE),
+        PURPLE_CAR(7.0, GameObjectBaseType.VEHICLE),
 
         /**
          *
          */
-        RACE_CAR(7.0, ObstacleBaseType.VEHICLE),
+        RACE_CAR(7.0, GameObjectBaseType.VEHICLE),
 
         /**
          * 
          */
-        YELLOW_CAR(7.0, ObstacleBaseType.VEHICLE),
+        YELLOW_CAR(7.0, GameObjectBaseType.VEHICLE),
 
         /**
          *
          */
-        WHITE_CAR(6.0, ObstacleBaseType.VEHICLE),
+        WHITE_CAR(6.0, GameObjectBaseType.VEHICLE),
 
         /**
          *
          */
-        BIG_LOG(40.0, ObstacleBaseType.LOG),
+        BIG_LOG(40.0, GameObjectBaseType.LOG),
 
         /**
          *
          */
-        MEDIUM_LOG(26.0, ObstacleBaseType.LOG),
+        MEDIUM_LOG(26.0, GameObjectBaseType.LOG),
 
         /**
          *
          */
-        SMALL_LOG(19.0, ObstacleBaseType.LOG),
+        SMALL_LOG(19.0, GameObjectBaseType.LOG),
 
         /**
          * 
          */
-        TURTLE(6.0, ObstacleBaseType.TURTLE),
+        TURTLE(6.0, GameObjectBaseType.TURTLE),
 
         /**
          * 
          */
-        MOD(8.0, ObstacleBaseType.MOD),
+        MOD(8.0, GameObjectBaseType.MOD),
 
         /**
          * 
          */
-        FROG(10.0, ObstacleBaseType.FROG);
+        FROG(10.0, GameObjectBaseType.FROG);
 
         private final double width;
-        private final ObstacleBaseType baseType;
+        private final GameObjectBaseType baseType;
 
-        GameObjectType(final double width, final ObstacleBaseType baseType) {
+        GameObjectType(final double width, final GameObjectBaseType baseType) {
             this.width = width;
             this.baseType = baseType;
         }
@@ -91,7 +91,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
          *
          * @return the baseType effective type of the obstacle.
          */
-        public ObstacleBaseType getBaseType() {
+        public GameObjectBaseType getBaseType() {
             return this.baseType;
         }
 
@@ -155,7 +155,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
      * 
      */
     @Override
-    public ObstacleBaseType getBaseType() {
+    public GameObjectBaseType getBaseType() {
         return this.obstacleType.getBaseType();
     }
 

@@ -35,6 +35,6 @@ public interface GameObject {
      * 
      * @return the base type of the obstacle.
      */
-    ObstacleBaseType getBaseType();
+    GameObjectBaseType getBaseType();
 
 }
