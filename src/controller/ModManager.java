@@ -1,6 +1,6 @@
 package controller;
 
-import model.mod.ModEntity;
+import model.mod.ModObstacle;
 import model.world.World;
 
 /**
@@ -12,7 +12,7 @@ public interface ModManager {
      * This method adds a Mod to the current Set of active Mods.
      * @param m The mod to be activated.
      */
-    void activateMod(ModEntity m);
+    void activateMod(ModObstacle m);
 
     /**
      * Tick is called once per GameLoop cycle and decreases the time-to-live of each active Mod.

@@ -23,7 +23,7 @@ public class ModManagerImpl implements ModManager {
 
     private int modDelay;
     private long counter;
-    private Map<ModEntity, Integer> activeMods;
+    private Map<ModObstacle, Integer> activeMods;
     private World w;
 
     /**
@@ -42,7 +42,7 @@ public class ModManagerImpl implements ModManager {
 
     /**/
     @Override
-    public void activateMod(final ModEntity m) {
+    public void activateMod(final ModObstacle m) {
         this.activeMods.put(m, m.getModType().getTimeActive());
         /*m.getModType().getMod().execute(game);*/
     }
@@ -53,7 +53,7 @@ public class ModManagerImpl implements ModManager {
         counter++;
         if (!this.activeMods.isEmpty()) {
             this.activeMods.entrySet().forEach(e -> e.setValue(e.getValue() - 1));
-            final Map<ModEntity, Integer> toFix = this.activeMods.entrySet().stream()
+            final Map<ModObstacle, Integer> toFix = this.activeMods.entrySet().stream()
                                                            .filter(e -> e.getValue() == 0)
                                                            .collect(Collectors.toMap(p -> p.getKey(), p -> p.getValue()));
             if (!toFix.isEmpty()) {
