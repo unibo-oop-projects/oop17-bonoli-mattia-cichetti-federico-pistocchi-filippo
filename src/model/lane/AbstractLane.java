@@ -16,7 +16,6 @@ public abstract class AbstractLane implements Lane {
 
     private final List<ModObstacle> mods;
     private final LaneType laneType;
-    private boolean isModPresent;
 
     /**
      * @param laneType is the type of the lane.
@@ -24,7 +23,6 @@ public abstract class AbstractLane implements Lane {
     protected AbstractLane(final LaneType laneType) {
         this.laneType = laneType;
         mods = new ArrayList<>();
-        this.isModPresent = false;
     }
 
     @Override
@@ -59,9 +57,8 @@ public abstract class AbstractLane implements Lane {
      * @throws ModAlreadyPresentException 
      */
     public void addMod(final ModObstacle m) throws ModAlreadyPresentException {
-        if (!isModPresent) {
+        if (this.mods.isEmpty()) {
             this.mods.add(m);
-            this.isModPresent = true;
         } else {
             throw new ModAlreadyPresentException();
         }
@@ -72,9 +69,8 @@ public abstract class AbstractLane implements Lane {
      * @param m The mod to remove.
      */
     public void removeMod(final ModObstacle m) {
-        if (isModPresent) {
+        if (this.mods.contains(m)) {
             this.mods.remove(m);
-            this.isModPresent = false;
         } else {
             throw new IllegalStateException();
         }

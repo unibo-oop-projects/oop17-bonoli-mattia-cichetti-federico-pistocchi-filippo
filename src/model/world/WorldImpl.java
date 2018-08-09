@@ -17,6 +17,7 @@ import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstacleImpl.ObstacleType;
 import model.obstacle.ObstaclePostionStrategy;
 import model.obstacle.TurtlePositionStrategy;
+import utilities.Constants;
 
 /**
  *
@@ -122,7 +123,7 @@ public final class WorldImpl implements World { //NOPMD
          * @return the class World builded.
          */
         public World build() {
-            if (this.lanes.size() != World.NUMBER_OF_LANE) {
+            if (this.lanes.size() != Constants.WORLD_NUMBER_OF_LANE) {
                 throw new UnsupportedOperationException();
             } else {
                 return new WorldImpl(this.lanes);

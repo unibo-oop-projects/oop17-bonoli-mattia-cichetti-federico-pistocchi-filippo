@@ -1,7 +1,7 @@
 package model.score;
 
 import controller.GameDifficult;
-import model.world.World;
+import utilities.Constants;
 
 /**
  * 
@@ -68,7 +68,7 @@ public class ScoreManagerImpl implements ScoreManager {
     @Override
     public void frogMovedSuccesfully(final int lane) {
         this.missingDifficultException();
-        if (World.NUMBER_OF_LANE + 1 == lane) {
+        if (Constants.WORLD_NUMBER_OF_LANE + 1 == lane) {
             this.laneReached = 0;
             this.score += ScoreManagerImpl.POINT_PER_DEN;
         } else {
