@@ -1,5 +1,6 @@
 package controller;
 
+import static utilities.Constants.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -10,7 +11,6 @@ import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.mod.ModType;
-import model.obstacle.ObstacleBaseType;
 import model.world.World;
 
 /**
@@ -18,8 +18,6 @@ import model.world.World;
  *
  */
 public class ModManagerImpl implements ModManager {
-
-    private static final ModType[] MODARRAY = ModType.values();
 
     private int modDelay;
     private long counter;

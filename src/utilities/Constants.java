@@ -1,5 +1,7 @@
 package utilities;
 
+import model.mod.ModType;
+
 /**
  * This is an utility class containing public constants.
  */
@@ -24,6 +26,11 @@ public final class Constants {
      * This is the with of a den.
      */
     public static final double DEN_WIDTH = 8.0;
+
+    /**
+     * This is an array containing all the available ModTypes.
+     */
+    public static final ModType[] MODARRAY = ModType.values();
 
     private Constants() { 
 
