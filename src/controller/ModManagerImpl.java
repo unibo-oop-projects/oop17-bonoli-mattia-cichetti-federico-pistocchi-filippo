@@ -1,6 +1,6 @@
 package controller;
 
-import static utilities.Constants.*;
+import utilities.Constants;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -12,6 +12,7 @@ import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.mod.ModType;
 import model.world.World;
+import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
  * The default implementation for the ModManager.
@@ -53,7 +54,8 @@ public class ModManagerImpl implements ModManager {
             this.activeMods.entrySet().forEach(e -> e.setValue(e.getValue() - 1));
             final Map<ModObstacle, Integer> toFix = this.activeMods.entrySet().stream()
                                                            .filter(e -> e.getValue() == 0)
-                                                           .collect(Collectors.toMap(p -> p.getKey(), p -> p.getValue()));
+                                                           .collect(Collectors.toMap(p -> p.getKey(), 
+                                                                                   p -> p.getValue()));
             if (!toFix.isEmpty()) {
                 /*toFix.entrySet().forEach(e -> { 
                  *     e.getKey().getModType().getFixer().execute(game));
@@ -70,12 +72,13 @@ public class ModManagerImpl implements ModManager {
         double spawnChance = new Random().nextDouble();
         if (spawnChance > 0.50) {
             spawnChance = new Random().nextDouble();
-            final ModType chosenType = MODARRAY[new Random().nextInt(MODARRAY.length)];
+            final ModType chosenType = Constants.MODARRAY[new Random().nextInt(Constants.MODARRAY.length)];
             if (spawnChance >= (1 - chosenType.getChance())) {
                 final int chosenLane = new Random().nextInt(w.getLane().size());
                 final double center = new Random().nextDouble() * 100;
                 try {
-                    w.getLane().get(chosenLane).addMod(new ModEntity(center, chosenType));
+                    w.getLane().get(chosenLane).addMod(
+                            new ModEntity(GameObjectType.MOD.create(center), chosenType));
                 } catch (ModAlreadyPresentException e) {
                 }
             }

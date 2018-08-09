@@ -1,5 +1,7 @@
 package model.mod;
 
+import model.obstacle.GameObject;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import model.obstacle.ObstacleBaseType;
 
 /**
@@ -7,76 +9,45 @@ import model.obstacle.ObstacleBaseType;
  */
 public class ModEntity implements ModObstacle {
 
-    private double center;
     private final ModType modType;
+    private final GameObject base;
 
     /**
      * Constructor for the ModEntity.
-     * @param center the center of the mod
-     * @param type the type of this mod
+     * @param base The underlying GameObject.
+     * @param type The type of the mod.
      */
-    public ModEntity(final double center, final ModType type) {
-        this.center = center;
+    public ModEntity(final GameObject base, final ModType type) {
         this.modType = type;
+        this.base = base;
+    }
+
+    @Override
+    public double getCenter() {
+        return base.getCenter();
+    }
+
+    @Override
+    public void setCenter(final double newCenter) {
+        //mods do not move
     }
 
     /**/
     @Override
-    public double getCenter() {
-        return this.center;
-    }
-
-    /** A ModEntity does not move. */
-    @Override
-    public void setCenter(final double newCenter) {
+    public GameObjectType getGameObjectType() {
+        return base.getGameObjectType();
     }
 
     /**/
     @Override
     public double getWidth() {
-        return this.modType.getLength();
+        return base.getWidth();
     }
 
     /**/
     @Override
     public ObstacleBaseType getBaseType() {
-        return ObstacleBaseType.MOD;
-    }
-
-    /**/
-    @Override
-    public String getTextureLocation() {
-        return this.modType.getTextureLocation();
-    }
-
-    /**/
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        long temp;
-        temp = Double.doubleToLongBits(center);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
-        return result;
-    }
-
-    /**/
-    @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        ModEntity other = (ModEntity) obj;
-        if (Double.doubleToLongBits(center) != Double.doubleToLongBits(other.center)) {
-            return false;
-        }
-        return true;
+        return base.getBaseType();
     }
 
     /**/

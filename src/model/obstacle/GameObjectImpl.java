@@ -11,13 +11,10 @@ public final class GameObjectImpl implements GameObject { // NOPMD
      */
 
     /**
-     * ObstacleType represents what the object is.
-     * The first parameter is the width of the obstacle
-     * The second parameter is a constant for replacing the object at the beginning of the lane when it goes out.
-     * The third parameter is the distance within obstacles in the same lane.
-     * The fourth parameter is the actual type of the obstacle.
+     * GameObjectType represents what the object is.
+     * The first parameter is the width of the obstacle.
+     * The second parameter is the BaseType of the GameObject
     */
-
     public enum GameObjectType {
 
         /**
@@ -68,12 +65,12 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          * 
          */
-        MOD(6.0, ObstacleBaseType.MOD),
+        MOD(8.0, ObstacleBaseType.MOD),
 
         /**
          * 
          */
-        FROG(6.0, ObstacleBaseType.FROG);
+        FROG(10.0, ObstacleBaseType.FROG);
 
         private final double width;
         private final ObstacleBaseType baseType;

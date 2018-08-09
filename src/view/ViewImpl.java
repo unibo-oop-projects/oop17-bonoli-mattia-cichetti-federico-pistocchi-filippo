@@ -4,6 +4,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.Scene;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import view.game.GameScene;
 import view.menu.EndMenu;
 import view.menu.LeaderboardMenu;
@@ -43,6 +44,7 @@ public class ViewImpl implements View {
     public void startMenu() {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
+        mainStage.initStyle(StageStyle.UNDECORATED);
         mainStage.show();
     }
     /**
