@@ -68,6 +68,7 @@ public class MainMenu extends AbstractScene {
                                                             12, Direction.FACING_RIGHT),
                                         new ViewableEntity(0, 10, TextureLocation.FROG.getUrl(),
                                                 12, Direction.FACING_LEFT)));
+            view.getController().startGame();
                                                 
         });
         credits.setOnAction(e -> {

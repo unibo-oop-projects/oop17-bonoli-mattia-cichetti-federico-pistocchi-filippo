@@ -25,7 +25,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
         rand = new Random();
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
-        riverObst.addAll(Arrays.asList(GameObjectType.BIG_LOG, GameObjectType.MEDIUM_LOG, GameObjectType.SMALL_LOG, GameObjectType.TURTLE));
+        riverObst.addAll(Arrays.asList(GameObjectType.BIG_LOG, GameObjectType.MEDIUM_LOG, GameObjectType.SMALL_LOG));
         roadObst.addAll(Arrays.asList(GameObjectType.PURPLE_CAR, GameObjectType.RACE_CAR, GameObjectType.TRUCK, GameObjectType.WHITE_CAR));
     }
 
@@ -41,11 +41,11 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
                 .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
                 .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), this.getRandomInRange(2, 4))
                 .addSafeLane()
-                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 3))
                 .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
-                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 3))
                 .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
-                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 3))
                 .build();
     }
 
