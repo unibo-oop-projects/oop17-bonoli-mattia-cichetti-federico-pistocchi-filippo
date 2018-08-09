@@ -52,7 +52,7 @@ public class MainMenu extends AbstractScene {
 
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
-        leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD));
+        leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         start.setOnAction(e -> { 
             view.changeScene(ViewImpl.GameScreen.GAME);
             //to be implemented

@@ -20,6 +20,7 @@ public class LeaderboardMenu extends AbstractScene {
 
     private final List<Label> labels;
     private final VBox scoreBox;
+    private View view;
 
     /**
      * @param width of the scene
@@ -28,7 +29,7 @@ public class LeaderboardMenu extends AbstractScene {
      */
     public LeaderboardMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
-        final View view = v;
+        view = v;
         final BorderPane pane = (BorderPane) getRoot();
         labels = new ArrayList<>();
         final Button back = new Button("BACK");
@@ -47,8 +48,16 @@ public class LeaderboardMenu extends AbstractScene {
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
     }
 
-    @Override
+    /**
+     * scene initialization.
+     */
     public void initialize() {
-        
+        labels.clear();
+        scoreBox.getChildren().clear();
+        view.getController().getScoreList().forEach(s -> labels.add(new Label(s.getX() + " - " + s.getY())));
+        if (labels.isEmpty()) {
+            labels.add(new Label("NO SCORE YET"));
+        }
+        labels.forEach(l -> scoreBox.getChildren().add(l));
     }
 }
