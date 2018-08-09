@@ -77,7 +77,7 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 long current = System.currentTimeMillis();
                 try {
-                    sleep((1000 / fps) - (current -startTime));
+                    sleep((1000 / fps) - (current - startTime));
                 } catch (InterruptedException e) { }
             }
         }
