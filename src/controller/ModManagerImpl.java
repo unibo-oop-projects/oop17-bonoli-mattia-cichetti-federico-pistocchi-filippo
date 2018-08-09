@@ -1,5 +1,6 @@
 package controller;
 
+import static utilities.Constants.*;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -10,7 +11,6 @@ import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.mod.ModType;
-import model.obstacle.ObstacleBaseType;
 import model.world.World;
 
 /**
@@ -19,11 +19,9 @@ import model.world.World;
  */
 public class ModManagerImpl implements ModManager {
 
-    private static final ModType[] MODARRAY = ModType.values();
-
     private int modDelay;
     private long counter;
-    private Map<ModEntity, Integer> activeMods;
+    private Map<ModObstacle, Integer> activeMods;
     private World w;
 
     /**
@@ -42,7 +40,7 @@ public class ModManagerImpl implements ModManager {
 
     /**/
     @Override
-    public void activateMod(final ModEntity m) {
+    public void activateMod(final ModObstacle m) {
         this.activeMods.put(m, m.getModType().getTimeActive());
         /*m.getModType().getMod().execute(game);*/
     }
@@ -53,7 +51,7 @@ public class ModManagerImpl implements ModManager {
         counter++;
         if (!this.activeMods.isEmpty()) {
             this.activeMods.entrySet().forEach(e -> e.setValue(e.getValue() - 1));
-            final Map<ModEntity, Integer> toFix = this.activeMods.entrySet().stream()
+            final Map<ModObstacle, Integer> toFix = this.activeMods.entrySet().stream()
                                                            .filter(e -> e.getValue() == 0)
                                                            .collect(Collectors.toMap(p -> p.getKey(), p -> p.getValue()));
             if (!toFix.isEmpty()) {
