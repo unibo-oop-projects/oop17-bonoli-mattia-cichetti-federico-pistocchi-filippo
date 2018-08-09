@@ -2,7 +2,7 @@ package model.obstacle;
 
 import java.util.Random;
 
-import model.obstacle.ObstacleImpl.ObstacleType;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 
 /**
@@ -14,7 +14,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
     private static final String ERROR_MESSAGE = "Must use TurtlePositionStrategy to manages turtle centers.";
     private static final double MIN_DISTANCE = 10.0;
 
-    private final ObstacleType obstacleType;
+    private final GameObjectType obstacleType;
     private final double distance;
     private double numberOfObstacleCreated;
     private double nextCenter;
@@ -23,8 +23,8 @@ public class ObstaclePostionStrategy implements CentersIterator {
      * 
      * @param obstacleType is the type of the obstacle.
      */
-    public ObstaclePostionStrategy(final ObstacleType obstacleType) {
-        if (obstacleType == ObstacleType.TURTLE) {
+    public ObstaclePostionStrategy(final GameObjectType obstacleType) {
+        if (obstacleType == GameObjectType.TURTLE) {
             throw new UnsupportedOperationException(ObstaclePostionStrategy.ERROR_MESSAGE);
         }
         this.obstacleType = obstacleType;

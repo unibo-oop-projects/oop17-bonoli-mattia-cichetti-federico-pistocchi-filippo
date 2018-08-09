@@ -5,7 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
-import model.obstacle.ObstacleImpl.ObstacleType;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.world.WorldImpl;
 
@@ -15,8 +15,8 @@ import model.world.WorldImpl;
 public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
     private Random rand;
-    private List<ObstacleType> riverObst;
-    private List<ObstacleType> roadObst;
+    private List<GameObjectType> riverObst;
+    private List<GameObjectType> roadObst;
 
     /**
      * factory constructor.
@@ -25,8 +25,8 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
         rand = new Random();
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
-        riverObst.addAll(Arrays.asList(ObstacleType.BIG_LOG, ObstacleType.MEDIUM_LOG, ObstacleType.SMALL_LOG, ObstacleType.TURTLE));
-        roadObst.addAll(Arrays.asList(ObstacleType.PURPLE_CAR, ObstacleType.RACE_CAR, ObstacleType.TRUCK, ObstacleType.WHITE_CAR));
+        riverObst.addAll(Arrays.asList(GameObjectType.BIG_LOG, GameObjectType.MEDIUM_LOG, GameObjectType.SMALL_LOG, GameObjectType.TURTLE));
+        roadObst.addAll(Arrays.asList(GameObjectType.PURPLE_CAR, GameObjectType.RACE_CAR, GameObjectType.TRUCK, GameObjectType.WHITE_CAR));
     }
 
     /**

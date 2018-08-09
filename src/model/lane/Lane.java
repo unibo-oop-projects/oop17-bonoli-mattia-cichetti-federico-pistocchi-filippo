@@ -4,7 +4,7 @@ import java.util.List;
 
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModObstacle;
-import model.obstacle.Obstacle;
+import model.obstacle.GameObject;
 
 /**
  * Lane interface represents the concept of a lane in the game world.
@@ -27,7 +27,7 @@ public interface Lane {
     /**
      * @return a list of obstacles present in the lane.
      */
-    List<Obstacle> getObstacle();
+    List<GameObject> getObstacle();
 
     /**
      * @return a list of present mods in the lane.

@@ -12,9 +12,9 @@ import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
 import model.obstacle.CentersIterator;
-import model.obstacle.Obstacle;
+import model.obstacle.GameObject;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import model.obstacle.ObstacleBaseType;
-import model.obstacle.ObstacleImpl.ObstacleType;
 import model.obstacle.ObstaclePostionStrategy;
 import model.obstacle.TurtlePositionStrategy;
 import utilities.Constants;
@@ -75,7 +75,7 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle is the number of obstacles.
          * @return the builder.
          */
-        public Builder addStreet(final double speed, final ObstacleType obstacleType, final int numObstacle) {
+        public Builder addStreet(final double speed, final GameObjectType obstacleType, final int numObstacle) {
             if (this.lanes.size() > LAST_STREET_LANE) {
                 throw new UnsupportedOperationException();
             }
@@ -94,7 +94,7 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle is the number of obstacles.
          * @return the builder.
          */
-        public Builder addRiver(final double speed, final ObstacleType obstacleType, final int numObstacle) {
+        public Builder addRiver(final double speed, final GameObjectType obstacleType, final int numObstacle) {
             if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
                 throw new UnsupportedOperationException();
             }
@@ -136,20 +136,20 @@ public final class WorldImpl implements World { //NOPMD
          * @param numObstacle
          * @return the obstacle set.
          */
-        private List<Obstacle> createObstacleSet(final ObstacleType obstacleType, final int numObstacle) {
+        private List<GameObject> createObstacleSet(final GameObjectType obstacleType, final int numObstacle) {
             final CentersIterator obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
-            final List<Obstacle> l = new LinkedList<>();
+            final List<GameObject> l = new LinkedList<>();
             for (int i = 0; i < numObstacle && obstacleStrategy.hasNext(); i++) {
                 l.add(obstacleType.create(obstacleStrategy.next()));
             }
             return l;
         }
 
-        private List<Obstacle> createTurtleSet(final int groupBy) {
+        private List<GameObject> createTurtleSet(final int groupBy) {
             final CentersIterator obstacleStrategy = new TurtlePositionStrategy(groupBy);
-            final List<Obstacle> l = new LinkedList<>();
+            final List<GameObject> l = new LinkedList<>();
             while (obstacleStrategy.hasNext()) {
-                l.add(ObstacleType.TURTLE.create(obstacleStrategy.next()));
+                l.add(GameObjectType.TURTLE.create(obstacleStrategy.next()));
             }
             return l;
         }

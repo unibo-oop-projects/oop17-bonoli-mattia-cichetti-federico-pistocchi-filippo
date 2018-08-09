@@ -3,7 +3,7 @@ package model.obstacle;
 /**
  *
  */
-public final class ObstacleImpl implements Obstacle { // NOPMD
+public final class GameObjectImpl implements GameObject { // NOPMD
 
     /* 
      * Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
@@ -18,7 +18,7 @@ public final class ObstacleImpl implements Obstacle { // NOPMD
      * The fourth parameter is the actual type of the obstacle.
     */
 
-    public enum ObstacleType {
+    public enum GameObjectType {
 
         /**
          *
@@ -69,7 +69,7 @@ public final class ObstacleImpl implements Obstacle { // NOPMD
         private final ObstacleBaseType baseType;
         private final String textureLocation;
 
-        ObstacleType(final double width, final ObstacleBaseType baseType, final String texture) {
+        GameObjectType(final double width, final ObstacleBaseType baseType, final String texture) {
             this.width = width;
             this.baseType = baseType;
             this.textureLocation = texture;
@@ -104,21 +104,21 @@ public final class ObstacleImpl implements Obstacle { // NOPMD
          * @param center the center of the obstacle to create.
          * @return the new obstacle.
          */
-        public Obstacle create(final double center) {
-            return new ObstacleImpl(center, this);
+        public GameObject create(final double center) {
+            return new GameObjectImpl(center, this);
         }
 
     }
 
     private double center;
-    private final ObstacleType obstacleType;
+    private final GameObjectType obstacleType;
 
     /**
      * 
      * @param center is the center of the obstacle.
      * @param obstacleType is the type of the obstacle.
      */
-    private ObstacleImpl(final double center, final ObstacleType obstacleType) {
+    private GameObjectImpl(final double center, final GameObjectType obstacleType) {
         this.center = center;
         this.obstacleType = obstacleType;
     }

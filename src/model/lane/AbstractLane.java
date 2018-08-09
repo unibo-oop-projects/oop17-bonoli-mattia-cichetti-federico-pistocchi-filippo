@@ -6,7 +6,7 @@ import java.util.List;
 
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModObstacle;
-import model.obstacle.Obstacle;
+import model.obstacle.GameObject;
 
 /**
  * This class is a template that can handle Mods.
@@ -29,7 +29,7 @@ public abstract class AbstractLane implements Lane {
     public abstract void update();
 
     @Override
-    public abstract List<Obstacle> getObstacle();
+    public abstract List<GameObject> getObstacle();
 
     @Override
     public abstract double getSpeed();

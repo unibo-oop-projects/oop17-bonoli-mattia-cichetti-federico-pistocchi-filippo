@@ -3,7 +3,7 @@ package model.lane;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.obstacle.Obstacle;
+import model.obstacle.GameObject;
 import utilities.Constants;
 
 /**
@@ -12,7 +12,7 @@ import utilities.Constants;
  */
 public class LaneWithObstacles extends AbstractLane {
 
-    private final List<Obstacle> obstacleSet;
+    private final List<GameObject> obstacleSet;
     private double speed;
 
     /**
@@ -21,7 +21,7 @@ public class LaneWithObstacles extends AbstractLane {
      * @param speed lane will have.
      * @param type of lane.
      */
-    public LaneWithObstacles(final List<Obstacle> obstacleSet, final double speed, final LaneType type) {
+    public LaneWithObstacles(final List<GameObject> obstacleSet, final double speed, final LaneType type) {
         super(type);
         if (type == LaneType.SAFE) {
             throw new IllegalArgumentException();
@@ -50,7 +50,7 @@ public class LaneWithObstacles extends AbstractLane {
      * @return Defensive copy of obstacles set.
      */
     @Override
-    public List<Obstacle> getObstacle() {
+    public List<GameObject> getObstacle() {
         return new LinkedList<>(this.obstacleSet);
     }
 

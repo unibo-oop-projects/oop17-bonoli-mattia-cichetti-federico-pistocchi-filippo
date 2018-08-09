@@ -3,7 +3,7 @@ package model.obstacle;
 /**
  * This interface represents an obstacle moving in a lane.
  */
-public interface Obstacle {
+public interface GameObject {
 
     /**
      * 
