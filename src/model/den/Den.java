@@ -9,11 +9,6 @@ package model.den;
 public interface Den {
 
     /**
-     * This is the with of a den.
-     */
-    double DEN_WIDTH = 101;
-
-    /**
      * Checks whether the den is free or not.
      * @return true if den is free, false otherwise.
      */

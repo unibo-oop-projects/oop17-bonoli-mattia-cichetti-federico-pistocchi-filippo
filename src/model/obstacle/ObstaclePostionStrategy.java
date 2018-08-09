@@ -3,7 +3,7 @@ package model.obstacle;
 import java.util.Random;
 
 import model.obstacle.ObstacleImpl.ObstacleType;
-import model.world.World;
+import utilities.Constants;
 
 /**
  * This class manages positions of a generic obstacle.
@@ -38,7 +38,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
      */
     @Override
     public boolean hasNext() {
-        return this.nextCenter < World.RIGHT_LIMIT;
+        return this.nextCenter < Constants.WORLD_RIGHT_LIMIT;
     }
 
     /**

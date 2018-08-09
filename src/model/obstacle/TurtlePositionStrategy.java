@@ -1,7 +1,7 @@
 package model.obstacle;
 
 import model.obstacle.ObstacleImpl.ObstacleType;
-import model.world.World;
+import utilities.Constants;
 
 /**
  * 
@@ -38,7 +38,7 @@ public class TurtlePositionStrategy implements CentersIterator {
     @Override
     public boolean hasNext() {
         if (this.calculatedOfGroup == 0) {
-            return (ObstacleType.TURTLE.getWidth() / 2 * (multiplier + (2 * (groupBy - 1))) + distance * (numberOfGroup - 1)) + ObstacleType.TURTLE.getWidth() / 2 <= World.RIGHT_LIMIT;
+            return (ObstacleType.TURTLE.getWidth() / 2 * (multiplier + (2 * (groupBy - 1))) + distance * (numberOfGroup - 1)) + ObstacleType.TURTLE.getWidth() / 2 <= Constants.WORLD_RIGHT_LIMIT;
         } else {
             return true;
         }
