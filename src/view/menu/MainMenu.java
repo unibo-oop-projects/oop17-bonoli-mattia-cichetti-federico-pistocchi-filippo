@@ -12,7 +12,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import utilities.Direction;
 import view.AbstractScene;
-import view.TextureLocation;
+import view.BackgroundTexture;
 import view.View;
 import view.ViewImpl;
 import view.ViewImpl.GameScreen;
@@ -58,8 +58,6 @@ public class MainMenu extends AbstractScene {
             //to be implemented
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
             s.initialize();
-            //this is an example of how to initially draw the frog 
-            s.drawEntities(Arrays.asList(new ViewableEntity(45, 10, TextureLocation.FROG.getUrl(), 12, Direction.FACING_UP)));
             view.getController().startGame();
         });
         credits.setOnAction(e -> {
