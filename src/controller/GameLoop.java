@@ -55,10 +55,10 @@ public class GameLoop extends Thread {
         while (!(state.equals(State.STOPPED))) {
             if (state.equals(State.PAUSED)) {
                 try {
-                    sleep(1 / fps);
+                    sleep(1000 / fps);
                 } catch (InterruptedException e) { }
             } else {
-                long startTime = System.currentTimeMillis();
+                long start = System.currentTimeMillis();
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
@@ -79,7 +79,6 @@ public class GameLoop extends Thread {
                                             world.getLane().size() - lane, Direction.FACING_LEFT));
                         });
                     }
-
                 }
                 //draw view
                 Platform.runLater(() -> view.draw(entityToDraw));
@@ -87,8 +86,8 @@ public class GameLoop extends Thread {
 
                 long current = System.currentTimeMillis();
                 try {
-                    if (current - startTime < 1000 / fps) {
-                        sleep((1000 / fps) - (current - startTime));
+                    if (current - start < 1000 / fps) {
+                        sleep((1000 / fps) - (current - start));
                     }
                 } catch (InterruptedException e) { }
             }
