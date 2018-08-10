@@ -31,6 +31,9 @@ public interface View {
      */
     Controller getController();
 
+    /**
+     * draw method to render objects.
+     * @param l list of updated entities
+     */
     void draw(List<ViewableEntity> l);
-
 }
