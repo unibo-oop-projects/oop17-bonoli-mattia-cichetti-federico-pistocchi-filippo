@@ -71,8 +71,8 @@ public class ViewImpl implements View {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
         //mainStage.initStyle(StageStyle.UNDECORATED);
-        mainStage.setMinHeight(getExecutionHeight());
-        mainStage.setMinWidth(getExecutionWidth());
+        mainStage.setMinHeight(getExecutionHeight() / 2);
+        mainStage.setMinWidth(getExecutionWidth() / 2);
         mainStage.show();
     }
     /**

@@ -4,7 +4,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
 
+import javafx.application.Platform;
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
@@ -80,8 +83,13 @@ public class GameLoop extends Thread {
                     }
                 }
                 //draw view
+                Thread thr = new Thread(() -> view.draw(entityToDraw));
+                thr.start();
                 observers.forEach(o -> o.update(PLACEHOLDER));
-                view.draw(entityToDraw);
+                try {
+                    thr.join(1000 / fps);
+                } catch (InterruptedException e1) {
+                }
                 long current = System.currentTimeMillis();
                 try {
                     if (current - startTime < 1000 / fps) {
