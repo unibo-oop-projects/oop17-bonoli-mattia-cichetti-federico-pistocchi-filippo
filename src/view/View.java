@@ -30,7 +30,7 @@ public interface View {
      * @return controller
      */
     Controller getController();
-    
+
     void draw(List<ViewableEntity> l);
 
 }

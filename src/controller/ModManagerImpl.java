@@ -71,16 +71,18 @@ public class ModManagerImpl implements ModManager {
     }
 
     private void tryAddingMod() {
-        double spawnChance = new Random().nextDouble();
+        final Random rand = new Random();
+        double spawnChance = rand.nextDouble();
         System.out.println(spawnChance);
         if (spawnChance > 0.50) {
-            spawnChance = new Random().nextDouble();
+            spawnChance = rand.nextDouble();
             System.out.println(spawnChance);
-            final ModType chosenType = Constants.MODARRAY[new Random().nextInt(Constants.MODARRAY.length)];
+            final int chosenTypeIndex = rand.nextInt(Constants.MODARRAY.length);
+            final ModType chosenType = Constants.MODARRAY[chosenTypeIndex];
             System.out.println(chosenType.toString());
             if (spawnChance >= (1 - chosenType.getChance())) {
-                final int chosenLane = new Random().nextInt(w.getLane().size() - 1);
-                final double center = new Random().nextDouble() * 100;
+                final int chosenLane = rand.nextInt(w.getLane().size());
+                final double center = rand.nextDouble() * 100;
                 try {
                     w.getLane().get(chosenLane).addMod(
                             new ModEntity(GameObjectType.MOD.create(center), chosenType));

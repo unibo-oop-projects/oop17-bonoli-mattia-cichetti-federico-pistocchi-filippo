@@ -29,7 +29,7 @@ public class GameLoop extends Thread {
     private WorldCreatorFactory wcFactory;
     private GameDifficult diff;
     private Set<GameObserver> observers;
-    //private ModManagerImpl modManager;
+    private ModManagerImpl modManager;
 
     /**
      * @param fps 
@@ -43,13 +43,13 @@ public class GameLoop extends Thread {
         wcFactory = new WorldCreatorFactoryImpl();
         diff = d;
         observers = new HashSet<>();
-        //modManager = new ModManagerImpl(this, 100);
     }
  
     /**
      * core method.
      */
     public void run() {
+        modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         while (!(state.equals(State.STOPPED))) {
             if (state.equals(State.PAUSED)) {
@@ -72,11 +72,11 @@ public class GameLoop extends Thread {
                                                 o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
                                                         world.getLane().size() - lane, Direction.FACING_LEFT));
                         });
-                        /*world.getLane().get(lane).getMods().forEach(m -> {
+                        world.getLane().get(lane).getMods().forEach(m -> {
                             entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
                                     m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
                                             world.getLane().size() - lane, Direction.FACING_LEFT));
-                        });*/
+                        });
                     }
                 }
                 //draw view
@@ -84,7 +84,6 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 long current = System.currentTimeMillis();
                 try {
-                    System.out.println(current - startTime);
                     if (current - startTime < 1000 / fps) {
                         sleep((1000 / fps) - (current - startTime));
                     }
