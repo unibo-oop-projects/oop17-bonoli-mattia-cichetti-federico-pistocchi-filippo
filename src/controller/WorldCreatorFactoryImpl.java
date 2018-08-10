@@ -15,17 +15,19 @@ import model.world.WorldImpl;
  */
 public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
-    private static final double MIN_SPEED = -1.0;
-    private static final double MAX_SPEED = 1.0;
+    private static final double MIN_SPEED = -1.5;
+    private static final double MAX_SPEED = 1.5;
 
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
+    private int fps;
 
     /**
      * factory constructor.
      */
-    public WorldCreatorFactoryImpl() {
+    public WorldCreatorFactoryImpl(final int fps) {
+        this.fps = fps;
         rand = new Random();
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
@@ -106,6 +108,6 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      * @return random double between -1 and 1
      */
     private double getRandomSpeed() {
-        return  ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED);
+        return ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED) * (10d/fps);
     }
 }

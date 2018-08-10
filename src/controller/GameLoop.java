@@ -41,7 +41,7 @@ public class GameLoop extends Thread {
         this.fps = fps;
         view = v;
         state = State.READY;
-        wcFactory = new WorldCreatorFactoryImpl();
+        wcFactory = new WorldCreatorFactoryImpl(fps);
         diff = d;
         observers = new HashSet<>();
     }
