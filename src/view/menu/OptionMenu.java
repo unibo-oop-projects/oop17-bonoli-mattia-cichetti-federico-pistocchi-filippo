@@ -47,8 +47,12 @@ public class OptionMenu extends AbstractScene {
         pane.setVgap(20);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> {
-            view.getController().setDifficult(difOpt.getSelectionModel().getSelectedItem());
-            view.getController().setFPS(fpsOpt.getSelectionModel().getSelectedItem());
+            if (difOpt.getSelectionModel().getSelectedItem() != null) {
+                view.getController().setDifficult(difOpt.getSelectionModel().getSelectedItem());
+            }
+            if (fpsOpt.getSelectionModel().getSelectedItem() != null) {
+                view.getController().setFPS(fpsOpt.getSelectionModel().getSelectedItem());
+            }
         });
 }
 
