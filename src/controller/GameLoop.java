@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import javafx.application.Platform;
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
 import view.View;
+import view.ViewImpl.GameScreen;
 import view.game.ViewableEntity;
 
 /**
@@ -31,6 +31,7 @@ public class GameLoop extends Thread {
     private GameDifficult diff;
     private Set<GameObserver> observers;
     private ModManagerImpl modManager;
+    private int timerSec = 3;
 
     /**
      * @param fps 
@@ -52,6 +53,7 @@ public class GameLoop extends Thread {
     public void run() {
         modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
+        int counter = 0;
         while (!(state.equals(State.STOPPED))) {
             if (state.equals(State.PAUSED)) {
                 try {
@@ -62,6 +64,7 @@ public class GameLoop extends Thread {
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
+                counter++;
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
 
@@ -78,6 +81,15 @@ public class GameLoop extends Thread {
                                     m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
                                             world.getLane().size() - lane, Direction.FACING_LEFT));
                         });
+                    }
+                }
+                if (counter == fps) {
+                    System.out.println("Time left: " + timerSec);
+                    timerSec--;
+                    counter = 0;
+                    if (timerSec == 0) {
+                        Platform.runLater(() -> view.changeScene(GameScreen.ENDMENU));
+                        this.stopGameLoop();
                     }
                 }
                 //draw view
