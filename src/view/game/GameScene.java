@@ -25,6 +25,7 @@ import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import model.obstacle.GameObjectImpl.GameObjectType;
+import utilities.Constants;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
 import javafx.scene.shape.Rectangle;
@@ -192,11 +193,12 @@ public class GameScene extends AbstractGameScene implements Game {
         lanes.forEach(l -> l.prepare());
         for (ViewableEntity p : toDraw) {
             final LaneView lane = lanes.get(p.getLaneNum());
+            final String texture = Constants.TEXTURES.get(p.getType());
             try {
-                final Image img = getImage(p.getTexture());
-                lane.drawEntity(img, p.getPosition(), p.getWidth(), p.getDir().getAngle());
+                final Image img = getImage(texture);
+                lane.drawEntity(img, p.getPosition(), p.getType().getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
-                System.err.print(LOADING_ERROR + p.getTexture());
+                System.err.print(LOADING_ERROR + texture);
             }
         }
     }

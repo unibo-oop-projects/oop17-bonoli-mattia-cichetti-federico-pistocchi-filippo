@@ -53,14 +53,14 @@ public class ViewImpl implements View {
         /*****INITIALIZATION OF TEXTURE MAP******/
         final String base = "res/img/";
         Constants.TEXTURES.put(GameObjectType.FROG, base + "frog/frog.png");
-        Constants.TEXTURES.put(GameObjectType.PURPLE_CAR, base + "obstacle/car/car_purple.png");
-        Constants.TEXTURES.put(GameObjectType.RACE_CAR, base + "obstacle/car/car_race.png");
-        Constants.TEXTURES.put(GameObjectType.TRUCK, base + "obstacle/car/truck.png");
-        Constants.TEXTURES.put(GameObjectType.WHITE_CAR, base + "obstacle/car/car_white.png");
-        Constants.TEXTURES.put(GameObjectType.YELLOW_CAR, base + "obstacle/car/car_yellow.png");
-        Constants.TEXTURES.put(GameObjectType.BIG_LOG, base + "obstacle/log/log_l.png");
-        Constants.TEXTURES.put(GameObjectType.MEDIUM_LOG, base + "obstacle/log/log_m.png");
-        Constants.TEXTURES.put(GameObjectType.SMALL_LOG, base + "obstacle/log/log_s.png");
+        Constants.TEXTURES.put(GameObjectType.PURPLE_CAR, base + "obstacles/car/car_purple.png");
+        Constants.TEXTURES.put(GameObjectType.RACE_CAR, base + "obstacles/car/car_race.png");
+        Constants.TEXTURES.put(GameObjectType.TRUCK, base + "obstacles/car/truck.png");
+        Constants.TEXTURES.put(GameObjectType.WHITE_CAR, base + "obstacles/car/car_white.png");
+        Constants.TEXTURES.put(GameObjectType.YELLOW_CAR, base + "obstacles/car/car_yellow.png");
+        Constants.TEXTURES.put(GameObjectType.BIG_LOG, base + "obstacles/log/log_l.png");
+        Constants.TEXTURES.put(GameObjectType.MEDIUM_LOG, base + "obstacles/log/log_m.png");
+        Constants.TEXTURES.put(GameObjectType.SMALL_LOG, base + "obstacles/log/log_s.png");
         Constants.TEXTURES.put(GameObjectType.TURTLE, base + "turtle/turtle.png");
         Constants.TEXTURES.put(GameObjectType.MOD, base + "mod.png");
     }

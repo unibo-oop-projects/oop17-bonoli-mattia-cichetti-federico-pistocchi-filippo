@@ -65,10 +65,12 @@ public class GameLoop extends Thread {
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
                     if (world.getLane().get(l) instanceof LaneWithObstacles) {
-                        int lane = l;
+                        final int lane = l;
                         world.getLane().get(l).getObstacle().forEach(o -> {
                             System.out.println(o);
-                            entityToDraw.add(new ViewableEntity(o.getCenter(), o.getGameObjectType(), lane, Direction.FACING_LEFT));
+                            entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
+                                                o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
+                                                        world.getLane().size() - lane, Direction.FACING_LEFT));
                         });
                     }
                 }
@@ -77,6 +79,7 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 long current = System.currentTimeMillis();
                 try {
+                    System.out.println(current - startTime);
                     sleep((1000 / fps) - (current - startTime));
                 } catch (InterruptedException e) { }
             }
