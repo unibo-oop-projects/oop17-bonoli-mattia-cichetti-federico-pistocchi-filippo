@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
+import java.util.concurrent.ThreadLocalRandom;
 
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
@@ -13,6 +14,9 @@ import model.world.WorldImpl;
  * world creator.
  */
 public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
+
+    private static final double MIN_SPEED = -1.0;
+    private static final double MAX_SPEED = 1.0;
 
     private Random rand;
     private List<GameObjectType> riverObst;
@@ -102,6 +106,6 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      * @return random double between -1 and 1
      */
     private double getRandomSpeed() {
-        return rand.nextDouble() * (rand.nextBoolean() ? -1 : 1);
+        return  ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED);
     }
 }
