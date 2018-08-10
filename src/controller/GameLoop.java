@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
 
 import javafx.application.Platform;
 import model.lane.LaneWithObstacles;
@@ -67,29 +65,22 @@ public class GameLoop extends Thread {
                 world.getLane().forEach(l -> l.update());
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
-                    if (world.getLane().get(l) instanceof LaneWithObstacles) {
-                        final int lane = l;
-                        world.getLane().get(l).getObstacle().forEach(o -> {
-                            //System.out.println(o);
-                            entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
-                                                        world.getLane().size() - lane, Direction.FACING_LEFT));
-                        });
-                        world.getLane().get(lane).getMods().forEach(m -> {
-                            entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
-                                    m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
-                                            world.getLane().size() - lane, Direction.FACING_LEFT));
-                        });
-                    }
+                    final int lane = l;
+                    world.getLane().get(lane).getObstacle().forEach(o -> {
+                        //System.out.println(o);
+                        entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
+                                            o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
+                                                    world.getLane().size() - lane, Direction.FACING_LEFT));
+                    });
+                    world.getLane().get(lane).getMods().forEach(m -> {
+                        entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
+                                m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
+                                        world.getLane().size() - lane, Direction.FACING_LEFT));
+                    });
                 }
                 //draw view
-                Thread thr = new Thread(() -> view.draw(entityToDraw));
-                thr.start();
+                Platform.runLater(() -> view.draw(entityToDraw));
                 observers.forEach(o -> o.update(PLACEHOLDER));
-                try {
-                    thr.join(1000 / fps);
-                } catch (InterruptedException e1) {
-                }
                 long current = System.currentTimeMillis();
                 try {
                     if (current - startTime < 1000 / fps) {
