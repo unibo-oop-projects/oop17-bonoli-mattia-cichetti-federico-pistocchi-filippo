@@ -61,7 +61,6 @@ public class GameLoop extends Thread {
                 } catch (InterruptedException e) { }
             } else {
                 long startTime = System.currentTimeMillis();
-                System.out.println("started");
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
@@ -87,7 +86,7 @@ public class GameLoop extends Thread {
                 thr.start();
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 try {
-                    thr.join(1000 / fps);
+                    thr.join();
                 } catch (InterruptedException e1) {
                 }
                 long current = System.currentTimeMillis();
