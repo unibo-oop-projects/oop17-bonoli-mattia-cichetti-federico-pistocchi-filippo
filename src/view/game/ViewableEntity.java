@@ -1,5 +1,6 @@
 package view.game;
 
+import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Direction;
 
 /**
@@ -8,26 +9,22 @@ import utilities.Direction;
  */
 public class ViewableEntity {
 
-    private final double position;
-    private final double width;
-    private final String texture;
+    private final GameObjectType type;
+    private double position;
     private final int laneNum;
     private final Direction dir;
 
     /**
      * Simple constructor for an EntityView element.
-     * @param position the position of the entity center in its lane.
-     * @param width how "long" is the entity.
-     * @param texture the texture of this entity.
-     * @param laneNum the number of the lane this entity is currently on.
-     * @param dir the direction this entity is facing.
+     * @param type The type of the GameObject to draw.
+     * @param position The position of the entity center in its lane.
+     * @param laneNum The number of the lane this entity is currently on.
+     * @param dir The direction this entity is facing.
      */
-    public ViewableEntity(final double position, final double width, 
-                            final String texture, final int laneNum,
+    public ViewableEntity(final GameObjectType type, final double position, final int laneNum,
                             final Direction dir) {
+        this.type = type;
         this.position = position;
-        this.width = width;
-        this.texture = texture;
         this.laneNum = laneNum;
         this.dir = dir;
     }
@@ -41,19 +38,11 @@ public class ViewableEntity {
     }
 
     /**
-     * getter for the width of this entity.
-     * @return width
+     * Setter for the position of the entity.
+     * @param position The new position of this entity.
      */
-    public double getWidth() {
-        return width;
-    }
-
-    /**
-     * getter for the texture of this entity.
-     * @return texture
-     */
-    public String getTexture() {
-        return texture;
+    public void setPosition(final double position) {
+        this.position = position;
     }
 
     /**
@@ -73,48 +62,11 @@ public class ViewableEntity {
     }
 
     /**
-     * 
+     * Getter for the type of this entity.
+     * @return type The GameObjectType.
      */
-    @Override
-    public int hashCode() {
-        final int prime = 31;
-        int result = 1;
-        long temp;
-        temp = Double.doubleToLongBits(position);
-        result = prime * result + (int) (temp ^ (temp >>> 32));
-        result = prime * result + laneNum;
-        result = prime * result + ((texture == null) ? 0 : texture.hashCode());
-        return result;
+    public GameObjectType getType() {
+        return type;
     }
 
-    /**
-     * 
-     */
-    @Override
-    public boolean equals(final Object obj) {
-        if (this == obj) {
-            return true;
-        }
-        if (obj == null) {
-            return false;
-        }
-        if (getClass() != obj.getClass()) {
-            return false;
-        }
-        ViewableEntity other = (ViewableEntity) obj;
-        if (Double.doubleToLongBits(position) != Double.doubleToLongBits(other.position)) {
-            return false;
-        }
-        if (laneNum != other.laneNum) {
-            return false;
-        }
-        if (texture == null) {
-            if (other.texture != null) {
-                return false;
-            }
-        } else if (!texture.equals(other.texture)) {
-            return false;
-        }
-        return true;
-    }
 }

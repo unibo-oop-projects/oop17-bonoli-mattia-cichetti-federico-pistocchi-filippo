@@ -1,11 +1,12 @@
 package view.game;
 
-import view.TextureLocation;
+import view.BackgroundTexture;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.IntStream;
+
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
 import javafx.geometry.Insets;
@@ -19,6 +20,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import utilities.Constants;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
 import javafx.scene.shape.Rectangle;
@@ -163,7 +165,7 @@ public class GameScene extends AbstractGameScene implements Game {
      * @param t The TextureLocation to be rendered on the lane (background image)
      * @param p The pane that contains the lane, so that we can use its height and width.
      */
-    private void addLane(final TextureLocation t, final GridPane p, final int index) {
+    private void addLane(final BackgroundTexture t, final GridPane p, final int index) {
         try {
             LaneView l = new LaneView(getImageView(getImage(t.getUrl())),
                                         p.heightProperty().divide(LANE_NUM),
@@ -186,11 +188,12 @@ public class GameScene extends AbstractGameScene implements Game {
         lanes.forEach(l -> l.prepare());
         for (ViewableEntity p : toDraw) {
             final LaneView lane = lanes.get(p.getLaneNum());
+            final String texture = Constants.TEXTURES.get(p.getType());
             try {
-                final Image img = getImage(p.getTexture());
-                lane.drawEntity(img, p.getPosition(), p.getWidth(), p.getDir().getAngle());
+                final Image img = getImage(texture);
+                lane.drawEntity(img, p.getPosition(), p.getType().getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
-                System.err.print(LOADING_ERROR + p.getTexture());
+                printTextureError(texture);
             }
         }
     }
@@ -223,21 +226,33 @@ public class GameScene extends AbstractGameScene implements Game {
       //Instantiate LANE_NUM lanes + 1 last lane of dens.
         for (int i = 0; i < LANE_NUM; i++) {
             if (i == 0) {
-                addLane(TextureLocation.LANE_END, viewStack, i);
+                addLane(BackgroundTexture.LANE_END, viewStack, i);
             } else if (i > 0 && i < LANE_NUM / 2) {
-                addLane(TextureLocation.WATER, viewStack, i);
+                addLane(BackgroundTexture.WATER, viewStack, i);
             } else if (i == LANE_NUM / 2) {
-                addLane(TextureLocation.LANE_MID, viewStack, i);
+                addLane(BackgroundTexture.LANE_MID, viewStack, i);
             } else if (i > LANE_NUM / 2 && i < LANE_NUM - 1) {
-                addLane(TextureLocation.STREET, viewStack, i);
+                addLane(BackgroundTexture.STREET, viewStack, i);
             } else if (i == LANE_NUM - 1) {
-                addLane(TextureLocation.LANE_FIRST, viewStack, i);
+                addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
             }
         }
+        /***** EntityVisualLoader CACHING *******/
+        Constants.TEXTURES.entrySet().forEach(e -> {
+            try {
+                EntityVisualLoader.getVisualLoader().getResource(e.getValue());
+            } catch (FileNotFoundException e1) {
+                printTextureError(e.getValue());
+            }
+        });
     }
 
     @Override
     public void initialize(final String... args) {
+    }
+
+    private void printTextureError(final String texture) {
+        System.err.print(LOADING_ERROR + texture);
     }
 }
 

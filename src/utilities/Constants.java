@@ -1,6 +1,10 @@
 package utilities;
 
+import java.util.HashMap;
+import java.util.Map;
+
 import model.mod.ModType;
+import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
  * This is an utility class containing public constants.
@@ -32,8 +36,9 @@ public final class Constants {
      */
     public static final ModType[] MODARRAY = ModType.values();
 
-    private Constants() { 
-
-    }
+    /**
+     * This is the map that links each GameObjectType to its texture's location.
+     */
+    public static final Map<GameObjectType, String> TEXTURES = new HashMap<>();
 
 }

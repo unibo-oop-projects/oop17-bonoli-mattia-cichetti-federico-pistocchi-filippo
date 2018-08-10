@@ -9,7 +9,7 @@ import view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private final int FPS_DEFAULT = 60;
+    private final int FPS_DEFAULT = 45;
     private final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
     private final boolean MOD_DEFAULT = true;
 

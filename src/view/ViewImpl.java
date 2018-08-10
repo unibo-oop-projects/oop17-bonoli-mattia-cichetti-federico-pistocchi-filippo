@@ -4,6 +4,8 @@ import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
+import model.obstacle.GameObjectImpl.GameObjectType;
+import utilities.Constants;
 import view.game.GameScene;
 import view.game.ViewableEntity;
 import view.menu.EndMenu;
@@ -47,6 +49,20 @@ public class ViewImpl implements View {
         scenes.put(GameScreen.OPTIONS, new OptionMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.LEADERBOARD, new LeaderboardMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.ENDMENU, new EndMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
+
+        /*****INITIALIZATION OF TEXTURE MAP******/
+        final String base = "res/img/";
+        Constants.TEXTURES.put(GameObjectType.FROG, base + "frog/frog.png");
+        Constants.TEXTURES.put(GameObjectType.PURPLE_CAR, base + "obstacles/car/car_purple.png");
+        Constants.TEXTURES.put(GameObjectType.RACE_CAR, base + "obstacles/car/car_race.png");
+        Constants.TEXTURES.put(GameObjectType.TRUCK, base + "obstacles/car/truck.png");
+        Constants.TEXTURES.put(GameObjectType.WHITE_CAR, base + "obstacles/car/car_white.png");
+        Constants.TEXTURES.put(GameObjectType.YELLOW_CAR, base + "obstacles/car/car_yellow.png");
+        Constants.TEXTURES.put(GameObjectType.BIG_LOG, base + "obstacles/log/log_l.png");
+        Constants.TEXTURES.put(GameObjectType.MEDIUM_LOG, base + "obstacles/log/log_m.png");
+        Constants.TEXTURES.put(GameObjectType.SMALL_LOG, base + "obstacles/log/log_s.png");
+        Constants.TEXTURES.put(GameObjectType.TURTLE, base + "turtle/turtle.png");
+        Constants.TEXTURES.put(GameObjectType.MOD, base + "mod.png");
     }
     /**
      * start the view and showing main menu.
@@ -54,7 +70,9 @@ public class ViewImpl implements View {
     public void startMenu() {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
-        mainStage.initStyle(StageStyle.UNDECORATED);
+        //mainStage.initStyle(StageStyle.UNDECORATED);
+        mainStage.setMinHeight(getExecutionHeight() / 2);
+        mainStage.setMinWidth(getExecutionWidth() / 2);
         mainStage.show();
     }
     /**
@@ -85,8 +103,12 @@ public class ViewImpl implements View {
     public Controller getController() {
         return this.controller;
     }
-    
-    public void draw(List<ViewableEntity> l) {
+
+    /**
+     * 
+     * @param l The List of ViewableEntities to draw;
+     */
+    public void draw(final List<ViewableEntity> l) {
         GameScene s = (GameScene) scenes.get(GameScreen.GAME);
         s.drawEntities(l);
     }

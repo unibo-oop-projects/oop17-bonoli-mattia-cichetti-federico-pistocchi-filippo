@@ -22,6 +22,7 @@ public class ModEntity implements ModObstacle {
         this.base = base;
     }
 
+    /**/
     @Override
     public double getCenter() {
         return base.getCenter();
