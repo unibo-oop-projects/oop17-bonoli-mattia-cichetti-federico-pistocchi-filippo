@@ -10,7 +10,7 @@ import utilities.Direction;
 public class ViewableEntity {
 
     private final GameObjectType type;
-    private final double position;
+    private double position;
     private final int laneNum;
     private final Direction dir;
 
@@ -35,6 +35,14 @@ public class ViewableEntity {
      */
     public double getPosition() {
         return position;
+    }
+
+    /**
+     * Setter for the position of the entity.
+     * @param position The new position of this entity.
+     */
+    public void setPosition(final double position) {
+        this.position = position;
     }
 
     /**
