@@ -8,9 +8,7 @@ import java.util.Set;
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
-import view.BackgroundTexture;
 import view.View;
-import view.ViewImpl;
 import view.game.ViewableEntity;
 
 /**
@@ -67,7 +65,7 @@ public class GameLoop extends Thread {
                     if (world.getLane().get(l) instanceof LaneWithObstacles) {
                         final int lane = l;
                         world.getLane().get(l).getObstacle().forEach(o -> {
-                            System.out.println(o);
+                            //System.out.println(o);
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
                                                 o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
                                                         world.getLane().size() - lane, Direction.FACING_LEFT));
@@ -80,7 +78,9 @@ public class GameLoop extends Thread {
                 long current = System.currentTimeMillis();
                 try {
                     System.out.println(current - startTime);
-                    sleep((1000 / fps) - (current - startTime));
+                    if (current - startTime < 1000 / fps) {
+                        sleep((1000 / fps) - (current - startTime));
+                    }
                 } catch (InterruptedException e) { }
             }
         }

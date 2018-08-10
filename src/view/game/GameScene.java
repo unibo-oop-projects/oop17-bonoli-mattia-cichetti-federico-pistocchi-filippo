@@ -4,12 +4,8 @@ import view.BackgroundTexture;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.IntStream;
-
-import javax.print.attribute.HashAttributeSet;
 
 import javafx.beans.property.IntegerProperty;
 import javafx.beans.property.SimpleIntegerProperty;
@@ -24,7 +20,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
@@ -198,7 +193,7 @@ public class GameScene extends AbstractGameScene implements Game {
                 final Image img = getImage(texture);
                 lane.drawEntity(img, p.getPosition(), p.getType().getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
-                System.err.print(LOADING_ERROR + texture);
+                printTextureError(texture);
             }
         }
     }
@@ -242,10 +237,22 @@ public class GameScene extends AbstractGameScene implements Game {
                 addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
             }
         }
+        /***** EntityVisualLoader CACHING *******/
+        Constants.TEXTURES.entrySet().forEach(e -> {
+            try {
+                EntityVisualLoader.getVisualLoader().getResource(e.getValue());
+            } catch (FileNotFoundException e1) {
+                printTextureError(e.getValue());
+            }
+        });
     }
 
     @Override
     public void initialize(final String... args) {
+    }
+
+    private void printTextureError(final String texture) {
+        System.err.print(LOADING_ERROR + texture);
     }
 }
 
