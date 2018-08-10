@@ -1,5 +1,6 @@
 package view.menu;
 
+import controller.GameDifficult;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -27,11 +28,11 @@ public class OptionMenu extends AbstractScene {
         final Label modLabel = new Label("Mod Spawing");
         final CheckBox modOpt = new CheckBox();
         final Label difLabel = new Label("Difficulty Level");
-        final ChoiceBox<String> difOpt = new ChoiceBox<>();
-        difOpt.getItems().addAll("EASY", "MEDIUM", "HARD");
+        final ChoiceBox<GameDifficult> difOpt = new ChoiceBox<>();
+        difOpt.getItems().addAll(GameDifficult.values());
         final Label fpsLabel = new Label("FPS");
-        final ChoiceBox<String> fpsOpt = new ChoiceBox<>();
-        fpsOpt.getItems().addAll("60", "30");
+        final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
+        fpsOpt.getItems().addAll(60, 30);
         final Button save = new Button("Save");
         pane.setAlignment(Pos.CENTER); 
         pane.add(modLabel, 0, 0);
