@@ -74,7 +74,7 @@ public class ModManagerImpl implements ModManager {
         final Random rand = new Random();
         double spawnChance = rand.nextDouble();
         System.out.println(spawnChance);
-        if (spawnChance > 0.50) {
+        if (spawnChance > 0.40) {
             spawnChance = rand.nextDouble();
             System.out.println(spawnChance);
             final int chosenTypeIndex = rand.nextInt(Constants.MODARRAY.length);

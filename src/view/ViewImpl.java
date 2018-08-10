@@ -32,6 +32,7 @@ public class ViewImpl implements View {
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
+    private static final double MINIMUM_MULTIPLIER = 1.2;
 
     private Stage mainStage;
     private AbstractScene currentScene;
@@ -71,8 +72,8 @@ public class ViewImpl implements View {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
         //mainStage.initStyle(StageStyle.UNDECORATED);
-        mainStage.setMinHeight(getExecutionHeight() / 2);
-        mainStage.setMinWidth(getExecutionWidth() / 2);
+        mainStage.setMinHeight(getExecutionHeight() / MINIMUM_MULTIPLIER);
+        mainStage.setMinWidth(getExecutionWidth() / MINIMUM_MULTIPLIER);
         mainStage.show();
     }
     /**
