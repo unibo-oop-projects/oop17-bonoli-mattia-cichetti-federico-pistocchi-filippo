@@ -29,6 +29,7 @@ public class GameLoop extends Thread {
     private WorldCreatorFactory wcFactory;
     private GameDifficult diff;
     private Set<GameObserver> observers;
+    private ModManagerImpl modManager;
 
     /**
      * @param fps 
@@ -42,6 +43,7 @@ public class GameLoop extends Thread {
         wcFactory = new WorldCreatorFactoryImpl();
         diff = d;
         observers = new HashSet<>();
+        modManager = new ModManagerImpl(this, 100);
     }
  
     /**
@@ -69,6 +71,11 @@ public class GameLoop extends Thread {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
                                                 o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
                                                         world.getLane().size() - lane, Direction.FACING_LEFT));
+                        });
+                        world.getLane().get(lane).getMods().forEach(m -> {
+                            entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
+                                    m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
+                                            world.getLane().size() - lane, Direction.FACING_LEFT));
                         });
                     }
                 }

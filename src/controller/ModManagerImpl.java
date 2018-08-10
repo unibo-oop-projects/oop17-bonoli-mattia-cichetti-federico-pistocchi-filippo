@@ -64,6 +64,7 @@ public class ModManagerImpl implements ModManager {
             }
         }
         if (counter >= modDelay) {
+            System.out.println("Trying to add mod");
             tryAddingMod();
             counter = 0;
         }
@@ -71,11 +72,14 @@ public class ModManagerImpl implements ModManager {
 
     private void tryAddingMod() {
         double spawnChance = new Random().nextDouble();
+        System.out.println(spawnChance);
         if (spawnChance > 0.50) {
             spawnChance = new Random().nextDouble();
+            System.out.println(spawnChance);
             final ModType chosenType = Constants.MODARRAY[new Random().nextInt(Constants.MODARRAY.length)];
+            System.out.println(chosenType.toString());
             if (spawnChance >= (1 - chosenType.getChance())) {
-                final int chosenLane = new Random().nextInt(w.getLane().size());
+                final int chosenLane = new Random().nextInt(w.getLane().size() - 1);
                 final double center = new Random().nextDouble() * 100;
                 try {
                     w.getLane().get(chosenLane).addMod(
