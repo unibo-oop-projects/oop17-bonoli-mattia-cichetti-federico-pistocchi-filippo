@@ -1,6 +1,9 @@
 package view;
 
+import java.util.List;
+
 import javafx.scene.Parent;
+import model.lane.LaneType;
 /**
  * template class for game scene.
  */
@@ -17,8 +20,9 @@ public abstract class AbstractGameScene extends AbstractScene {
 
     /**
      * scene initialization with arguments.
-     * @param args args to initialize scene.
+     * @param lanes The list of lanes to draw.
+     * @param dens The list of den positions to draw on the last lane.
      */
-    public abstract void initialize(String... args);
+    public abstract void initialize(List<LaneType> lanes, List<Integer> dens);
 
 }
