@@ -31,9 +31,7 @@ public class ControllerImpl implements Controller {
      * start the game loop.
      */
     public void startGame() {
-        if (gameLoop == null) {
-            gameLoop = new GameLoop(fps, view, diff);
-        }
+        gameLoop = new GameLoop(fps, view, diff);
         gameLoop.startGameLoop();
     }
     /**
