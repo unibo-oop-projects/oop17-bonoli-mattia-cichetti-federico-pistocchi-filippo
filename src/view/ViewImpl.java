@@ -4,7 +4,6 @@ import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 import view.game.GameScene;
@@ -35,9 +34,9 @@ public class ViewImpl implements View {
     private static final double WIDTH_MULTIPLIER = 3;
     private static final double MINIMUM_MULTIPLIER = 1.2;
 
-    private Stage mainStage;
+    private final Stage mainStage;
     private AbstractScene currentScene;
-    private Map<GameScreen, AbstractScene> scenes;
+    private final Map<GameScreen, AbstractScene> scenes;
     private Controller controller;
     /**
      * constructor.
@@ -112,7 +111,7 @@ public class ViewImpl implements View {
      * @param l The List of ViewableEntities to draw;
      */
     public void draw(final List<ViewableEntity> l) {
-        GameScene s = getGameScene();
+        final GameScene s = getGameScene();
         Platform.runLater(() -> s.drawEntities(l));
     }
 
@@ -121,7 +120,7 @@ public class ViewImpl implements View {
      */
     @Override
     public void updateTimer(final double newTimePercentage) {
-        GameScene s = getGameScene();
+        final GameScene s = getGameScene();
         Platform.runLater(() -> s.updateTimer(newTimePercentage));
     }
 
