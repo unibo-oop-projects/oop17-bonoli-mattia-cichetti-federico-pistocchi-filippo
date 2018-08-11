@@ -69,14 +69,16 @@ public class GameLoop extends Thread {
                         final int lane = l;
                         world.getLane().get(l).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
-                                                        world.getLane().size() - lane,
-                                                        world.getLane().get(lane).getSpeed() > 0 ? Direction.FACING_RIGHT : Direction.FACING_LEFT));
+                                                o.getCenter(), world.getLane().size() - lane,
+                                                world.getLane().get(lane)
+                                                                .getSpeed() > 0 
+                                                                ? Direction.FACING_RIGHT 
+                                                                : Direction.FACING_LEFT));
                         });
                         world.getLane().get(lane).getMods().forEach(m -> {
                             entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
-                                    m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
-                                            world.getLane().size() - lane, Direction.FACING_LEFT));
+                                    m.getCenter(), world.getLane().size() - lane, 
+                                    Direction.FACING_LEFT));
                         });
                     }
                 }

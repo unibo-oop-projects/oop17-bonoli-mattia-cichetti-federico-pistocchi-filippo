@@ -191,7 +191,8 @@ public class GameScene extends AbstractGameScene implements Game {
             final String texture = Constants.TEXTURES.get(p.getType());
             try {
                 final Image img = getImage(texture);
-                lane.drawEntity(img, p.getPosition(), p.getType().getWidth(), p.getDir().getAngle());
+                lane.drawEntity(img, p.getPosition() - (p.getType().getWidth() / 2), 
+                                                p.getType().getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
                 printTextureError(texture);
             }
