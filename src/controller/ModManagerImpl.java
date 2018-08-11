@@ -88,13 +88,13 @@ public class ModManagerImpl implements ModManager {
             //System.out.println(chosenType.toString());
             if (spawnChance >= (1 - chosenType.getChance())) {
                 final int chosenLane = rand.nextInt(w.getLane().size());
-                final double center = rand.nextDouble() * 100;
+                final double center = rand.nextDouble() 
+                        * (Constants.WORLD_RIGHT_LIMIT - (GameObjectType.MOD.getWidth() / 2));
                 try {
                     w.getLane().get(chosenLane).addMod(
                             new ModEntity(GameObjectType.MOD.create(center), chosenType));
-                    //System.out.println("Mod Added!" + " " + chosenLane + " " + chosenType + " " + center);
+                    System.out.println("Mod Added!" + " " + chosenLane + " " + chosenType + " " + center);
                     this.modsOnStage++;
-                    System.out.println("Mods: " + modsOnStage);
                 } catch (ModAlreadyPresentException e) {
                 }
             }
