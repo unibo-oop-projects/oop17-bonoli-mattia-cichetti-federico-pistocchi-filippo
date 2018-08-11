@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
-import java.util.concurrent.ThreadLocalRandom;
 
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
@@ -15,8 +14,9 @@ import model.world.WorldImpl;
  */
 public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
-    private static final double MIN_SPEED = -10.0;
-    private static final double MAX_SPEED = 10.0;
+    private static final int LEFT_SPEED = -10;
+    private static final int RIGHT_SPEED = 10;
+    private static final int MIN_SPEED = 5;
 
     private Random rand;
     private List<GameObjectType> riverObst;
@@ -25,6 +25,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
     /**
      * factory constructor.
+     * @param fps from controller
      */
     public WorldCreatorFactoryImpl(final int fps) {
         this.fps = fps;
@@ -105,9 +106,12 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
     }
     /**
      * generate a random speed: the sign determines the direction of movement.
-     * @return random double between -1 and 1
+     * if the generated speed is 0, it adds the min speed value and choose a random direction (-1, 1).
+     * (1d /fps) ensure synchronization with gameloop ticks;
+     * @return random double
      */
     private double getRandomSpeed() {
-        return ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED) * (1d/fps);
+        double speed = (rand.nextInt(Math.abs(LEFT_SPEED) + RIGHT_SPEED + 1) - RIGHT_SPEED);
+        return (speed == 0 ? speed + MIN_SPEED * (rand.nextBoolean() ? -1 : 1) : speed) * (1d / fps);
     }
 }
