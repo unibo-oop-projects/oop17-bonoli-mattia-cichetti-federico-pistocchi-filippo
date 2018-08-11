@@ -29,4 +29,10 @@ public interface LeaderboardManager {
      * write to file.
      */
     void updateFile();
+    /**
+     * check if the new score is in the top N score.
+     * @param s new score to check
+     * @return true if could be added in list, false otherwise
+     */
+    boolean checkScore(Pair<String, Integer> s);
 }

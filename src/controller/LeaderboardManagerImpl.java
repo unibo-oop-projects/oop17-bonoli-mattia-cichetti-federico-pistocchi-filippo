@@ -83,6 +83,15 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
             isModified = false;
         }
     }
+    @Override
+    /**
+     * check if the new score is in the top N score.
+     * @param s new score to check
+     * @return true if could be added in list, false otherwise
+     */
+    public boolean checkScore(final Pair<String, Integer> s) {
+        return s.getY() >= scoreList.get(scoreList.size() - 1).getY();
+    }
 
     private void readDataFromFile() {
         try (DataInputStream d = new DataInputStream(new FileInputStream(FILE_PATH))) {
@@ -93,5 +102,4 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         } catch (IOException e) {
         }
     }
-
 }
