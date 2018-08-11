@@ -45,7 +45,7 @@ public class ViewImpl implements View {
     public ViewImpl(final Stage s) {
         mainStage = s;
         scenes = new HashMap<>();
-        scenes.put(GameScreen.GAME, new GameScene(this.getExecutionWidth(), this.getExecutionHeight()));
+        scenes.put(GameScreen.GAME, new GameScene(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.MAINMENU, new MainMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.OPTIONS, new OptionMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.LEADERBOARD, new LeaderboardMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));

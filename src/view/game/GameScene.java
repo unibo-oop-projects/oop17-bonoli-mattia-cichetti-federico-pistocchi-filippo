@@ -28,6 +28,7 @@ import javafx.scene.text.Text;
 import utilities.Constants;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
+import view.View;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.shape.Shape;
 
@@ -59,6 +60,7 @@ public class GameScene extends AbstractGameScene implements Game {
     //View elements to be changed dynamically
     private final Label scoreLabel;
     private final HBox livingRepr;
+    private final View view;
 
 /*  static-access warning is suppressed because we wouldn't be able to call 
 *   "setXAnchor" methods (which are static methods)
@@ -71,12 +73,12 @@ public class GameScene extends AbstractGameScene implements Game {
      * @param width width of the scene
      */
     @SuppressWarnings("static-access")
-    public GameScene(final double width, final double height) {
+    public GameScene(final double width, final double height, final View v) {
 /*      The AnchorPane which controls the outer components 
  *      of the window is referred to as "OUTER"
  */
         super(OUTER, width, height);
-
+        view = v;
         /*TOP*/
 
         //"pause" and "run" buttons must be shown in the top-left corner of the window
@@ -100,7 +102,6 @@ public class GameScene extends AbstractGameScene implements Game {
         stateGrid.add(pause, 0, 0);
         stateGrid.add(run, 1, 0);
         state.selectToggle(run);
-
         //A Grid that must be shown in the top-right corner of the window
         timeGrid = new GridPane();
         timeGrid.setHgap(10);
