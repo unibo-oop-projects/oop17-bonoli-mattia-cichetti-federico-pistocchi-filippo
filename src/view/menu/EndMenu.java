@@ -43,6 +43,8 @@ public class EndMenu extends AbstractScene {
         inputBox.setSpacing(40);
         BorderPane.setAlignment(inputBox, Pos.CENTER);
         pane.setBottom(bottomBox);
+        bottomBox.setAlignment(Pos.CENTER);
+        bottomBox.setSpacing(50);
         leaderboardMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         mainMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> { });
