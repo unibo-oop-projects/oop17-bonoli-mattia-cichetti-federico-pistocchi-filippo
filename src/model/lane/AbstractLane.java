@@ -67,6 +67,7 @@ public abstract class AbstractLane implements Lane {
     /**
      * Removes a mod from the lane.
      * @param m The mod to remove.
+     * @throws IllegalStateException
      */
     public void removeMod(final ModObstacle m) {
         if (this.mods.contains(m)) {

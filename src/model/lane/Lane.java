@@ -46,7 +46,7 @@ public interface Lane {
      * @param m The mod to remove.
      * @throws IllegalStateException when mod is not present on the lane.
      */
-    void removeMod(ModObstacle m) throws IllegalStateException;
+    void removeMod(ModObstacle m);
 
     /**
      * @return the speed of obstacles in the lane. 
