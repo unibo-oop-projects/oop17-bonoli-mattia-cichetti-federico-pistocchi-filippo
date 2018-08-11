@@ -67,21 +67,22 @@ public class GameLoop extends Thread {
                 counter++;
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
-
-                    if (world.getLane().get(l) instanceof LaneWithObstacles) {
-                        final int lane = l;
-                        world.getLane().get(l).getObstacle().forEach(o -> {
+                    final int lane = l;
+                    if (world.getLane().get(lane) instanceof LaneWithObstacles) {
+                        world.getLane().get(lane).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter() - (o.getGameObjectType().getWidth() / 2), 
-                                                        world.getLane().size() - lane,
-                                                        world.getLane().get(lane).getSpeed() > 0 ? Direction.FACING_RIGHT : Direction.FACING_LEFT));
-                        });
-                        world.getLane().get(lane).getMods().forEach(m -> {
-                            entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
-                                    m.getCenter() - (m.getGameObjectType().getWidth() / 2), 
-                                            world.getLane().size() - lane, Direction.FACING_LEFT));
+                                                o.getCenter(), world.getLane().size() - lane,
+                                                world.getLane().get(lane)
+                                                                .getSpeed() > 0 
+                                                                ? Direction.FACING_RIGHT 
+                                                                : Direction.FACING_LEFT));
                         });
                     }
+                    world.getLane().get(lane).getMods().forEach(m -> {
+                        entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
+                                m.getCenter(), world.getLane().size() - lane, 
+                                Direction.FACING_LEFT));
+                    });
                 }
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);

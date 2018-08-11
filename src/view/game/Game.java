@@ -28,4 +28,9 @@ public interface Game {
      */
     void updateLives(Integer livesNum);
 
+    /**
+     * Updates the timer.
+     * @param newValue The current timer value.
+     */
+    void updateTimer(double newValue);
 }
