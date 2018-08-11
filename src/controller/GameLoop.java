@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import javafx.application.Platform;
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
@@ -22,6 +21,7 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
+    private static final double GAME_TIME = 10.0;
 
     private int fps;
     private View view;
@@ -31,7 +31,7 @@ public class GameLoop extends Thread {
     private GameDifficult diff;
     private Set<GameObserver> observers;
     private ModManagerImpl modManager;
-    private int timerSec = 3;
+    private int timerSec = 10;
 
     /**
      * @param fps 
@@ -87,14 +87,15 @@ public class GameLoop extends Thread {
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
                     timerSec--;
+                    view.updateTimer(timerSec / GAME_TIME);
                     counter = 0;
                     if (timerSec == 0) {
-                        Platform.runLater(() -> view.changeScene(GameScreen.ENDMENU));
+                        view.changeScene(GameScreen.ENDMENU);
                         this.stopGameLoop();
                     }
                 }
                 //draw view
-                Platform.runLater(() -> view.draw(entityToDraw));
+                view.draw(entityToDraw);
                 observers.forEach(o -> o.update(PLACEHOLDER));
 
                 long current = System.currentTimeMillis();

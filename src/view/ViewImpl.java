@@ -1,5 +1,6 @@
 package view;
 
+import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
@@ -85,7 +86,7 @@ public class ViewImpl implements View {
     public AbstractScene changeScene(final GameScreen s) {
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
-            mainStage.setScene(currentScene);
+            Platform.runLater(() -> mainStage.setScene(currentScene));
         } else {
             throw new IllegalArgumentException();
         }
@@ -112,7 +113,7 @@ public class ViewImpl implements View {
      */
     public void draw(final List<ViewableEntity> l) {
         GameScene s = getGameScene();
-        s.drawEntities(l);
+        Platform.runLater(() -> s.drawEntities(l));
     }
 
     /**
@@ -121,7 +122,7 @@ public class ViewImpl implements View {
     @Override
     public void updateTimer(final double newTimePercentage) {
         GameScene s = getGameScene();
-        s.updateTimer(newTimePercentage);
+        Platform.runLater(() -> s.updateTimer(newTimePercentage));
     }
 
     private GameScene getGameScene() {

@@ -9,9 +9,9 @@ import view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private final int FPS_DEFAULT = 60;
-    private final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
-    private final boolean MOD_DEFAULT = true;
+    private static final int FPS_DEFAULT = 60;
+    private static final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
+    private static final boolean MOD_DEFAULT = true;
 
     private final  LeaderboardManager lm;
     private View view;
