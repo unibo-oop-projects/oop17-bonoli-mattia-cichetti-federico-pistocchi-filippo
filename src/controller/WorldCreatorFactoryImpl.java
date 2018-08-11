@@ -108,6 +108,10 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      * @return random double between -1 and 1
      */
     private double getRandomSpeed() {
-        return ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED) * (1d/fps);
+        double speed = ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED);
+        while (speed == 0) {
+            speed = ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED);
+        }
+        return speed * (1d / fps);
     }
 }
