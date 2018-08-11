@@ -37,5 +37,8 @@ public interface View {
      */
     void draw(List<ViewableEntity> l);
 
+    /**
+     * @param newRemainingTime percent of time left.
+     */
     void updateTimer(double newRemainingTime);
 }
