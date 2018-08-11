@@ -102,6 +102,8 @@ public class GameScene extends AbstractGameScene implements Game {
         stateGrid.add(pause, 0, 0);
         stateGrid.add(run, 1, 0);
         state.selectToggle(run);
+        pause.setOnAction(e -> view.getController().pauseGame());
+        run.setOnAction(e -> view.getController().resumeGame());
         //A Grid that must be shown in the top-right corner of the window
         timeGrid = new GridPane();
         timeGrid.setHgap(10);
