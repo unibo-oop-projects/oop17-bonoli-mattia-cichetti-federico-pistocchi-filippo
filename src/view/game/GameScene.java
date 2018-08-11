@@ -60,7 +60,6 @@ public class GameScene extends AbstractGameScene implements Game {
     //View elements to be changed dynamically
     private final Label scoreLabel;
     private final HBox livingRepr;
-    private final View view;
 
 /*  static-access warning is suppressed because we wouldn't be able to call 
 *   "setXAnchor" methods (which are static methods)
@@ -71,6 +70,7 @@ public class GameScene extends AbstractGameScene implements Game {
      * @throws Exception when building the lanes and textures are not found.
      * @param height height of the scene
      * @param width width of the scene
+     * @param v The view this GameScene is connected to.
      */
     @SuppressWarnings("static-access")
     public GameScene(final double width, final double height, final View v) {
@@ -78,7 +78,7 @@ public class GameScene extends AbstractGameScene implements Game {
  *      of the window is referred to as "OUTER"
  */
         super(OUTER, width, height);
-        view = v;
+
         /*TOP*/
 
         //"pause" and "run" buttons must be shown in the top-left corner of the window
@@ -102,14 +102,14 @@ public class GameScene extends AbstractGameScene implements Game {
         stateGrid.add(pause, 0, 0);
         stateGrid.add(run, 1, 0);
         state.selectToggle(run);
-        pause.setOnAction(e -> view.getController().pauseGame());
-        run.setOnAction(e -> view.getController().resumeGame());
+        pause.setOnAction(e -> v.getController().pauseGame());
+        run.setOnAction(e -> v.getController().resumeGame());
+
         //A Grid that must be shown in the top-right corner of the window
         timeGrid = new GridPane();
         timeGrid.setHgap(10);
         //ProgressBar will show the correct remaining time
         timer = new ProgressBar();
-        timer.setProgress(1);
         Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
@@ -145,7 +145,6 @@ public class GameScene extends AbstractGameScene implements Game {
         lives.setHgap(LIVES_OFFSET);
         lives.setAlignment(Pos.BOTTOM_RIGHT);
         livingRepr = new HBox(10);
-        updateLives(3);
 
         Text livesText = new Text("Lives");
         lives.add(livesText, 0, 0);
@@ -153,7 +152,7 @@ public class GameScene extends AbstractGameScene implements Game {
 
         /*GENERAL*/
 
-        //defining the properties of the outer AnchorPane
+        //Defining the properties of the outer AnchorPane
         OUTER.setPadding(new Insets(INSETS_TOP, BASE_INSET, BASE_INSET, BASE_INSET));
         //The stateGrid is anchored on the top left with a static offset
         OUTER.setTopAnchor(stateGrid, CORNER_OFFSET);
@@ -247,7 +246,7 @@ public class GameScene extends AbstractGameScene implements Game {
      * @param livesNum the number of lives to be shown.
      */
     public void updateLives(final Integer livesNum) {
-      //#Currently using rectangles to represent lives. Will be modified in the future.
+      //#Currently using rectangles to represent lives. Might be modified in the future.
         livingRepr.getChildren().clear();
         IntStream.range(0, livesNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
                                    .forEach(b -> livingRepr.getChildren().add(b));
@@ -259,7 +258,14 @@ public class GameScene extends AbstractGameScene implements Game {
      * and before drawing any Entity on the Game world.
      */
     public void initialize() {
-      //Instantiate LANE_NUM lanes + 1 last lane of dens.
+        /******** CLEARING VIEW LEFTOVERS ********/
+        viewStack.getChildren().clear();
+        lanes.clear();
+        updateLives(3);
+        updateScore(0);
+        timer.setProgress(1);
+
+        /********* INITIALIZING LANES *********/
         for (int i = 0; i < LANE_NUM; i++) {
             if (i == 0) {
                 addLane(BackgroundTexture.LANE_END, viewStack, i);

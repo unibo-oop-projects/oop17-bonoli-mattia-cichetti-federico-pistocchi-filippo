@@ -21,7 +21,7 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final double GAME_TIME = 10.0;
+    private static final int GAME_TIME = 10;
 
     private int fps;
     private View view;
@@ -31,7 +31,7 @@ public class GameLoop extends Thread {
     private GameDifficult diff;
     private Set<GameObserver> observers;
     private ModManagerImpl modManager;
-    private int timerSec = 10;
+    private int timerSec;
 
     /**
      * @param fps 
@@ -51,6 +51,7 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
+        timerSec = GAME_TIME;
         modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
@@ -87,7 +88,7 @@ public class GameLoop extends Thread {
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
                     timerSec--;
-                    view.updateTimer(timerSec / GAME_TIME);
+                    view.updateTimer((double) timerSec / GAME_TIME);
                     counter = 0;
                     if (timerSec == 0) {
                         view.changeScene(GameScreen.ENDMENU);

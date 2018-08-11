@@ -1,7 +1,5 @@
 package view.menu;
 
-import java.util.Arrays;
-
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -10,14 +8,11 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import utilities.Direction;
 import view.AbstractScene;
-import view.BackgroundTexture;
 import view.View;
 import view.ViewImpl;
 import view.ViewImpl.GameScreen;
 import view.game.GameScene;
-import view.game.ViewableEntity;
 
 /**
  * Layout for main menu.
