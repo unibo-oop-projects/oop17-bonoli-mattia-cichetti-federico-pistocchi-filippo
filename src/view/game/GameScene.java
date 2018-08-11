@@ -13,6 +13,11 @@ import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.control.ProgressBar;
+import javafx.scene.control.Skin;
+import javafx.scene.control.SkinBase;
+import javafx.scene.control.ToggleButton;
+import javafx.scene.control.ToggleGroup;
+import javafx.scene.control.ToggleGroupBuilder;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
@@ -24,6 +29,7 @@ import utilities.Constants;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.shape.Shape;
 
 /**
  * This is the main game window. Static final fields will be updated when a controller is available. 
@@ -34,6 +40,7 @@ public class GameScene extends AbstractGameScene implements Game {
     private static final double CORNER_OFFSET = 3.0;
     private static final double LIVES_OFFSET = 5.0;
     private static final double LIVES_DIMENSION = 20.0;
+    private static final double BUTTONS_DIMENSION = 10.0;
     private static final double INSETS_TOP = 15;
     private static final double BASE_INSET = 25;
     private static final double RATIO = 10;
@@ -45,6 +52,7 @@ public class GameScene extends AbstractGameScene implements Game {
     private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
     private List<LaneView> lanes;
+    private final GridPane stateGrid;
     private final GridPane viewStack;
     private final GridPane timeGrid;
     private final GridPane scoreGrid;
@@ -72,6 +80,28 @@ public class GameScene extends AbstractGameScene implements Game {
         super(OUTER, width, height);
 
         /*TOP*/
+
+        //"pause" and "run" buttons must be shown in the top-left corner of the window
+        stateGrid = new GridPane();
+        ToggleGroup state = new ToggleGroup();
+        ToggleButton pause = new ToggleButton();
+        ToggleButton run = new ToggleButton();
+        try {
+            final ImageView pauseImg = getImageView(getImage("res/ico/pause.png"));
+            final ImageView startImg = getImageView(getImage("res/ico/start.png"));
+            pauseImg.setFitHeight(BUTTONS_DIMENSION);
+            pauseImg.setFitWidth(BUTTONS_DIMENSION);
+            startImg.setFitHeight(BUTTONS_DIMENSION);
+            startImg.setFitWidth(BUTTONS_DIMENSION);
+            pause.setGraphic(pauseImg);
+            run.setGraphic(startImg);
+        } catch (FileNotFoundException e) {
+        }
+        pause.setToggleGroup(state);
+        run.setToggleGroup(state);
+        stateGrid.add(pause, 0, 0);
+        stateGrid.add(run, 1, 0);
+        state.selectToggle(run);
 
         //A Grid that must be shown in the top-right corner of the window
         timeGrid = new GridPane();
@@ -124,6 +154,9 @@ public class GameScene extends AbstractGameScene implements Game {
 
         //defining the properties of the outer AnchorPane
         OUTER.setPadding(new Insets(INSETS_TOP, BASE_INSET, BASE_INSET, BASE_INSET));
+        //The stateGrid is anchored on the top left with a static offset
+        OUTER.setTopAnchor(stateGrid, CORNER_OFFSET);
+        OUTER.setLeftAnchor(stateGrid, CORNER_OFFSET);
         //The timeGrid is anchored on the top right with a static offset
         OUTER.setTopAnchor(timeGrid, CORNER_OFFSET);
         OUTER.setRightAnchor(timeGrid, CORNER_OFFSET);
@@ -146,6 +179,7 @@ public class GameScene extends AbstractGameScene implements Game {
         OUTER.setBottomAnchor(viewStack, height / RATIO);
 
         //Finally, all corner elements are added to the outer AnchorPane
+        OUTER.getChildren().add(stateGrid);
         OUTER.getChildren().add(timeGrid);
         OUTER.getChildren().add(scoreGrid);
         OUTER.getChildren().add(lives);
