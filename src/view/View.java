@@ -33,4 +33,6 @@ public interface View {
 
     void draw(List<ViewableEntity> l);
 
+    void updateTimer(double newRemainingTime);
+
 }

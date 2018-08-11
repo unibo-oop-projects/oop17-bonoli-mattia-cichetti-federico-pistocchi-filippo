@@ -111,8 +111,21 @@ public class ViewImpl implements View {
      * @param l The List of ViewableEntities to draw;
      */
     public void draw(final List<ViewableEntity> l) {
-        GameScene s = (GameScene) scenes.get(GameScreen.GAME);
+        GameScene s = getGameScene();
         s.drawEntities(l);
+    }
+
+    /**
+     * @param newTimePercentage The remaining time in a double between 0 and 1 (a percentage).
+     */
+    @Override
+    public void updateTimer(final double newTimePercentage) {
+        GameScene s = getGameScene();
+        s.updateTimer(newTimePercentage);
+    }
+
+    private GameScene getGameScene() {
+        return (GameScene) scenes.get(GameScreen.GAME);
     }
 
 

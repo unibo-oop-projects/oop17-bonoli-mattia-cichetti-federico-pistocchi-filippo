@@ -47,10 +47,8 @@ public class GameScene extends AbstractGameScene implements Game {
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
     //Temporary constants
     private static final int LANE_NUM = 13;
-    private static final int TIME = 15;
-    //Property for the timer component
-    private IntegerProperty timeSeconds = new SimpleIntegerProperty(TIME * 100);
     //Global variables
+    private final ProgressBar timer;
     private List<LaneView> lanes;
     private final GridPane stateGrid;
     private final GridPane viewStack;
@@ -106,9 +104,9 @@ public class GameScene extends AbstractGameScene implements Game {
         //A Grid that must be shown in the top-right corner of the window
         timeGrid = new GridPane();
         timeGrid.setHgap(10);
-        //ProgressBar will show the correct remaining time #when a timer will be implemented
-        ProgressBar timer = new ProgressBar();
-        timer.progressProperty().bind(timeSeconds.divide(TIME * 100));
+        //ProgressBar will show the correct remaining time
+        timer = new ProgressBar();
+        timer.setProgress(1);
         Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
@@ -288,6 +286,12 @@ public class GameScene extends AbstractGameScene implements Game {
 
     private void printTextureError(final String texture) {
         System.err.print(LOADING_ERROR + texture);
+    }
+
+    /**/
+    @Override
+    public void updateTimer(final double newValue) {
+        this.timer.setProgress(newValue);
     }
 }
 
