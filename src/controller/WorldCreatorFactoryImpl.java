@@ -15,8 +15,8 @@ import model.world.WorldImpl;
  */
 public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
-    private static final double MIN_SPEED = -1.5;
-    private static final double MAX_SPEED = 1.5;
+    private static final double MIN_SPEED = -10.0;
+    private static final double MAX_SPEED = 10.0;
 
     private Random rand;
     private List<GameObjectType> riverObst;
@@ -108,6 +108,6 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      * @return random double between -1 and 1
      */
     private double getRandomSpeed() {
-        return ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED) * (10d/fps);
+        return ThreadLocalRandom.current().nextDouble(MIN_SPEED, MAX_SPEED) * (1d/fps);
     }
 }
