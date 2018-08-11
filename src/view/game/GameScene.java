@@ -20,6 +20,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import model.lane.LaneType;
 import utilities.Constants;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
@@ -252,12 +253,7 @@ public class GameScene extends AbstractGameScene implements Game {
      * and before drawing any Entity on the Game world.
      */
     public void initialize() {
-        /******** CLEARING VIEW LEFTOVERS ********/
-        viewStack.getChildren().clear();
-        lanes.clear();
-        updateLives(3);
-        updateScore(0);
-        timer.setProgress(1);
+        defaultInitialization();
 
         /********* INITIALIZING LANES *********/
         for (int i = 0; i < LANE_NUM; i++) {
@@ -273,6 +269,44 @@ public class GameScene extends AbstractGameScene implements Game {
                 addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
             }
         }
+    }
+
+    @Override
+    public void initialize(final List<LaneType> lanes, final List<Integer> dens) {
+        defaultInitialization();
+
+        for (int i = 0; i < lanes.size(); i++) {
+            switch (lanes.get(i)) {
+                case SAFE:
+                    if (i + 1 < lanes.size()) {
+                        if (lanes.get(i + 1).equals(LaneType.STREET)) {
+                            addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
+                        } else {
+                            addLane(BackgroundTexture.LANE_MID, viewStack, i);
+                        }
+                    } else {
+                        addLane(BackgroundTexture.LANE_MID, viewStack, i);
+                    }
+                    break;
+                case RIVER: addLane(BackgroundTexture.WATER, viewStack, i);
+                    break;
+                case STREET: addLane(BackgroundTexture.STREET, viewStack, i);
+                    break;
+                default: break;
+            }
+        }
+        addLane(BackgroundTexture.LANE_END, viewStack, lanes.size());
+        
+    }
+
+    private void defaultInitialization() {
+        /******** CLEARING VIEW LEFTOVERS ********/
+        viewStack.getChildren().clear();
+        lanes.clear();
+        updateLives(3);
+        updateScore(0);
+        timer.setProgress(1);
+
         /***** EntityVisualLoader CACHING *******/
         Constants.TEXTURES.entrySet().forEach(e -> {
             try {
@@ -281,10 +315,6 @@ public class GameScene extends AbstractGameScene implements Game {
                 printTextureError(e.getValue());
             }
         });
-    }
-
-    @Override
-    public void initialize(final String... args) {
     }
 
     private void printTextureError(final String texture) {
