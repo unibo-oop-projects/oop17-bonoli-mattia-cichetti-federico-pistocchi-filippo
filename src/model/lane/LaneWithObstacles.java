@@ -13,6 +13,7 @@ import utilities.Constants;
  */
 public class LaneWithObstacles extends AbstractLane {
 
+    private static final String EXCEPTION_MESSAGE = "LanwWithObstacle can't be safe lane";
     private final List<GameObject> obstacleSet;
     private double speed;
 
@@ -25,7 +26,7 @@ public class LaneWithObstacles extends AbstractLane {
     public LaneWithObstacles(final List<GameObject> obstacleSet, final double speed, final LaneType type) {
         super(type);
         if (type == LaneType.SAFE) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(EXCEPTION_MESSAGE);
         }
         this.obstacleSet = obstacleSet;
         this.speed = speed;
