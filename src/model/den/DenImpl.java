@@ -12,7 +12,7 @@ public class DenImpl implements Den {
      * Constructor.
      * @param center is the center of the den.
      */
-    public DenImpl(final int center) {
+    public DenImpl(final double center) {
         this.center = center;
         this.isFree = true;
     }

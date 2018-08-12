@@ -14,12 +14,12 @@ public final class Constants {
     /**
      * The left border of the field.
      */
-    public static final double WORLD_LEFT_LIMIT = 0;
+    public static final double WORLD_LEFT_LIMIT = 0.0;
 
     /**
      * The right limit of the field.
      */
-    public static final double WORLD_RIGHT_LIMIT = 100;
+    public static final double WORLD_RIGHT_LIMIT = 100.0;
 
     /**
      * The number of lanes in the world.

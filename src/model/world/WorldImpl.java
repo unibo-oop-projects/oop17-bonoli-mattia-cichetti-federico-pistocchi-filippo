@@ -29,7 +29,7 @@ public final class WorldImpl implements World { //NOPMD
      * This is not correct because there's a public constructor so class can be instantiated.
      */
 
-    private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(10, 30, 50, 70, 90));
+    private static final List<Double> DEN_CENTERS = new LinkedList<>(Arrays.asList(10.0, 30.0, 50.0, 70.0, 90.0));
     private static final int FIRST_RIVER_LANE = 8;
     private static final int LAST_STREET_LANE = 6;
 
