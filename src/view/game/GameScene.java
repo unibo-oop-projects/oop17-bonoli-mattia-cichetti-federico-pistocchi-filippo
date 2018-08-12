@@ -4,6 +4,7 @@ import view.BackgroundTexture;
 import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
@@ -16,6 +17,8 @@ import javafx.scene.control.ToggleButton;
 import javafx.scene.control.ToggleGroup;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
@@ -58,6 +61,7 @@ public class GameScene extends AbstractGameScene {
     private final HBox livingRepr;
 //Temporary constants
     private static final int LANE_NUM = 13;
+    private final List<KeyCode> inputs;
 
 /*  static-access warning is suppressed because we wouldn't be able to call 
 *   "setXAnchor" methods (which are static methods)
@@ -176,12 +180,17 @@ public class GameScene extends AbstractGameScene {
         OUTER.setTopAnchor(viewStack, height / RATIO);
         OUTER.setBottomAnchor(viewStack, height / RATIO);
 
-        //Finally, all corner elements are added to the outer AnchorPane
+        //All corner elements are added to the outer AnchorPane
         OUTER.getChildren().add(stateGrid);
         OUTER.getChildren().add(timeGrid);
         OUTER.getChildren().add(scoreGrid);
         OUTER.getChildren().add(lives);
         OUTER.getChildren().add(viewStack);
+
+        //Adding an event handler for each pressed key
+        inputs = new LinkedList<>();
+        this.addEventHandler(KeyEvent.KEY_PRESSED, (key) -> inputs.add(key.getCode()));
+        this.addEventHandler(KeyEvent.KEY_RELEASED, (key) -> inputs.remove(key.getCode()));
     }
 
     /************************************ DRAWING METHODS ***********************************/
