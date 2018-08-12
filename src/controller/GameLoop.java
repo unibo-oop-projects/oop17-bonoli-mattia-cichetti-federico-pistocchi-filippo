@@ -163,6 +163,6 @@ public class GameLoop extends Thread {
      * @return state of the gameloop
      */
     public boolean isRunning() {
-        return state.equals(State.RUNNING) ? true : false;
+        return state.equals(State.RUNNING) || state.equals(State.PAUSED) ? true : false;
     }
 }
