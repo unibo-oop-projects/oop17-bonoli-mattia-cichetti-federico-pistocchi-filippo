@@ -38,7 +38,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
      */
     @Override
     public boolean hasNext() {
-        return this.nextCenter < Constants.WORLD_RIGHT_LIMIT;
+        return (this.nextCenter + this.obstacleType.getWidth() / 2) < Constants.WORLD_RIGHT_LIMIT;
     }
 
     /**
