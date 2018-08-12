@@ -5,6 +5,7 @@ import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import javafx.geometry.Insets;
@@ -22,17 +23,20 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import model.lane.LaneType;
 import utilities.Constants;
+import utilities.Direction;
+import utilities.Pair;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
 import view.View;
 import javafx.scene.shape.Rectangle;
 
 /**
- * This is the main game window. Static final fields will be updated when a controller is available. 
+ * This is the main game window.
  */
-public class GameScene extends AbstractGameScene implements Game {
+public class GameScene extends AbstractGameScene {
 
-    //Static constants
+//Static constants
+    private static final AnchorPane OUTER = new AnchorPane();
     private static final double CORNER_OFFSET = 3.0;
     private static final double LIVES_OFFSET = 5.0;
     private static final double LIVES_DIMENSION = 20.0;
@@ -41,9 +45,7 @@ public class GameScene extends AbstractGameScene implements Game {
     private static final double BASE_INSET = 25;
     private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
-    //Temporary constants
-    private static final int LANE_NUM = 13;
-    //Global variables
+//Global variables
     private final ProgressBar timer;
     private List<LaneView> lanes;
     private final GridPane stateGrid;
@@ -51,10 +53,11 @@ public class GameScene extends AbstractGameScene implements Game {
     private final GridPane timeGrid;
     private final GridPane scoreGrid;
     private final GridPane lives;
-    private static final AnchorPane OUTER = new AnchorPane();
-    //View elements to be changed dynamically
+//View elements to be changed dynamically
     private final Label scoreLabel;
     private final HBox livingRepr;
+//Temporary constants
+    private static final int LANE_NUM = 13;
 
 /*  static-access warning is suppressed because we wouldn't be able to call 
 *   "setXAnchor" methods (which are static methods)
@@ -181,30 +184,7 @@ public class GameScene extends AbstractGameScene implements Game {
         OUTER.getChildren().add(viewStack);
     }
 
-    private Image getImage(final String s) throws FileNotFoundException {
-        return EntityVisualLoader.getVisualLoader().getResource(s);
-    }
-
-    private ImageView getImageView(final Image img) {
-        return new ImageView(img);
-    }
-
-    /**
-     * Adds a lane to the "lanes" list.
-     * @param t The TextureLocation to be rendered on the lane (background image)
-     * @param p The pane that contains the lane, so that we can use its height and width.
-     */
-    private void addLane(final BackgroundTexture t, final GridPane p, final int index) {
-        try {
-            LaneView l = new LaneView(getImageView(getImage(t.getUrl())),
-                                        p.heightProperty().divide(LANE_NUM),
-                                        p.widthProperty());
-            lanes.add(l);
-            p.addRow(index, l);
-        } catch (FileNotFoundException e) {
-            System.err.print(LOADING_ERROR + t.getUrl());
-        }
-    }
+    /************************************ DRAWING METHODS ***********************************/
 
     /**
      * This method receives a collection of all elements to draw and calls the drawEntites() method
@@ -214,7 +194,7 @@ public class GameScene extends AbstractGameScene implements Game {
      *          Second Pair contains lane number and texture location.
      */
     public void drawEntities(final Collection<ViewableEntity> toDraw) {
-        lanes.forEach(l -> l.prepare());
+        lanes.subList(0, lanes.size() - 1).forEach(l -> l.prepare());
         for (ViewableEntity p : toDraw) {
             final LaneView lane = lanes.get(p.getLaneNum());
             final String texture = Constants.TEXTURES.get(p.getType());
@@ -224,6 +204,29 @@ public class GameScene extends AbstractGameScene implements Game {
                                                 p.getType().getWidth(), p.getDir().getAngle());
             } catch (FileNotFoundException e) {
                 printTextureError(texture);
+            }
+        }
+    }
+
+    /********************************* UPDATE METHODS *************************************/
+
+    /**
+     * This method draws dens on the last lane. It is called only from the initialization and
+     * whenever a frog occupies a new Lane.
+     * @param dens A collection of Pair<Double, Boolean> where the double represents the position
+     * of the center of the den and the boolean represents its "isFree" field.
+     */
+    public void updateDens(final Collection<Pair<Double, Boolean>> dens) {
+        final LaneView lane = lanes.get(lanes.size() - 1);
+        lane.prepare();
+        for (Pair<Double, Boolean> p : dens) {
+            final String loc = p.getY() ? BackgroundTexture.DEN_EMPTY.getUrl()
+                                        : BackgroundTexture.DEN_FILL.getUrl();
+            try {
+                final Image img = getImage(loc);
+                lane.drawEntity(img, p.getX(), Constants.DEN_WIDTH, Direction.FACING_RIGHT.getAngle());
+            } catch (FileNotFoundException e) {
+                printTextureError(loc);
             }
         }
     }
@@ -246,6 +249,16 @@ public class GameScene extends AbstractGameScene implements Game {
         IntStream.range(0, livesNum).mapToObj(i -> new Rectangle(LIVES_DIMENSION, LIVES_DIMENSION, Color.DARKGREEN))
                                    .forEach(b -> livingRepr.getChildren().add(b));
     }
+
+    /**
+     * Updates the timer.
+     * @param newValue The value to update the timer with.
+     */
+    public void updateTimer(final double newValue) {
+        this.timer.setProgress(newValue);
+    }
+
+    /********************************** INIT METHODS *********************************/
 
     /**
      * Builds the game world grid and gets score, lives and other elements. 
@@ -271,10 +284,12 @@ public class GameScene extends AbstractGameScene implements Game {
         }
     }
 
+    /**/
     @Override
-    public void initialize(final List<LaneType> lanes, final List<Integer> dens) {
+    public void initialize(final List<LaneType> lanes, final List<Double> dens) {
         defaultInitialization();
 
+        /******** INITIALIZING LANES ********/
         for (int i = 0; i < lanes.size(); i++) {
             switch (lanes.get(i)) {
                 case SAFE:
@@ -296,10 +311,13 @@ public class GameScene extends AbstractGameScene implements Game {
             }
         }
         addLane(BackgroundTexture.LANE_END, viewStack, lanes.size());
-        
+
+        /********** INITIALIZING DENS **********/
+        updateDens(dens.stream().map(d -> new Pair<>(d, true)).collect(Collectors.toList()));
     }
 
     private void defaultInitialization() {
+
         /******** CLEARING VIEW LEFTOVERS ********/
         viewStack.getChildren().clear();
         lanes.clear();
@@ -314,17 +332,44 @@ public class GameScene extends AbstractGameScene implements Game {
             } catch (FileNotFoundException e1) {
                 printTextureError(e.getValue());
             }
+            try {
+                EntityVisualLoader.getVisualLoader().getResource(BackgroundTexture.DEN_EMPTY.getUrl());
+                EntityVisualLoader.getVisualLoader().getResource(BackgroundTexture.DEN_FILL.getUrl());
+            } catch (FileNotFoundException e2) {
+                printTextureError("DEN");
+            }
         });
+    }
+
+    /**************************** PRIVATE METHODS **********************************/
+
+    /**
+     * Adds a lane to the "lanes" list.
+     * @param t The TextureLocation to be rendered on the lane (background image)
+     * @param p The pane that contains the lane, so that we can use its height and width.
+     */
+    private void addLane(final BackgroundTexture t, final GridPane p, final int index) {
+        try {
+            LaneView l = new LaneView(getImageView(getImage(t.getUrl())),
+                                        p.heightProperty().divide(LANE_NUM),
+                                        p.widthProperty());
+            lanes.add(l);
+            p.addRow(index, l);
+        } catch (FileNotFoundException e) {
+            System.err.print(LOADING_ERROR + t.getUrl());
+        }
+    }
+
+    private Image getImage(final String s) throws FileNotFoundException {
+        return EntityVisualLoader.getVisualLoader().getResource(s);
+    }
+
+    private ImageView getImageView(final Image img) {
+        return new ImageView(img);
     }
 
     private void printTextureError(final String texture) {
         System.err.print(LOADING_ERROR + texture);
-    }
-
-    /**/
-    @Override
-    public void updateTimer(final double newValue) {
-        this.timer.setProgress(newValue);
     }
 }
 

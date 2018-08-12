@@ -6,9 +6,13 @@ package view;
  */
 public enum BackgroundTexture {
     /**
-     * Request for the den image.
+     * Request for the empty den image.
      */
-    DEN("res/img/textures/den.png"),
+    DEN_EMPTY("res/img/textures/den.png"),
+    /**
+     * Request for the den image with a frog inside.
+     */
+    DEN_FILL("res/img/textures/occupied_den.png"),
     /**
      * Request for the last lane image.
      */

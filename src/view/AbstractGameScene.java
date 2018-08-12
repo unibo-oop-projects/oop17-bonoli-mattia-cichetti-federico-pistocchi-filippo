@@ -9,7 +9,13 @@ import model.lane.LaneType;
  */
 public abstract class AbstractGameScene extends AbstractScene {
 
-    public AbstractGameScene(Parent root, double width, double height) {
+    /**
+     * 
+     * @param root The root of this scene.
+     * @param width The width of this scene.
+     * @param height The height of this scene.
+     */
+    public AbstractGameScene(final Parent root, final double width, final double height) {
         super(root, width, height);
     }
 
@@ -21,8 +27,8 @@ public abstract class AbstractGameScene extends AbstractScene {
     /**
      * scene initialization with arguments.
      * @param lanes The list of lanes to draw.
-     * @param dens The list of den positions to draw on the last lane.
+     * @param dens The list of positions of dens on the last lane.
      */
-    public abstract void initialize(List<LaneType> lanes, List<Integer> dens);
+    public abstract void initialize(List<LaneType> lanes, List<Double> dens);
 
 }
