@@ -181,7 +181,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         if (getClass() != obj.getClass()) {
             return false;
         }
-        GameObjectImpl other = (GameObjectImpl) obj;
+        final GameObjectImpl other = (GameObjectImpl) obj;
         if (Double.doubleToLongBits(center) != Double.doubleToLongBits(other.center)) {
             return false;
         }
