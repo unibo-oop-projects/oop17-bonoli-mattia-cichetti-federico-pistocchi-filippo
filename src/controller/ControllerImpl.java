@@ -13,7 +13,7 @@ public class ControllerImpl implements Controller {
     private static final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
     private static final boolean MOD_DEFAULT = true;
 
-    private final  LeaderboardManager lm;
+    private final LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
     private int fps = FPS_DEFAULT;
@@ -79,6 +79,14 @@ public class ControllerImpl implements Controller {
      */
     public void setModSpawing(final boolean spawn) {
         this.modSpawn = spawn;
+    }
+
+    /**
+     * Getter for the GameLoop.
+     * @return gameLoop
+     */
+    public GameLoop getGameLoop() {
+        return this.gameLoop;
     }
 
 }

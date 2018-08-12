@@ -27,8 +27,7 @@ public abstract class AbstractGameScene extends AbstractScene {
     /**
      * scene initialization with arguments.
      * @param lanes The list of lanes to draw.
-     * @param dens The list of positions of dens on the last lane.
      */
-    public abstract void initialize(List<LaneType> lanes, List<Double> dens);
+    public abstract void initialize(List<LaneType> lanes);
 
 }

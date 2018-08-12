@@ -6,6 +6,7 @@ import javafx.stage.Screen;
 import javafx.stage.Stage;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
+import utilities.Pair;
 import view.game.GameScene;
 import view.game.ViewableEntity;
 import view.menu.EndMenu;
@@ -44,6 +45,7 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Stage s) {
         mainStage = s;
+        mainStage.setTitle("non ho voglia di cpire dove devono stare le lane per farle simmetriche");
         scenes = new HashMap<>();
         scenes.put(GameScreen.GAME, new GameScene(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.MAINMENU, new MainMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
@@ -113,6 +115,14 @@ public class ViewImpl implements View {
     public void draw(final List<ViewableEntity> l) {
         final GameScene s = getGameScene();
         Platform.runLater(() -> s.drawEntities(l));
+    }
+
+    /**
+     * @param dens The list of dens positions and isFree fields.
+     */
+    public void drawDens(final List<Pair<Double, Boolean>> dens) {
+        final GameScene s = getGameScene();
+        Platform.runLater(() -> s.drawDens(dens));
     }
 
     /**

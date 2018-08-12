@@ -4,9 +4,13 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.stream.Collectors;
+import java.util.stream.DoubleStream;
+
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
+import utilities.Pair;
 import view.View;
 import view.ViewImpl.GameScreen;
 import view.game.ViewableEntity;
@@ -21,7 +25,7 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final int GAME_TIME = 10;
+    private static final int GAME_TIME = 40;
 
     private int fps;
     private View view;
@@ -97,6 +101,10 @@ public class GameLoop extends Thread {
                 }
                 //draw view
                 view.draw(entityToDraw);
+                //update dens
+                view.drawDens(DoubleStream.of(10.5, 36.5, 61.5, 78.5)
+                                    .mapToObj(d -> new Pair<>(d, true))
+                                    .collect(Collectors.toList()));
                 observers.forEach(o -> o.update(PLACEHOLDER));
 
                 long current = System.currentTimeMillis();

@@ -50,4 +50,10 @@ public interface Controller {
      */
     void setModSpawing(boolean spawn);
 
+    /**
+     * Getter for the GameLoop.
+     * @return gameLoop
+     */
+    GameLoop getGameLoop();
+
 }

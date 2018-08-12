@@ -194,7 +194,7 @@ public class GameScene extends AbstractGameScene {
      *          Second Pair contains lane number and texture location.
      */
     public void drawEntities(final Collection<ViewableEntity> toDraw) {
-        lanes.subList(0, lanes.size() - 1).forEach(l -> l.prepare());
+        lanes.subList(1, lanes.size()).forEach(l -> l.prepare());
         for (ViewableEntity p : toDraw) {
             final LaneView lane = lanes.get(p.getLaneNum());
             final String texture = Constants.TEXTURES.get(p.getType());
@@ -208,16 +208,13 @@ public class GameScene extends AbstractGameScene {
         }
     }
 
-    /********************************* UPDATE METHODS *************************************/
-
     /**
-     * This method draws dens on the last lane. It is called only from the initialization and
-     * whenever a frog occupies a new Lane.
+     * This method draws dens on the last lane. 
      * @param dens A collection of Pair<Double, Boolean> where the double represents the position
      * of the center of the den and the boolean represents its "isFree" field.
      */
-    public void updateDens(final Collection<Pair<Double, Boolean>> dens) {
-        final LaneView lane = lanes.get(lanes.size() - 1);
+    public void drawDens(final Collection<Pair<Double, Boolean>> dens) {
+        final LaneView lane = lanes.get(0);
         lane.prepare();
         for (Pair<Double, Boolean> p : dens) {
             final String loc = p.getY() ? BackgroundTexture.DEN_EMPTY.getUrl()
@@ -230,6 +227,8 @@ public class GameScene extends AbstractGameScene {
             }
         }
     }
+
+    /********************************* UPDATE METHODS *************************************/
 
     /**
      * Updates the score.
@@ -286,15 +285,16 @@ public class GameScene extends AbstractGameScene {
 
     /**/
     @Override
-    public void initialize(final List<LaneType> lanes, final List<Double> dens) {
+    public void initialize(final List<LaneType> lanes) {
         defaultInitialization();
 
         /******** INITIALIZING LANES ********/
-        for (int i = 0; i < lanes.size(); i++) {
-            switch (lanes.get(i)) {
+        addLane(BackgroundTexture.LANE_END, viewStack, 0);
+        for (int i = 1; i <= lanes.size(); i++) {
+            switch (lanes.get(lanes.size() - i)) {
                 case SAFE:
-                    if (i + 1 < lanes.size()) {
-                        if (lanes.get(i + 1).equals(LaneType.STREET)) {
+                    if (lanes.size() - i + 1 < lanes.size()) {
+                        if (lanes.get(lanes.size() - i + 1).equals(LaneType.STREET)) {
                             addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
                         } else {
                             addLane(BackgroundTexture.LANE_MID, viewStack, i);
@@ -310,10 +310,6 @@ public class GameScene extends AbstractGameScene {
                 default: break;
             }
         }
-        addLane(BackgroundTexture.LANE_END, viewStack, lanes.size());
-
-        /********** INITIALIZING DENS **********/
-        updateDens(dens.stream().map(d -> new Pair<>(d, true)).collect(Collectors.toList()));
     }
 
     private void defaultInitialization() {
