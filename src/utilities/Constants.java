@@ -41,4 +41,8 @@ public final class Constants {
      */
     public static final Map<GameObjectType, String> TEXTURES = new HashMap<>();
 
+    private Constants() {
+
+    }
+
 }

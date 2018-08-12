@@ -70,7 +70,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          * 
          */
-        FROG(10.0, ObstacleBaseType.FROG);
+        FROG(6.0, ObstacleBaseType.FROG);
 
         private final double width;
         private final ObstacleBaseType baseType;
