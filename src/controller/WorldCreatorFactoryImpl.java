@@ -33,7 +33,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
         riverObst.addAll(Arrays.asList(GameObjectType.BIG_LOG, GameObjectType.MEDIUM_LOG, GameObjectType.SMALL_LOG));
-        roadObst.addAll(Arrays.asList(GameObjectType.PURPLE_CAR, GameObjectType.RACE_CAR, GameObjectType.TRUCK, GameObjectType.WHITE_CAR));
+        roadObst.addAll(Arrays.asList(GameObjectType.PURPLE_CAR, GameObjectType.RACE_CAR, GameObjectType.TRUCK, GameObjectType.WHITE_CAR, GameObjectType.YELLOW_CAR));
     }
 
     /**
