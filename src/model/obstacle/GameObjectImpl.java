@@ -185,9 +185,6 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         if (Double.doubleToLongBits(center) != Double.doubleToLongBits(other.center)) {
             return false;
         }
-        if (obstacleType != other.obstacleType) {
-            return false;
-        }
-        return true;
+        return obstacleType == other.obstacleType;
     }
 }

@@ -64,10 +64,7 @@ public class DenImpl implements Den {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        DenImpl other = (DenImpl) obj;
-        if (Double.doubleToLongBits(center) != Double.doubleToLongBits(other.center)) {
-            return false;
-        }
-        return true;
+        final DenImpl other = (DenImpl) obj;
+        return Double.doubleToLongBits(center) == Double.doubleToLongBits(other.center);
     }
 }
