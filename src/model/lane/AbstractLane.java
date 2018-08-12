@@ -9,7 +9,7 @@ import model.mod.ModObstacle;
 import model.obstacle.GameObject;
 
 /**
- * This class is a template that can handle Mods.
+ * This class is a template that can handle Mods and lane types.
  * Only one mod per lane can be added.
  */
 public abstract class AbstractLane implements Lane {

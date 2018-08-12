@@ -16,7 +16,7 @@ public enum LaneType {
     STREET,
 
     /**
-     * A lane where logs are spawned.
+     * A lane where logs and turtle are spawned.
      */
     RIVER;
 
