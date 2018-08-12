@@ -58,7 +58,7 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.FROG, base + "frog/frog.png");
         Constants.TEXTURES.put(GameObjectType.PURPLE_CAR, base + "obstacles/car/car_purple.png");
         Constants.TEXTURES.put(GameObjectType.RACE_CAR, base + "obstacles/car/car_race.png");
-        Constants.TEXTURES.put(GameObjectType.TRUCK, base + "obstacles/car/truck.png");
+        Constants.TEXTURES.put(GameObjectType.TRUCK, base + "obstacles/car/amadori_truck.png");
         Constants.TEXTURES.put(GameObjectType.WHITE_CAR, base + "obstacles/car/car_white.png");
         Constants.TEXTURES.put(GameObjectType.YELLOW_CAR, base + "obstacles/car/car_yellow.png");
         Constants.TEXTURES.put(GameObjectType.BIG_LOG, base + "obstacles/log/log_l.png");
