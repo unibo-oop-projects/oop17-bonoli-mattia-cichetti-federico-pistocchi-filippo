@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import javafx.animation.Animation.Status;
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
@@ -155,5 +157,12 @@ public class GameLoop extends Thread {
      */
     public void registerObserver(final GameObserver o) {
         this.observers.add(o);
+    }
+    /**
+     * getter for current gameloop status.
+     * @return state of the gameloop
+     */
+    public boolean isRunning() {
+        return state.equals(State.RUNNING) ? true : false;
     }
 }

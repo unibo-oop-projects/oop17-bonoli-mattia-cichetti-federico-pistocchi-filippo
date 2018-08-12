@@ -1,6 +1,8 @@
 package controller;
 
 import java.util.List;
+
+import javafx.animation.Animation.Status;
 import utilities.Pair;
 import view.View;
 
@@ -38,7 +40,9 @@ public class ControllerImpl implements Controller {
      * stop the game.
      */
     public void stopGame() {
-        gameLoop.stopGameLoop();
+        if (gameLoop != null && gameLoop.isRunning()) {
+            gameLoop.stopGameLoop();
+        }
     }
     /**
      * pause the game.
