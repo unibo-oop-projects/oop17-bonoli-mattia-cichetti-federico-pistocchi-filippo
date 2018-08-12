@@ -221,7 +221,8 @@ public class GameScene extends AbstractGameScene {
                                         : BackgroundTexture.DEN_FILL.getUrl();
             try {
                 final Image img = getImage(loc);
-                lane.drawEntity(img, p.getX(), Constants.DEN_WIDTH, Direction.FACING_RIGHT.getAngle());
+                lane.drawEntity(img, p.getX() - (Constants.DEN_WIDTH / 2), Constants.DEN_WIDTH, 
+                                                            Direction.FACING_RIGHT.getAngle());
             } catch (FileNotFoundException e) {
                 printTextureError(loc);
             }

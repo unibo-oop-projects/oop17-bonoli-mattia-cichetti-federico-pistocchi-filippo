@@ -102,9 +102,9 @@ public class GameLoop extends Thread {
                 //draw view
                 view.draw(entityToDraw);
                 //update dens
-                view.drawDens(DoubleStream.of(10.5, 36.5, 61.5, 78.5)
-                                    .mapToObj(d -> new Pair<>(d, true))
-                                    .collect(Collectors.toList()));
+                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
+                                                                .collect(Collectors.toList()));
+                //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
 
                 long current = System.currentTimeMillis();
