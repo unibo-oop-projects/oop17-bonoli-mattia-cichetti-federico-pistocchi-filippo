@@ -53,6 +53,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
                 .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 3))
                 .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
                 .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 3))
+                .addEndLane()
                 .build();
     }
 
@@ -73,6 +74,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
                 .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
                 .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
                 .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addEndLane()
                 .build();
     }
     /**
@@ -92,6 +94,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
                 .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
                 .addRiverWithTurtle(getRandomSpeed(), this.getRandomInRange(2, 4))
                 .addRiver(getRandomSpeed(), riverObst.get(rand.nextInt(riverObst.size())), this.getRandomInRange(2, 4))
+                .addEndLane()
                 .build();
     }
 

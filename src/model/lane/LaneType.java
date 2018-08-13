@@ -18,6 +18,11 @@ public enum LaneType {
     /**
      * A lane where logs and turtle are spawned.
      */
-    RIVER;
+    RIVER,
+
+    /**
+     * The last lane.
+     */
+    END_LANE;
 
 }

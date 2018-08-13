@@ -7,6 +7,7 @@ import java.util.stream.Collectors;
 
 import model.den.Den;
 import model.den.DenImpl;
+import model.lane.EndLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
@@ -65,6 +66,18 @@ public final class WorldImpl implements World { //NOPMD
                 throw new UnsupportedOperationException();
             }
             this.lanes.add(new SafeLane());
+            return this;
+        }
+
+        /**
+         * Add a the end lane.
+         * @return the builder.
+         */
+        public Builder addEndLane() {
+            if (this.lanes.size() != Constants.WORLD_NUMBER_OF_LANE - 1) {
+                throw new IllegalArgumentException();
+            }
+            this.lanes.add(new EndLane());
             return this;
         }
 
