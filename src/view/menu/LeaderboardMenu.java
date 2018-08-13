@@ -2,6 +2,8 @@ package view.menu;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -48,6 +50,7 @@ public class LeaderboardMenu extends AbstractScene {
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         reset.setOnAction(e -> {
             view.getController().getLeaderboardManager().resetAllScore();
+            Platform.runLater(() -> this.initialize());
         });
     }
 
