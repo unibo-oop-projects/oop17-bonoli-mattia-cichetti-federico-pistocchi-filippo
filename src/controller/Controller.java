@@ -29,10 +29,10 @@ public interface Controller {
     void resumeGame();
 
     /**
-     * uses leaderboard manager object.
-     * @return list of the scores.
+     * get leaderboard manager object.
+     * @return leaderboard manager
      */
-    List<Pair<String, Integer>> getScoreList();
+    LeaderboardManager getLeaderboardManager();
     /**
      * set the difficult.
      * @param diff 

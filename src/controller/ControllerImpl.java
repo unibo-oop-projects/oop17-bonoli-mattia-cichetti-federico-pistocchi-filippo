@@ -58,8 +58,8 @@ public class ControllerImpl implements Controller {
      * retrieve the score.
      * @return score list
      */
-    public List<Pair<String, Integer>> getScoreList() {
-        return lm.getScoreList();
+    public LeaderboardManager getLeaderboardManager() {
+        return lm;
     }
     /**
      * set the difficult.
