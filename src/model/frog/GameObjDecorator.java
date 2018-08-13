@@ -17,14 +17,12 @@ public abstract class GameObjDecorator implements GameObject {
     * Wrapper for the GameObject, sets own fields while delegating common fields to the GameObject interface.
     * @param occupiedLane index of the lane the object is in, 0 being the top most one
     * @param speed speed at which the object will move once the updatePosition is called, used while the frog is on the logs
-    * @param center is the center of the object
     * @param gameObject is the gameObject to be decorated
     */
-    public GameObjDecorator(final int occupiedLane, final double speed, final double center, final GameObject gameObject) {
+    public GameObjDecorator(final int occupiedLane, final double speed, final GameObject gameObject) {
         this.gameObject = gameObject;
         this.speed = speed;
         this.occupiedLane = occupiedLane;
-        gameObject.setCenter(center);
     }
 
     /**
@@ -67,7 +65,7 @@ public abstract class GameObjDecorator implements GameObject {
     *@return the lane the object is in
     */
     public int getOccupiedLane() {
-        return occupiedLane;
+        return this.occupiedLane;
     }
 
     /**
@@ -81,7 +79,7 @@ public abstract class GameObjDecorator implements GameObject {
     *@return the speed the object will move every time updatePosition is called
     */
     public double getSpeed() {
-        return speed;
+        return this.speed;
     }
 
     /**

@@ -3,26 +3,36 @@
  */
 package model.frog;
 
+import model.lane.LaneType;
 import model.obstacle.GameObject;
-import model.world.*;
-import model.lane.*;
+import model.obstacle.ObstacleBaseType;
+import model.world.World;
 
+/**
+ * 
+ */
 public class Frog extends GameObjDecorator {
-    
-    private LaneType laneType;
+
     private World world;
+
     /**
-     * @param occupiedLane
-     * @param speed
-     * @param center
-     * @param gameObject
+     * @param world The world the frog is  in
+     * @param occupiedLane the lane the frog is in
+     * @param speed the speed the frog has
+     * @param gameObject the gameObjec use as a base to create the frog, the object MUST have FROG type
      */
-    public Frog(World world, int occupiedLane, double speed, double center, GameObject gameObject) {
-        super(occupiedLane, speed, center, gameObject);
+    public Frog(final World world, final int occupiedLane, final double speed, final GameObject gameObject) {
+        super(occupiedLane, speed, gameObject);
+        if (gameObject.getBaseType() != ObstacleBaseType.FROG) {
+            throw new IllegalArgumentException("Frog cannot be created with a type different from FROG");
+        }
         this.world = world;
     }
 
-    public void updateSpeed() {
+    /**
+     * Set the current speed of the frog according to the lane it is in.
+     */
+    public final void updateSpeed() {
         if (world.getLane().get(getOccupiedLane()).getLaneType() == LaneType.RIVER) {
             super.setSpeed(world.getLane().get(getOccupiedLane()).getSpeed());
         } else {
@@ -30,12 +40,20 @@ public class Frog extends GameObjDecorator {
         }
     }
 
-    public void moveTo(int lane, double center) {
+    /**
+     * Move to desired location.
+     * @param lane The lane the frog should be moved to 
+     * @param center The new center the frog should have
+     */
+    public final void moveTo(final int lane, final double center) {
         super.setOccupiedLane(lane);
         super.setCenter(center);
     }
-    
-    public boolean denReached() {
-        return (world.getLane().get(getOccupiedLane()).getLaneType() == LaneType.RIVER);
+
+    /**
+     * @return returns true if the lane the frog is in is a den lane
+     */
+    public final boolean denReached() {
+        return (world.getLane().size() <= super.getOccupiedLane());
     }
 }
