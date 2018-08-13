@@ -40,7 +40,7 @@ public class ControllerImpl implements Controller {
      * stop the game.
      */
     public void stopGame() {
-        if (gameLoop != null && gameLoop.isRunning()) {
+        if (gameLoop != null && gameLoop.isActive()) {
             gameLoop.stopGameLoop();
         }
     }
