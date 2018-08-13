@@ -15,5 +15,9 @@ public interface GameLogic {
      * get the user input.
      */
     void registerInput();
+    /**
+     * set the game to the next level if the current one is completed.
+     */
+    void advanceLevel();
 
 }
