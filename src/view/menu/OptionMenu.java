@@ -15,6 +15,8 @@ import view.ViewImpl;
  * layout of optionMenu.
  */
 public class OptionMenu extends AbstractScene {
+    
+    private boolean modState = true;
     /**
      * @param width of the scene
      * @param height of the scene
@@ -43,6 +45,7 @@ public class OptionMenu extends AbstractScene {
         pane.add(fpsOpt, 2, 2);
         pane.add(back, 0, 4);
         pane.add(save, 2, 4);
+        modOpt.setSelected(modState);
         pane.setHgap(50);
         pane.setVgap(20);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
@@ -53,6 +56,10 @@ public class OptionMenu extends AbstractScene {
             if (fpsOpt.getSelectionModel().getSelectedItem() != null) {
                 view.getController().setFPS(fpsOpt.getSelectionModel().getSelectedItem());
             }
+        });
+        modOpt.selectedProperty().addListener(e -> {
+            modState = !modState;
+            view.getController().setModSpawing(modState);
         });
 }
 
