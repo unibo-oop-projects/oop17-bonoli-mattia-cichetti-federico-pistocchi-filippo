@@ -102,6 +102,11 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         return newScore;
     }
 
+    @Override
+    public void setNewScore(int points) {
+        this.newScore = points;
+    }
+
     private void readDataFromFile() {
         try (DataInputStream d = new DataInputStream(new FileInputStream(FILE_PATH))) {
             while (d.available() > 0) {
