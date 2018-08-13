@@ -6,6 +6,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import model.lane.LaneWithObstacles;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
 import utilities.Direction;
 import utilities.Pair;
@@ -53,6 +54,7 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
+        final long MS_PER_FRAME = 1000 / fps;
         timerSec = GAME_TIME;
         modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
@@ -60,7 +62,7 @@ public class GameLoop extends Thread {
         while (!(state.equals(State.STOPPED))) {
             if (state.equals(State.PAUSED)) {
                 try {
-                    sleep(1000 / fps);
+                    sleep(MS_PER_FRAME);
                 } catch (InterruptedException e) { }
             } else {
                 long start = System.currentTimeMillis();
@@ -87,6 +89,7 @@ public class GameLoop extends Thread {
                                 Direction.FACING_LEFT));
                     });
                 }
+                entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 50, 12, Direction.FACING_UP));
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
                     timerSec--;
@@ -107,8 +110,8 @@ public class GameLoop extends Thread {
 
                 long current = System.currentTimeMillis();
                 try {
-                    if (current - start < 1000 / fps) {
-                        sleep((1000 / fps) - (current - start));
+                    if (current - start < MS_PER_FRAME) {
+                        sleep(MS_PER_FRAME - (current - start));
                     }
                 } catch (InterruptedException e) { }
             }
