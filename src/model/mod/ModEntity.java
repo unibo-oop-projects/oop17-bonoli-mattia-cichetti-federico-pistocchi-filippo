@@ -1,8 +1,8 @@
 package model.mod;
 
 import model.obstacle.GameObject;
+import model.obstacle.GameObjectBaseType;
 import model.obstacle.GameObjectImpl.GameObjectType;
-import model.obstacle.ObstacleBaseType;
 
 /**
  *
@@ -46,7 +46,7 @@ public class ModEntity implements ModObstacle {
 
     /**/
     @Override
-    public ObstacleBaseType getBaseType() {
+    public GameObjectBaseType getBaseType() {
         return base.getBaseType();
     }
 
