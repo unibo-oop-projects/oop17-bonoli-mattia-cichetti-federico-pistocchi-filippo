@@ -46,6 +46,9 @@ public class LeaderboardMenu extends AbstractScene {
         HBox.setMargin(back, new Insets(50));
         BorderPane.setAlignment(btnBox, Pos.BOTTOM_CENTER);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
+        reset.setOnAction(e -> {
+            view.getController().getLeaderboardManager().resetAllScore();
+        });
     }
 
     /**
