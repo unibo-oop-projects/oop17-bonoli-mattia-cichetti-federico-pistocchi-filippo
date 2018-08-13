@@ -3,7 +3,7 @@ package model.obstacle;
 /**
  *
  */
-public final class GameObjectImpl implements GameObject { // NOPMD
+public class GameObjectImpl implements GameObject { // NOPMD
 
     /* 
      * Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
