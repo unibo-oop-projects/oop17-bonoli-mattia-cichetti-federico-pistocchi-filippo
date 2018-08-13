@@ -21,6 +21,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
      * Max number of score to manage.
      */
     public static final int MAX_SCORE_NUMBER = 5;
+    private int newScore;
     /**
      * leaderboard file path.
      */
@@ -89,8 +90,16 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
      * @param s new score to check
      * @return true if could be added in list, false otherwise
      */
-    public boolean checkScore(final Pair<String, Integer> s) {
-        return s.getY() >= scoreList.get(scoreList.size() - 1).getY();
+    public boolean checkScore(final int s) {
+        if (s >= scoreList.get(scoreList.size() - 1).getY()) {
+            newScore = s;
+            return true;
+        }
+        return false;
+    }
+    @Override
+    public int getNewScore() {
+        return newScore;
     }
 
     private void readDataFromFile() {
@@ -102,4 +111,5 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         } catch (IOException e) {
         }
     }
+    
 }

@@ -34,5 +34,10 @@ public interface LeaderboardManager {
      * @param s new score to check
      * @return true if could be added in list, false otherwise
      */
-    boolean checkScore(Pair<String, Integer> s);
+    boolean checkScore(int s);
+    /**
+     * get the last score added after ended the game.
+     * @return last score.
+     */
+    int getNewScore();
 }
