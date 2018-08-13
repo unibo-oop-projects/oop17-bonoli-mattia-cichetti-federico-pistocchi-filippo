@@ -12,13 +12,13 @@ public class Move implements FrogCommand {
 
     public void execute(Frog frog, LinkedList<KeyCode> inputs) {
         if(!inputs.isEmpty()) {
-            if(inputs.getFirst() == KeyCode.W) {
+            if(inputs.removeFirst() == KeyCode.W) {
                 frog.moveTo(frog.getOccupiedLane()+1, frog.getCenter());
-            }else if(inputs.getFirst() == KeyCode.A) {
+            }else if(inputs.removeFirst() == KeyCode.A) {
                 frog.moveTo(frog.getOccupiedLane(), frog.getCenter()-LATERAL_MOVEMENT_VALUE);//Check direction
-            }else if(inputs.getFirst() == KeyCode.S) {
+            }else if(inputs.removeFirst() == KeyCode.S) {
                 frog.moveTo(frog.getOccupiedLane()-1, frog.getCenter());
-            }else if(inputs.getFirst() == KeyCode.D) {
+            }else if(inputs.removeFirst() == KeyCode.D) {
                 frog.moveTo(frog.getOccupiedLane(), frog.getCenter()+LATERAL_MOVEMENT_VALUE);
             }
         }
