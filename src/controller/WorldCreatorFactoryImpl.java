@@ -14,10 +14,9 @@ import model.world.WorldImpl;
  */
 public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
-    private static final int LEFT_SPEED = -10;
-    private static final int RIGHT_SPEED = 10;
     private static final int MIN_SPEED = 5;
-
+    private static final int MAX_SPEED = 15;
+    
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
@@ -111,7 +110,6 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
      * @return random double
      */
     private double getRandomSpeed() {
-        double speed = (rand.nextInt(Math.abs(LEFT_SPEED) + RIGHT_SPEED + 1) - RIGHT_SPEED);
-        return (speed == 0 ? speed + MIN_SPEED * (rand.nextBoolean() ? -1 : 1) : speed) * (1d / fps);
+        return ((MIN_SPEED + rand.nextInt(MAX_SPEED - MIN_SPEED + 1)) * (rand.nextBoolean() ? -1 : 1)) * (1d / fps);
     }
 }
