@@ -54,7 +54,7 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
-        
+
         timerSec = GAME_TIME;
         modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
@@ -63,7 +63,6 @@ public class GameLoop extends Thread {
         while (!(state.equals(State.STOPPED))) {
             if (!state.equals(State.PAUSED)) {
                 //game is active
-                
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
@@ -78,7 +77,6 @@ public class GameLoop extends Thread {
                         this.stopGameLoop();
                     }
                 }
-                
                 //drawing
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
@@ -103,7 +101,8 @@ public class GameLoop extends Thread {
 
                 //draw view
                 view.draw(entityToDraw);
-                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true)).collect(Collectors.toList()));
+                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
+                                                                .collect(Collectors.toList()));
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
                 try {

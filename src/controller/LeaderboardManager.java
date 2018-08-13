@@ -40,6 +40,6 @@ public interface LeaderboardManager {
      * @return last score.
      */
     int getNewScore();
-    
+
     void setNewScore(int points);
 }

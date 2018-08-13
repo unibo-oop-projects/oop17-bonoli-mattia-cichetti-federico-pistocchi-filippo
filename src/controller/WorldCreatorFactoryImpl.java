@@ -16,7 +16,7 @@ public class WorldCreatorFactoryImpl implements WorldCreatorFactory {
 
     private static final int MIN_SPEED = 5;
     private static final int MAX_SPEED = 15;
-    
+
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
