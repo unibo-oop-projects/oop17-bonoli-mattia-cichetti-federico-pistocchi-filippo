@@ -54,22 +54,32 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
-        final long MS_PER_FRAME = 1000 / fps;
+        
         timerSec = GAME_TIME;
         modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
+
         while (!(state.equals(State.STOPPED))) {
-            if (state.equals(State.PAUSED)) {
-                try {
-                    sleep(MS_PER_FRAME);
-                } catch (InterruptedException e) { }
-            } else {
-                long start = System.currentTimeMillis();
+            if (!state.equals(State.PAUSED)) {
+                //game is active
+                
                 //input handling
                 //update model
                 world.getLane().forEach(l -> l.update());
                 counter++;
+                if (counter == fps) {
+                    System.out.println("Time left: " + timerSec);
+                    timerSec--;
+                    view.updateTimer((double) timerSec / GAME_TIME);
+                    counter = 0;
+                    if (timerSec == 0) {
+                        view.changeScene(GameScreen.ENDMENU);
+                        this.stopGameLoop();
+                    }
+                }
+                
+                //drawing
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
                     final int lane = l;
@@ -90,29 +100,19 @@ public class GameLoop extends Thread {
                     });
                 }
                 entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 50, 12, Direction.FACING_UP));
-                if (counter == fps) {
-                    System.out.println("Time left: " + timerSec);
-                    timerSec--;
-                    view.updateTimer((double) timerSec / GAME_TIME);
-                    counter = 0;
-                    if (timerSec == 0) {
-                        view.changeScene(GameScreen.ENDMENU);
-                        this.stopGameLoop();
-                    }
-                }
+
                 //draw view
                 view.draw(entityToDraw);
-                //update dens
-                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
-                                                                .collect(Collectors.toList()));
-                //update observers
+                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true)).collect(Collectors.toList()));
                 observers.forEach(o -> o.update(PLACEHOLDER));
-
-                long current = System.currentTimeMillis();
+                //keeping up
                 try {
-                    if (current - start < MS_PER_FRAME) {
-                        sleep(MS_PER_FRAME - (current - start));
-                    }
+                   sleep(10);
+                } catch (InterruptedException e) { }
+            } else {
+                //game is paused
+                try {
+                    sleep(1);
                 } catch (InterruptedException e) { }
             }
         }

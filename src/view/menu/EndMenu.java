@@ -70,9 +70,9 @@ public class EndMenu extends AbstractScene {
         points = view.getController().getLeaderboardManager().getNewScore();
         pointsLabel.setText(String.valueOf(points));
         if (view.getController().getLeaderboardManager().checkScore(points)) {
-            inputBox.setDisable(false);
+            inputBox.setVisible(true);
         } else {
-            inputBox.setDisable(true);
+            inputBox.setVisible(false);
         }
     }
 
