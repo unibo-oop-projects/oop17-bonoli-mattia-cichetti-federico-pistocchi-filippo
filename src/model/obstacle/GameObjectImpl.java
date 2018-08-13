@@ -70,7 +70,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          * 
          */
-        FROG(10.0, ObstacleBaseType.FROG);
+        FROG(6.0, ObstacleBaseType.FROG);
 
         private final double width;
         private final ObstacleBaseType baseType;
@@ -181,13 +181,10 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         if (getClass() != obj.getClass()) {
             return false;
         }
-        GameObjectImpl other = (GameObjectImpl) obj;
+        final GameObjectImpl other = (GameObjectImpl) obj;
         if (Double.doubleToLongBits(center) != Double.doubleToLongBits(other.center)) {
             return false;
         }
-        if (obstacleType != other.obstacleType) {
-            return false;
-        }
-        return true;
+        return obstacleType == other.obstacleType;
     }
 }

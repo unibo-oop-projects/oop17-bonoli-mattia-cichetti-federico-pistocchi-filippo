@@ -4,6 +4,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 import model.obstacle.GameObject;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 
 /**
@@ -12,6 +13,7 @@ import utilities.Constants;
  */
 public class LaneWithObstacles extends AbstractLane {
 
+    private static final String EXCEPTION_MESSAGE = "LanwWithObstacle can't be safe lane";
     private final List<GameObject> obstacleSet;
     private double speed;
 
@@ -24,7 +26,7 @@ public class LaneWithObstacles extends AbstractLane {
     public LaneWithObstacles(final List<GameObject> obstacleSet, final double speed, final LaneType type) {
         super(type);
         if (type == LaneType.SAFE) {
-            throw new IllegalArgumentException();
+            throw new IllegalArgumentException(EXCEPTION_MESSAGE);
         }
         this.obstacleSet = obstacleSet;
         this.speed = speed;
@@ -36,13 +38,7 @@ public class LaneWithObstacles extends AbstractLane {
     @Override
     public void update() {
         this.obstacleSet.forEach(o -> {
-            if (o.getCenter() >= (Constants.WORLD_RIGHT_LIMIT + o.getWidth() / 2) && speed > 0) {
-                o.setCenter(Constants.WORLD_LEFT_LIMIT - o.getWidth() / 2);
-            } else if (o.getCenter() <= (Constants.WORLD_LEFT_LIMIT - o.getWidth() / 2) && speed < 0) {
-                o.setCenter(Constants.WORLD_RIGHT_LIMIT + o.getWidth() / 2);
-            } else {
-                o.setCenter(o.getCenter() + this.speed);
-            }
+            o.setCenter(this.calculateUpdatePosition(o.getGameObjectType(), o.getCenter()));
         });
     }
 
@@ -68,5 +64,15 @@ public class LaneWithObstacles extends AbstractLane {
     @Override
     public void setSpeed(final double speed) {
         this.speed = speed;
+    }
+
+    private double calculateUpdatePosition(final GameObjectType obstacleType, final double center) {
+        if (center >= (Constants.WORLD_RIGHT_LIMIT + obstacleType.getWidth() / 2) && this.speed > 0) {
+            return Constants.WORLD_LEFT_LIMIT - obstacleType.getWidth() / 2;
+        } else if (center <= (Constants.WORLD_LEFT_LIMIT - obstacleType.getWidth() / 2) && this.speed < 0) {
+            return Constants.WORLD_RIGHT_LIMIT + obstacleType.getWidth() / 2;
+        } else {
+           return center + this.speed;
+        }
     }
 }

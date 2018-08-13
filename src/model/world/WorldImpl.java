@@ -29,7 +29,7 @@ public final class WorldImpl implements World { //NOPMD
      * This is not correct because there's a public constructor so class can be instantiated.
      */
 
-    private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
+    private static final List<Double> DEN_CENTERS = new LinkedList<>(Arrays.asList(10.0, 30.0, 50.0, 70.0, 90.0));
     private static final int FIRST_RIVER_LANE = 8;
     private static final int LAST_STREET_LANE = 6;
 
@@ -54,6 +54,7 @@ public final class WorldImpl implements World { //NOPMD
     public static class Builder {
 
         private final List<Lane> lanes = new LinkedList<>();
+        private CentersIterator obstacleStrategy;
 
         /**
          * Add a lane without obstacles in the world.
@@ -137,7 +138,7 @@ public final class WorldImpl implements World { //NOPMD
          * @return the obstacle set.
          */
         private List<GameObject> createObstacleSet(final GameObjectType obstacleType, final int numObstacle) {
-            final CentersIterator obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
+            this.obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
             final List<GameObject> l = new LinkedList<>();
             for (int i = 0; i < numObstacle && obstacleStrategy.hasNext(); i++) {
                 l.add(obstacleType.create(obstacleStrategy.next()));
@@ -146,7 +147,7 @@ public final class WorldImpl implements World { //NOPMD
         }
 
         private List<GameObject> createTurtleSet(final int groupBy) {
-            final CentersIterator obstacleStrategy = new TurtlePositionStrategy(groupBy);
+            this.obstacleStrategy = new TurtlePositionStrategy(groupBy);
             final List<GameObject> l = new LinkedList<>();
             while (obstacleStrategy.hasNext()) {
                 l.add(GameObjectType.TURTLE.create(obstacleStrategy.next()));

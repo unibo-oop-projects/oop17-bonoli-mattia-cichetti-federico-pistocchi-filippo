@@ -1,5 +1,8 @@
 package view.menu;
 
+import java.util.stream.Collectors;
+import java.util.stream.DoubleStream;
+
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -8,6 +11,7 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
+import utilities.Pair;
 import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
@@ -52,7 +56,9 @@ public class MainMenu extends AbstractScene {
             view.changeScene(ViewImpl.GameScreen.GAME);
             //to be implemented
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
-            s.initialize();
+            Platform.runLater(() -> s.initialize(v.getController().getGameLoop().getWorld().getLane().stream()
+                                        .map(l -> l.getLaneType())
+                                        .collect(Collectors.toList())));
             view.getController().startGame();
         });
         credits.setOnAction(e -> {

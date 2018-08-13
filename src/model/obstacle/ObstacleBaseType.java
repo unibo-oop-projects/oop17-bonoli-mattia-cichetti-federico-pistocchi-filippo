@@ -13,7 +13,7 @@ public enum ObstacleBaseType {
     LOG,
 
     /**
-     * vehicles moves in the street.
+     * Vehicles moves in the street.
      */
     VEHICLE,
 
@@ -28,13 +28,8 @@ public enum ObstacleBaseType {
     MOD,
 
     /**
-     * 
+     * The frog.
      */
-    FROG,
-
-    /**
-     * 
-     */
-    DEN;
+    FROG;
 
 }
