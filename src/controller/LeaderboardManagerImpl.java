@@ -25,7 +25,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
     /**
      * leaderboard file path.
      */
-    public static final String FILE_PATH = "leaderboard.dat";
+    public static final String FILE_PATH = System.getProperty("user.dir") + System.getProperty("file.separator") + "leaderboard.dat";
 
     private List<Pair<String, Integer>> scoreList;
     private boolean isModified;
