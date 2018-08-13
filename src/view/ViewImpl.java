@@ -33,7 +33,7 @@ public class ViewImpl implements View {
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
-    private static final double MINIMUM_MULTIPLIER = 1.2;
+    private static final double MINIMUM_MULTIPLIER = 1.0;
 
     private final Stage mainStage;
     private AbstractScene currentScene;
@@ -45,7 +45,6 @@ public class ViewImpl implements View {
      */
     public ViewImpl(final Stage s) {
         mainStage = s;
-        mainStage.setTitle("non ho voglia di cpire dove devono stare le lane per farle simmetriche");
         scenes = new HashMap<>();
         scenes.put(GameScreen.GAME, new GameScene(this.getExecutionWidth(), this.getExecutionHeight(), this));
         scenes.put(GameScreen.MAINMENU, new MainMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
@@ -73,6 +72,7 @@ public class ViewImpl implements View {
     public void startMenu() {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
+        mainStage.setTitle("JavaFX - Frogger");
         //mainStage.initStyle(StageStyle.UNDECORATED);
         mainStage.setOnCloseRequest(e -> {
             controller.stopGame();
