@@ -8,6 +8,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
+import utilities.Pair;
 import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
@@ -15,6 +16,11 @@ import view.ViewImpl;
  * end menu.
  */
 public class EndMenu extends AbstractScene {
+    
+    private int points;
+    private final View view;
+    final Label pointsLabel;
+    final HBox inputBox;
 
     /**
      * @param width of the scene
@@ -23,18 +29,18 @@ public class EndMenu extends AbstractScene {
      */
     public EndMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
-        final View view = v;
+        view = v;
         final BorderPane pane = (BorderPane) getRoot();
-        final Label points = new Label();
+        pointsLabel = new Label();
         final Label infoLogo = new Label("GAME OVER");
         final TextField username = new TextField();
         final Button save = new Button("SAVE");
         final Button leaderboardMenu = new Button("LEADERBOARD");
         final Button mainMenu = new Button("MENU");
         final Button exit = new Button("EXIT");
-        final HBox inputBox = new HBox(username, save);
+        inputBox = new HBox(username, save);
         final HBox bottomBox = new HBox(leaderboardMenu, mainMenu);
-        final VBox topBox = new VBox(infoLogo, points);
+        final VBox topBox = new VBox(infoLogo, pointsLabel);
         //todo: set label point label with value from controller
         pane.setTop(topBox);
         topBox.setAlignment(Pos.CENTER);
@@ -47,12 +53,27 @@ public class EndMenu extends AbstractScene {
         bottomBox.setSpacing(50);
         leaderboardMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         mainMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
-        save.setOnAction(e -> { });
+        save.setOnAction(e -> {
+            if (username.getText().isEmpty()) {
+                //add notification
+                System.out.println("not value");
+            } else {
+                view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
+            }
+        });
         //add new leaerboard entry, if username is empty show alert
         exit.setOnAction(e -> Platform.exit());
     }
 
     @Override
-    public void initialize() { }
+    public void initialize() { 
+        points = view.getController().getLeaderboardManager().getNewScore();
+        pointsLabel.setText(String.valueOf(points));
+        if (view.getController().getLeaderboardManager().checkScore(points)) {
+            inputBox.setDisable(false);
+        } else {
+            inputBox.setDisable(true);
+        }
+    }
 
 }
