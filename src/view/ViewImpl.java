@@ -75,6 +75,7 @@ public class ViewImpl implements View {
         mainStage.setTitle("JavaFX - Frogger");
         //mainStage.initStyle(StageStyle.UNDECORATED);
         mainStage.setOnCloseRequest(e -> {
+            controller.getLeaderboardManager().updateFile();
             controller.stopGame();
             Platform.exit();
         });
