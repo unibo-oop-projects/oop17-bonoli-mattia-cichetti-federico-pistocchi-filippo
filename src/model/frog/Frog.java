@@ -34,4 +34,8 @@ public class Frog extends GameObjDecorator {
         super.setOccupiedLane(lane);
         super.setCenter(center);
     }
+    
+    public boolean denReached() {
+        return (world.getLane().get(getOccupiedLane()).getLaneType() == LaneType.RIVER);
+    }
 }
