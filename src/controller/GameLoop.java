@@ -70,7 +70,7 @@ public class GameLoop extends Thread {
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
                     timerSec--;
-                    view.updateTimer((double) timerSec / GAME_TIME);
+                   
                     counter = 0;
                     if (timerSec == 0) {
                         view.changeScene(GameScreen.ENDMENU);
@@ -108,6 +108,7 @@ public class GameLoop extends Thread {
                 //draw view
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
+                view.updateTimer((double) timerSec / GAME_TIME);
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
                 try {
