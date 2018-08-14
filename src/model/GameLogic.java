@@ -1,4 +1,7 @@
 package model;
+
+import controller.GameDifficult;
+
 /**
  * public interface for game logic class.
  */
@@ -19,5 +22,10 @@ public interface GameLogic {
      * set the game to the next level if the current one is completed.
      */
     void advanceLevel();
+    /**
+     * set difficult for world building.
+     * @param d difficult
+     */
+    void setDifficult(GameDifficult d);
 
 }
