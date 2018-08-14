@@ -51,6 +51,7 @@ public class EndMenu extends AbstractScene {
         pane.setBottom(bottomBox);
         bottomBox.setAlignment(Pos.CENTER);
         bottomBox.setSpacing(50);
+        bottomBox.setVisible(false);
         leaderboardMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         mainMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> {
@@ -58,6 +59,7 @@ public class EndMenu extends AbstractScene {
                 //add notification
                 System.out.println("not value");
             } else {
+                bottomBox.setVisible(true);
                 view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
             }
         });
