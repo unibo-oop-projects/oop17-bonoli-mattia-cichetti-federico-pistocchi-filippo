@@ -41,8 +41,15 @@ public final class WorldImpl implements World { //NOPMD
         this.lanes = Collections.unmodifiableList(lanes);
     }
 
+
     /**
      * This is a pattern builder for the class world.
+     * The correct way to build world is:
+     * 1 safe lane
+     * 5 street
+     * 1 safe lane
+     * 5 river
+     * 1 end lane.
      */
     public static class Builder {
 

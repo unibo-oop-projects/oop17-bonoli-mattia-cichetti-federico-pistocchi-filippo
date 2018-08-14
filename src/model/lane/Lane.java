@@ -10,7 +10,7 @@ import model.obstacle.GameObject;
  * Lane interface represents the concept of a lane in the game world.
  * A lane can have obstacles that move at a given speed and mods which do not move but
  * can change parameters of the game itself.
- * There are also different lane types (street lanes or river lanes for example).
+ * There are also different lane types (street lanes, river lanes, safe lane and end lane).
  */
 public interface Lane {
 

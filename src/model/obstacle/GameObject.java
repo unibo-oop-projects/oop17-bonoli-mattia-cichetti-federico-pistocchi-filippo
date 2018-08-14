@@ -3,7 +3,7 @@ package model.obstacle;
 import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
- * This interface represents an entity moving in a lanes.
+ * This interface represents an object in a lanes.
  */
 public interface GameObject {
 

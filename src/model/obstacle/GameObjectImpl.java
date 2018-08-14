@@ -13,7 +13,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
     /**
      * GameObjectType represents what the object is.
      * The first parameter is the width of the obstacle.
-     * The second parameter is the BaseType of the GameObject
+     * The second parameter is the BaseType of the GameObject.
     */
     public enum GameObjectType {
 
@@ -81,6 +81,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
          * 
          */
         EMPTY_DEN(8.0, ObstacleBaseType.DEN);
+
 
         private final double width;
         private final ObstacleBaseType baseType;

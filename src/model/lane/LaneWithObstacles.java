@@ -13,19 +13,18 @@ import utilities.Constants;
  */
 public class LaneWithObstacles extends AbstractLane {
 
-    private static final String EXCEPTION_MESSAGE = "LanwWithObstacle can't be safe lane";
+    private static final String EXCEPTION_MESSAGE = "LanwWithObstacle can't be safe lane or end lane";
     private final List<GameObject> obstacleSet;
     private double speed;
 
     /**
-     * Constructor.
      * @param obstacleSet lane will have.
      * @param speed lane will have.
      * @param type of lane.
      */
     public LaneWithObstacles(final List<GameObject> obstacleSet, final double speed, final LaneType type) {
         super(type);
-        if (type == LaneType.SAFE) {
+        if (type == LaneType.SAFE || type == LaneType.END_LANE) {
             throw new IllegalArgumentException(EXCEPTION_MESSAGE);
         }
         this.obstacleSet = obstacleSet;
@@ -43,7 +42,8 @@ public class LaneWithObstacles extends AbstractLane {
     }
 
     /**
-     * @return Defensive copy of obstacles set.
+     * This method return a defensive copy of obstacles in lane.
+     * @return obstacles in the lane.
      */
     @Override
     public List<GameObject> getObstacle() {
