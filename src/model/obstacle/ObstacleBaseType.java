@@ -30,6 +30,11 @@ public enum ObstacleBaseType {
     /**
      * The frog.
      */
-    FROG;
+    FROG,
+
+    /**
+     * A den.
+     */
+    DEN;
 
 }

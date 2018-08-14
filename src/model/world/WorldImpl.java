@@ -1,12 +1,10 @@
 package model.world;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import model.den.Den;
-import model.den.DenImpl;
+import model.lane.EndLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
@@ -29,12 +27,10 @@ public final class WorldImpl implements World { //NOPMD
      * This is not correct because there's a public constructor so class can be instantiated.
      */
 
-    private static final List<Double> DEN_CENTERS = new LinkedList<>(Arrays.asList(10.0, 30.0, 50.0, 70.0, 90.0));
     private static final int FIRST_RIVER_LANE = 8;
     private static final int LAST_STREET_LANE = 6;
 
     private final List<Lane> lanes;
-    private final List<Den> dens;
 
     /**
      * 
@@ -42,10 +38,7 @@ public final class WorldImpl implements World { //NOPMD
      * @param obstacleReferences are the turtles that can go down.
      */
     private WorldImpl(final List<Lane> lanes) {
-        this.lanes = lanes;
-        this.dens = WorldImpl.DEN_CENTERS.stream()
-                                         .map(p -> new DenImpl(p))
-                                         .collect(Collectors.toList());
+        this.lanes = Collections.unmodifiableList(lanes);
     }
 
     /**
@@ -65,6 +58,18 @@ public final class WorldImpl implements World { //NOPMD
                 throw new UnsupportedOperationException();
             }
             this.lanes.add(new SafeLane());
+            return this;
+        }
+
+        /**
+         * Add a lane the last lane.
+         * @return the builder.
+         */
+        public Builder addEndLane() {
+            if (this.lanes.size() != Constants.WORLD_NUMBER_OF_LANE - 1) {
+                throw new UnsupportedOperationException();
+            }
+            this.lanes.add(new EndLane());
             return this;
         }
 
@@ -169,8 +174,8 @@ public final class WorldImpl implements World { //NOPMD
      * 
      */
     @Override
-    public List<Den> getDen() {
-        return this.dens;
+    public List<GameObject> getDen() {
+        return this.lanes.get(Constants.WORLD_NUMBER_OF_LANE - 1).getObstacle();
     }
 
 }

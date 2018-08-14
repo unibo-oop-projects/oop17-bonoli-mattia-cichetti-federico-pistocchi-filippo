@@ -24,7 +24,7 @@ public final class Constants {
     /**
      * The number of lanes in the world.
      */
-    public static final int WORLD_NUMBER_OF_LANE = 12;
+    public static final int WORLD_NUMBER_OF_LANE = 13;
 
     /**
      * This is the with of a den.
