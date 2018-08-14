@@ -1,5 +1,6 @@
-package controller;
+package model;
 
+import controller.GameDifficult;
 import model.world.World;
 
 /**

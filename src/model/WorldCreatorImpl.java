@@ -1,10 +1,11 @@
-package controller;
+package model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Random;
 
+import controller.GameDifficult;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.world.WorldImpl;
@@ -16,8 +17,8 @@ public class WorldCreatorImpl implements WorldCreator {
 
     private static final int MIN_SPEED = 5;
     private static final int MAX_SPEED = 15;
-    private static final int MIN_ROAD_OBST = 1;
-    private static final int MAX_ROAD_OBST = 4;
+    private static final int MIN_ROAD_OBST = 2;
+    private static final int MAX_ROAD_OBST = 5;
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
