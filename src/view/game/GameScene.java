@@ -198,43 +198,33 @@ public class GameScene extends AbstractGameScene {
     /**
      * This method receives a collection of all elements to draw and calls the drawEntites() method
      * in each lane with the correct parameters.
-     * @param toDraw collection of entities to be drawn.
-     *          First Pair contains width and center of entity.
-     *          Second Pair contains lane number and texture location.
+     * @param toDraw collection of ViewableEntities to be drawn.
      */
     public void drawEntities(final Collection<ViewableEntity> toDraw) {
         lanes.subList(1, lanes.size()).forEach(l -> l.prepare());
-        for (ViewableEntity p : toDraw) {
-            final LaneView lane = lanes.get(p.getLaneNum());
-            final String texture = Constants.TEXTURES.get(p.getType());
-            try {
-                final Image img = getImage(texture);
-                lane.drawEntity(img, p.getPosition() - (p.getType().getWidth() / 2), 
-                                                p.getType().getWidth(), p.getDir().getAngle());
-            } catch (FileNotFoundException e) {
-                printTextureError(texture);
-            }
-        }
+        toDraw.forEach(e -> draw(e));
     }
 
     /**
      * This method draws dens on the last lane. 
-     * @param dens A collection of Pair<Double, Boolean> where the double represents the position
-     * of the center of the den and the boolean represents its "isFree" field.
+     * @param dens A collection of dens. This method is separate from the normal drawEntities
+     * because it could be called only once every while in different implementations of
+     * the GameScene.
      */
-    public void drawDens(final Collection<Pair<Double, Boolean>> dens) {
-        final LaneView lane = lanes.get(0);
-        lane.prepare();
-        for (Pair<Double, Boolean> p : dens) {
-            final String loc = p.getY() ? BackgroundTexture.DEN_EMPTY.getUrl()
-                                        : BackgroundTexture.DEN_FILL.getUrl();
-            try {
-                final Image img = getImage(loc);
-                lane.drawEntity(img, p.getX() - (Constants.DEN_WIDTH / 2), Constants.DEN_WIDTH, 
-                                                            Direction.FACING_RIGHT.getAngle());
-            } catch (FileNotFoundException e) {
-                printTextureError(loc);
-            }
+    public void drawDens(final Collection<ViewableEntity> dens) {
+        lanes.get(0).prepare();
+        dens.forEach(d -> draw(d));
+    }
+
+    private void draw(final ViewableEntity entity) {
+        final LaneView lane = lanes.get(lanes.size() - 1 - entity.getLaneNum());
+        final String texture = Constants.TEXTURES.get(entity.getType());
+        try {
+            final Image img = getImage(texture);
+            lane.drawEntity(img, entity.getPosition() - (entity.getType().getWidth() / 2), 
+                    entity.getType().getWidth(), entity.getDir().getAngle());
+        } catch (FileNotFoundException e) {
+            printTextureError(texture);
         }
     }
 
@@ -299,9 +289,8 @@ public class GameScene extends AbstractGameScene {
         defaultInitialization();
 
         /******** INITIALIZING LANES ********/
-        addLane(BackgroundTexture.LANE_END, viewStack, 0);
-        for (int i = 1; i <= lanes.size(); i++) {
-            switch (lanes.get(lanes.size() - i)) {
+        for (int i = 0; i < lanes.size(); i++) {
+            switch (lanes.get(lanes.size() - i - 1)) {
                 case SAFE:
                     if (lanes.size() - i + 1 < lanes.size()) {
                         if (lanes.get(lanes.size() - i + 1).equals(LaneType.STREET)) {
@@ -316,6 +305,8 @@ public class GameScene extends AbstractGameScene {
                 case RIVER: addLane(BackgroundTexture.WATER, viewStack, i);
                     break;
                 case STREET: addLane(BackgroundTexture.STREET, viewStack, i);
+                    break;
+                case END_LANE: addLane(BackgroundTexture.LANE_END, viewStack, i);
                     break;
                 default: break;
             }
@@ -337,12 +328,6 @@ public class GameScene extends AbstractGameScene {
                 EntityVisualLoader.getVisualLoader().getResource(e.getValue());
             } catch (FileNotFoundException e1) {
                 printTextureError(e.getValue());
-            }
-            try {
-                EntityVisualLoader.getVisualLoader().getResource(BackgroundTexture.DEN_EMPTY.getUrl());
-                EntityVisualLoader.getVisualLoader().getResource(BackgroundTexture.DEN_FILL.getUrl());
-            } catch (FileNotFoundException e2) {
-                printTextureError("DEN");
             }
         });
     }

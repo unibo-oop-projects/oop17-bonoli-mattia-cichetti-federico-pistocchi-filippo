@@ -65,6 +65,8 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.SMALL_LOG, base + "obstacles/log/log_s.png");
         Constants.TEXTURES.put(GameObjectType.TURTLE, base + "turtle/turtle.png");
         Constants.TEXTURES.put(GameObjectType.MOD, base + "mod.png");
+        Constants.TEXTURES.put(GameObjectType.EMPTY_DEN, base + "textures/den.png");
+        Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
     }
     /**
      * start the view and showing main menu.
@@ -124,7 +126,7 @@ public class ViewImpl implements View {
     /**
      * @param dens The list of dens positions and isFree fields.
      */
-    public void drawDens(final List<Pair<Double, Boolean>> dens) {
+    public void drawDens(final List<ViewableEntity> dens) {
         final GameScene s = getGameScene();
         Platform.runLater(() -> s.drawDens(dens));
     }

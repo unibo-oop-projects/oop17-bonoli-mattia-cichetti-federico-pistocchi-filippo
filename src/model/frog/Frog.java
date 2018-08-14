@@ -16,7 +16,7 @@ public class Frog extends GameObjDecorator {
     private World world;
 
     /**
-     * @param world The world the frog is  in
+     * @param world The world the frog is in
      * @param occupiedLane the lane the frog is in
      * @param speed the speed the frog has
      * @param gameObject the gameObjec use as a base to create the frog, the object MUST have FROG type

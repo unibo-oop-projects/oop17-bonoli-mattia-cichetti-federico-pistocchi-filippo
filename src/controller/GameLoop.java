@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
+
 import model.lane.LaneWithObstacles;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
+import utilities.Constants;
 import utilities.Direction;
-import utilities.Pair;
 import view.View;
 import view.ViewImpl.GameScreen;
 import view.game.ViewableEntity;
@@ -79,12 +79,13 @@ public class GameLoop extends Thread {
                 }
                 //drawing
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
+                List<ViewableEntity> densToDraw = new ArrayList<>();
                 for (int l = 0; l < world.getLane().size(); l++) {
                     final int lane = l;
                     if (world.getLane().get(lane) instanceof LaneWithObstacles) {
                         world.getLane().get(lane).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter(), world.getLane().size() - lane,
+                                                o.getCenter(), lane,
                                                 world.getLane().get(lane)
                                                                 .getSpeed() > 0 
                                                                 ? Direction.FACING_RIGHT 
@@ -93,16 +94,20 @@ public class GameLoop extends Thread {
                     }
                     world.getLane().get(lane).getMods().forEach(m -> {
                         entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
-                                m.getCenter(), world.getLane().size() - lane, 
-                                Direction.FACING_LEFT));
+                                m.getCenter(), lane, 
+                                Direction.FACING_RIGHT));
                     });
                 }
-                entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 50, 12, Direction.FACING_UP));
+                world.getDen().forEach(d -> densToDraw.add(new ViewableEntity(
+                        d.getGameObjectType(), d.getCenter(), Constants.WORLD_NUMBER_OF_LANE - 1, 
+                                Direction.FACING_RIGHT)));
+                entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 
+                        (Constants.WORLD_RIGHT_LIMIT - Constants.WORLD_LEFT_LIMIT) / 2, 
+                        0, Direction.FACING_UP));
 
                 //draw view
                 view.draw(entityToDraw);
-                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
-                                                                .collect(Collectors.toList()));
+                view.drawDens(densToDraw);
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
                 try {

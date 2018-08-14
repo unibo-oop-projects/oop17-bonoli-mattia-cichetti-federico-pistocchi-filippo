@@ -27,11 +27,6 @@ public final class Constants {
     public static final int WORLD_NUMBER_OF_LANE = 13;
 
     /**
-     * This is the with of a den.
-     */
-    public static final double DEN_WIDTH = 8.0;
-
-    /**
      * This is an array containing all the available ModTypes.
      */
     public static final ModType[] MODARRAY = ModType.values();

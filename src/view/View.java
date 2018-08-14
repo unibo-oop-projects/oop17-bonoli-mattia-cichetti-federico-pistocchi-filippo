@@ -42,7 +42,7 @@ public interface View {
      * draw method to render dens.
      * @param dens list of den positions and whether they are free or not (isFree)
      */
-    void drawDens(List<Pair<Double, Boolean>> dens);
+    void drawDens(List<ViewableEntity> dens);
 
     /**
      * @param newRemainingTime percent of time left.

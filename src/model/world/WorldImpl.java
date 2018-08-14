@@ -11,10 +11,10 @@ import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
 import model.obstacle.CentersIterator;
 import model.obstacle.GameObject;
-import model.obstacle.GameObjectImpl.GameObjectType;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.ObstaclePostionStrategy;
 import model.obstacle.TurtlePositionStrategy;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 
 /**

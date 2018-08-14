@@ -11,8 +11,8 @@ import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.mod.ModType;
-import model.world.World;
 import model.obstacle.GameObjectImpl.GameObjectType;
+import model.world.World;
 
 /**
  * The default implementation for the ModManager.
@@ -87,7 +87,7 @@ public class ModManagerImpl implements ModManager {
             final ModType chosenType = Constants.MODARRAY[chosenTypeIndex];
             //System.out.println(chosenType.toString());
             if (spawnChance >= (1 - chosenType.getChance())) {
-                final int chosenLane = rand.nextInt(w.getLane().size());
+                final int chosenLane = rand.nextInt(w.getLane().size() - 1);
                 final double center = rand.nextDouble() 
                         * (Constants.WORLD_RIGHT_LIMIT - (GameObjectType.MOD.getWidth() / 2));
                 try {
