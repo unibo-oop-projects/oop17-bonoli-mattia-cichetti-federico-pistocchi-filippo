@@ -59,18 +59,18 @@ public class GameLoop extends Thread {
         modManager = new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
-
+        long timePerFrame = 1000 / fps;
         while (!(state.equals(State.STOPPED))) {
             if (!state.equals(State.PAUSED)) {
                 //game is active
                 //input handling
                 //update model
+                long start = System.currentTimeMillis();
                 world.getLane().forEach(l -> l.update());
                 counter++;
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
                     timerSec--;
-                   
                     counter = 0;
                     if (timerSec == 0) {
                         view.changeScene(GameScreen.ENDMENU);
@@ -111,8 +111,11 @@ public class GameLoop extends Thread {
                 view.updateTimer((double) timerSec / GAME_TIME);
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
+                long current = System.currentTimeMillis();
                 try {
-                   sleep(10);
+                    if (current - start < timePerFrame) {
+                        sleep(timePerFrame - (current - start));
+                    }
                 } catch (InterruptedException e) { }
             } else {
                 //game is paused
