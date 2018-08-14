@@ -356,11 +356,11 @@ public class GameScene extends AbstractGameScene {
      */
     private void addLane(final BackgroundTexture t, final GridPane p, final int index) {
         try {
-            LaneView l = new LaneView(getImageView(getImage(t.getUrl())),
+            LaneView l = new LaneViewImpl(getImageView(getImage(t.getUrl())),
                                         p.heightProperty().divide(LANE_NUM),
                                         p.widthProperty());
             lanes.add(l);
-            p.addRow(index, l);
+            p.addRow(index, (LaneViewImpl) l);
         } catch (FileNotFoundException e) {
             System.err.print(LOADING_ERROR + t.getUrl());
         }
