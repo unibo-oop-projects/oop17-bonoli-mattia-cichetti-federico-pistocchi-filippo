@@ -10,13 +10,12 @@ import model.world.World;
  *
  */
 public class GameLogicImpl implements GameLogic {
+
     private World world;
     private Frog frog;
     private ScoreManager score;
     private GameDifficult diff;
-    private WorldCreator worldCreator;
-    private int timer;
- 
+    private WorldCreator worldCreator; 
     /**
      * 
      */
@@ -28,14 +27,12 @@ public class GameLogicImpl implements GameLogic {
     public void initializeGame(final int fps) {
         world = worldCreator.createWorld();
         frog = new Frog(world, 12, 1.0, GameObjectType.FROG.create(0.0));
-        timer = 40;
         worldCreator.setFPS(fps);
     }
 
     @Override
     public void update() {
         world.getLane().forEach(l -> l.update());
-        timer--;
     }
 
     @Override
