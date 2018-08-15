@@ -25,12 +25,11 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final int GAME_TIME = 40;
+    private static final int GAME_TIME = 5;
 
     private int fps;
     private View view;
     private volatile State state;
-    private World world;
     private GameLogic game;
     private GameDifficult diff;
     private Set<GameObserver> observers;
@@ -70,24 +69,23 @@ public class GameLoop extends Thread {
                 long start = System.currentTimeMillis();
                 //input handling
                 //update model
-                world.getLane().forEach(l -> l.update());
-                counter++;
+                game.update();
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
-                for (int l = 0; l < world.getLane().size(); l++) {
+                for (int l = 0; l < game.getWorld().getLane().size(); l++) {
                     final int lane = l;
-                    if (world.getLane().get(lane) instanceof LaneWithObstacles) {
-                        world.getLane().get(lane).getObstacle().forEach(o -> {
+                    if (game.getWorld().getLane().get(lane) instanceof LaneWithObstacles) {
+                        game.getWorld().getLane().get(lane).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter(), world.getLane().size() - lane,
-                                                world.getLane().get(lane)
+                                                o.getCenter(), game.getWorld().getLane().size() - lane,
+                                                game.getWorld().getLane().get(lane)
                                                                 .getSpeed() > 0 
                                                                 ? Direction.FACING_RIGHT 
                                                                 : Direction.FACING_LEFT));
                         });
                     }
-                    world.getLane().get(lane).getMods().forEach(m -> {
+                    game.getWorld().getLane().get(lane).getMods().forEach(m -> {
                         entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
-                                m.getCenter(), world.getLane().size() - lane, 
+                                m.getCenter(), game.getWorld().getLane().size() - lane, 
                                 Direction.FACING_LEFT));
                     });
                 }
@@ -104,7 +102,7 @@ public class GameLoop extends Thread {
                 //draw view
                 view.draw(entityToDraw);
                 //update dens
-                view.drawDens(world.getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
+                view.drawDens(game.getWorld().getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
                                                                 .collect(Collectors.toList()));
                 //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
@@ -135,7 +133,7 @@ public class GameLoop extends Thread {
      */
     public synchronized void startGameLoop() {
         // todo: gameloop should not contain world anymore
-        world = game.getWorldCreator().createWorld();
+        game.initializeGame();
         state = State.RUNNING;
         this.start();
     }
@@ -150,7 +148,7 @@ public class GameLoop extends Thread {
      * @return the world this GameLoop is updating
      */
     public World getWorld() {
-        return world;
+        return game.getWorld();
     }
 
     /**

@@ -10,6 +10,10 @@ import model.world.World;
  */
 public interface GameLogic {
     /**
+     * initialize game: create the starting world, set the frog position and the timer.
+     */
+    void initializeGame();
+    /**
      * updates all game objects, to be called every frame in gameloop.
      */
     void update();

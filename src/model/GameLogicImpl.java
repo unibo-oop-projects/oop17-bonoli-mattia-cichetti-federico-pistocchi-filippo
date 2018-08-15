@@ -25,6 +25,10 @@ public class GameLogicImpl implements GameLogic {
         //frog = new Frog(world, 12, 1.0, GameObjectType.FROG);
         worldCreator = new WorldCreatorImpl();
         worldCreator.setFPS(60);
+    }
+    @Override
+    public void initializeGame() {
+        world = worldCreator.createWorld();
         timer = 40;
     }
 
@@ -36,10 +40,12 @@ public class GameLogicImpl implements GameLogic {
 
     @Override
     public void checkCollision() {
+        //collisions
     }
 
     @Override
     public void registerInput() {
+        //input handler
     }
 
     /**/
@@ -98,5 +104,4 @@ public class GameLogicImpl implements GameLogic {
     public WorldCreator getWorldCreator() {
         return worldCreator;
     }
-
 }
