@@ -17,8 +17,8 @@ public class WorldCreatorImpl implements WorldCreator {
 
     private static final int MIN_SPEED = 5;
     private static final int MAX_SPEED = 15;
-    private static final int MIN_ROAD_OBST = 2;
-    private static final int MAX_ROAD_OBST = 5;
+    private static final int MIN_OBST = 2;
+    private static final int MAX_OBST = 4;
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
@@ -40,17 +40,17 @@ public class WorldCreatorImpl implements WorldCreator {
     public World createWorld() {
         return new WorldImpl.Builder()
                 .addSafeLane()
-                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed() * diff.getMultiplier(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed() * diff.getMultiplier(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+                .addStreet(getRandomSpeed() * diff.getMultiplier(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+                .addStreet(getRandomSpeed() * diff.getMultiplier(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
                 .addSafeLane()
-                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addRiverWithTurtle(getRandomSpeed(), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addRiverWithTurtle(getRandomSpeed(), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
-                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_ROAD_OBST, MAX_ROAD_OBST) * diff.getMultiplier()))
+                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+                .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
+                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+                .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
+                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
                 .build();
     }
 
