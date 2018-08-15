@@ -35,11 +35,17 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void update() {
         world.getLane().forEach(l -> l.update());
+        score.frogMovedSuccesfully(frog.getOccupiedLane());
     }
 
     @Override
     public void checkCollision() {
         //collisions
+        //if collision
+            //remove life
+            //decrease score
+        //if frog life == 0
+            //end game
     }
 
     @Override
