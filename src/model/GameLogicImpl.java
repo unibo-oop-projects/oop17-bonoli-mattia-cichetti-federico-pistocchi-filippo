@@ -15,6 +15,9 @@ public class GameLogicImpl implements GameLogic {
     private GameDifficult diff;
     private WorldCreator worldCreator;
  
+    /**
+     * 
+     */
     public GameLogicImpl() {
         worldCreator = new WorldCreatorImpl();
         worldCreator.setFPS(60);
@@ -22,19 +25,17 @@ public class GameLogicImpl implements GameLogic {
 
     @Override
     public void update() {
-       
     }
 
     @Override
     public void checkCollision() {
-
     }
 
     @Override
     public void registerInput() {
-
     }
 
+    /**/
     @Override
     public void advanceLevel() {
         if (diff.equals(GameDifficult.EASY)) {
@@ -45,9 +46,50 @@ public class GameLogicImpl implements GameLogic {
         this.world = worldCreator.createWorld();
     }
 
+    /**/
     @Override
-    public void setDifficult(GameDifficult d) {
+    public void setDifficult(final GameDifficult d) {
         this.diff = d;
+    }
+
+    /**
+     * Default getter for the World.
+     * @return world
+     */
+    public World getWorld() {
+        return world;
+    }
+
+    /**
+     * Default getter for the Frog.
+     * @return frog
+     */
+    public Frog getFrog() {
+        return frog;
+    }
+
+    /**
+     * Default getter for the ScoreManager.
+     * @return scoreManager
+     */
+    public ScoreManager getScoreManager() {
+        return score;
+    }
+
+    /**
+     * Default getter for the difficulty.
+     * @return difficult
+     */
+    public GameDifficult getDifficult() {
+        return diff;
+    }
+
+    /**
+     * Default getter for the WorldCreator.
+     * @return worldCreator
+     */
+    public WorldCreator getWorldCreator() {
+        return worldCreator;
     }
 
 }
