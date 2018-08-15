@@ -12,6 +12,8 @@ import view.ViewImpl;
  */
 public class ApplicationLauncher extends Application {
 
+    private Controller c;
+
     /**
      * Starts the application.
      * @param args additional command-line arguments
@@ -28,7 +30,16 @@ public class ApplicationLauncher extends Application {
         final View view = new ViewImpl(primaryStage);
         final GameLogic game = new GameLogicImpl();
         final Controller controller = new ControllerImpl(view, game);
+        c = controller;
         view.setController(controller);
         view.startMenu();
+    }
+    /**
+     * closure action.
+     */
+    @Override
+    public void stop() {
+        c.stopGame();
+        c.getLeaderboardManager().updateFile();
     }
 }

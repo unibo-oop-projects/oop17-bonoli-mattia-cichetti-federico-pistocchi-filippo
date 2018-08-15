@@ -49,10 +49,7 @@ public class MainMenu extends AbstractScene {
         pane.setBottom(credits);
         BorderPane.setAlignment(credits, Pos.BOTTOM_RIGHT);
 
-        exit.setOnAction(e -> {
-            view.getController().getLeaderboardManager().updateFile();
-            Platform.exit();
-        });
+        exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
         leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         start.setOnAction(e -> {
