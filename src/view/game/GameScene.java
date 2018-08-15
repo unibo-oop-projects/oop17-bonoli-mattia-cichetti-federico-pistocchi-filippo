@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
 import javafx.geometry.Insets;
@@ -26,8 +25,6 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import model.lane.LaneType;
 import utilities.Constants;
-import utilities.Direction;
-import utilities.Pair;
 import view.AbstractGameScene;
 import view.EntityVisualLoader;
 import view.View;
@@ -61,7 +58,6 @@ public class GameScene extends AbstractGameScene {
     private final HBox livingRepr;
 //Temporary constants
     private static final int LANE_NUM = 13;
-    private final List<KeyCode> inputs;
 
 /*  static-access warning is suppressed because we wouldn't be able to call 
 *   "setXAnchor" methods (which are static methods)
@@ -188,9 +184,7 @@ public class GameScene extends AbstractGameScene {
         OUTER.getChildren().add(viewStack);
 
         //Adding an event handler for each pressed key
-        inputs = new LinkedList<>();
-        this.addEventHandler(KeyEvent.KEY_PRESSED, (key) -> inputs.add(key.getCode()));
-        this.addEventHandler(KeyEvent.KEY_RELEASED, (key) -> inputs.remove(key.getCode()));
+        this.addEventHandler(KeyEvent.KEY_PRESSED, (key) -> v.addInput(key.getCode()));
     }
 
     /************************************ DRAWING METHODS ***********************************/

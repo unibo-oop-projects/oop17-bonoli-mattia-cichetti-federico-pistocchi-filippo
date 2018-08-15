@@ -1,8 +1,10 @@
 package view;
 
 import java.util.List;
+import java.util.Optional;
 
 import controller.Controller;
+import javafx.scene.input.KeyCode;
 import utilities.Pair;
 import view.game.ViewableEntity;
 
@@ -48,4 +50,16 @@ public interface View {
      * @param newRemainingTime percent of time left.
      */
     void updateTimer(double newRemainingTime);
+
+    /**
+     * Gets the first input from a list of inputs collected during a single frame.
+     * @return the first input.
+     */
+    Optional<KeyCode> getInput();
+
+    /**
+     * Adds an input to the input list.
+     * @param k The input's KeyCode
+     */
+    void addInput(KeyCode k);
 }

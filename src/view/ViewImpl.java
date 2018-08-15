@@ -2,11 +2,11 @@ package view;
 
 import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
-import utilities.Pair;
 import view.game.GameScene;
 import view.game.ViewableEntity;
 import view.menu.EndMenu;
@@ -14,8 +14,10 @@ import view.menu.LeaderboardMenu;
 import view.menu.MainMenu;
 import view.menu.OptionMenu;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import controller.Controller;
 
@@ -39,6 +41,7 @@ public class ViewImpl implements View {
     private AbstractScene currentScene;
     private final Map<GameScreen, AbstractScene> scenes;
     private Controller controller;
+    private final List<KeyCode> inputs;
     /**
      * constructor.
      * @param s main stage
@@ -67,6 +70,9 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.MOD, base + "mod.png");
         Constants.TEXTURES.put(GameObjectType.EMPTY_DEN, base + "textures/den.png");
         Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
+
+        /*****INPUTS INITIALIZATION*****/
+        inputs = new LinkedList<>();
     }
     /**
      * start the view and showing main menu.
@@ -161,5 +167,19 @@ public class ViewImpl implements View {
      */
     private double getExecutionWidth() {
         return screenBounds.getWidth() / WIDTH_MULTIPLIER;
+    }
+
+    /**/
+    @Override
+    public Optional<KeyCode> getInput() {
+        Optional<KeyCode> first = inputs.isEmpty() ? Optional.empty() : Optional.of(inputs.get(0));
+        inputs.clear();
+        return first;
+    }
+
+    /**/
+    @Override
+    public void addInput(final KeyCode k) {
+        this.inputs.add(k);
     }
 }
