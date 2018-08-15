@@ -4,11 +4,10 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import model.lane.LaneWithObstacles;
 import model.obstacle.GameObjectImpl.GameObjectType;
-import model.world.World;
 import utilities.Constants;
+import model.GameLogic;
 import utilities.Direction;
 import view.View;
 import view.ViewImpl.GameScreen;
@@ -24,29 +23,29 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final int GAME_TIME = 40;
+    private static final int GAME_TIME = 5;
 
     private int fps;
     private View view;
     private volatile State state;
-    private World world;
-    private WorldCreatorFactory wcFactory;
+    private GameLogic game;
     private GameDifficult diff;
     private Set<GameObserver> observers;
-    private ModManagerImpl modManager;
     private int timerSec;
 
     /**
      * @param fps 
      * @param v view
      * @param d difficult
+     * @param g gamelogic
      */
-    public GameLoop(final int fps, final View v, final GameDifficult d) {
+    public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g) {
         this.fps = fps;
         view = v;
         state = State.READY;
-        wcFactory = new WorldCreatorFactoryImpl(fps);
+        game = g;
         diff = d;
+        game.setDifficult(diff);
         observers = new HashSet<>();
     }
  
@@ -56,7 +55,7 @@ public class GameLoop extends Thread {
     public void run() {
 
         timerSec = GAME_TIME;
-        modManager = new ModManagerImpl(this, 100);
+        new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
         long timePerFrame = 1000 / fps;
@@ -66,7 +65,7 @@ public class GameLoop extends Thread {
                 //input handling
                 //update model
                 long start = System.currentTimeMillis();
-                world.getLane().forEach(l -> l.update());
+                game.update();
                 counter++;
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
@@ -80,27 +79,26 @@ public class GameLoop extends Thread {
                 //drawing
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 List<ViewableEntity> densToDraw = new ArrayList<>();
-                for (int l = 0; l < world.getLane().size(); l++) {
+                for (int l = 0; l < game.getWorld().getLane().size(); l++) {
                     final int lane = l;
-                    if (world.getLane().get(lane) instanceof LaneWithObstacles) {
-                        world.getLane().get(lane).getObstacle().forEach(o -> {
+                    if (game.getWorld().getLane().get(lane) instanceof LaneWithObstacles) {
+                        game.getWorld().getLane().get(lane).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
                                                 o.getCenter(), lane,
-                                                world.getLane().get(lane)
-                                                                .getSpeed() > 0 
-                                                                ? Direction.FACING_RIGHT 
-                                                                : Direction.FACING_LEFT));
+                                                game.getWorld().getLane().get(lane)
+                                                .getSpeed() > 0 ? Direction.FACING_RIGHT : Direction.FACING_LEFT));
                         });
                     }
-                    world.getLane().get(lane).getMods().forEach(m -> {
-                        entityToDraw.add(new ViewableEntity(m.getGameObjectType(), 
-                                m.getCenter(), lane, 
-                                Direction.FACING_RIGHT));
+                    game.getWorld().getLane().get(lane).getMods().forEach(m -> {
+                        entityToDraw.add(new ViewableEntity(m.getGameObjectType(),
+                                m.getCenter(), game.getWorld().getLane().size() - lane, 
+                                Direction.FACING_LEFT));
                     });
                 }
-                world.getDen().forEach(d -> densToDraw.add(new ViewableEntity(
+                game.getWorld().getDen().forEach(d -> densToDraw.add(new ViewableEntity(
                         d.getGameObjectType(), d.getCenter(), Constants.WORLD_NUMBER_OF_LANE - 1, 
                                 Direction.FACING_RIGHT)));
+                
                 entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 
                         (Constants.WORLD_RIGHT_LIMIT - Constants.WORLD_LEFT_LIMIT) / 2, 
                         0, Direction.FACING_UP));
@@ -109,6 +107,10 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
                 view.updateTimer((double) timerSec / GAME_TIME);
+                //update dens
+               // view.drawDens(game.getWorld().getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
+                                                              //  .collect(Collectors.toList()));
+                //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
                 long current = System.currentTimeMillis();
@@ -141,14 +143,8 @@ public class GameLoop extends Thread {
      * start the game loop.
      */
     public synchronized void startGameLoop() {
-        // todo: create world based on difficult
-        switch (diff) {
-        case EASY: world = wcFactory.createEasyWorld(); break;
-        case NORMAL: world = wcFactory.createNormalWorld(); break;
-        case HARD: world = wcFactory.createHardWorld(); break;
-        default:
-            break;
-        }
+        // todo: gameloop should not contain world anymore
+        game.initializeGame(fps);
         state = State.RUNNING;
         this.start();
     }
@@ -158,12 +154,13 @@ public class GameLoop extends Thread {
     public synchronized void resumeGameLoop() {
         state = State.RUNNING;
     }
+
     /**
-     * Simple getter for the World.
-     * @return the world this GameLoop is updating
+     * Simple getter for the GameLogic this GameLoop is updating.
+     * @return GameLogic
      */
-    public World getWorld() {
-        return world;
+    public GameLogic getGame() {
+        return this.game;
     }
 
     /**

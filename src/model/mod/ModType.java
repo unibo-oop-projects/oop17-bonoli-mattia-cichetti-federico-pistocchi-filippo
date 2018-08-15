@@ -33,7 +33,7 @@ public enum ModType {
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART(g -> { }, g -> { }, 1, 0.10),
+   RESTART(g -> g.getFrog().moveTo(0, 0.5), g -> { }, 1, 0.10),
 
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
@@ -44,7 +44,7 @@ public enum ModType {
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
     */
-   ADDSCORE(g -> { }, g -> { }, 1, 0.65),
+   ADDSCORE(g -> g.getScoreManager().addScore(100), g -> { }, 1, 0.65),
 
    /**
     * ADDLIFE adds a life to the frog.

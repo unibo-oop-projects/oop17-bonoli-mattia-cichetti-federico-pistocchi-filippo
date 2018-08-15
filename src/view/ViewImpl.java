@@ -94,6 +94,7 @@ public class ViewImpl implements View {
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
             Platform.runLater(() -> mainStage.setScene(currentScene));
+            mainStage.setResizable(getController().isResizableView() ? true : false);
         } else {
             throw new IllegalArgumentException();
         }
@@ -143,7 +144,6 @@ public class ViewImpl implements View {
     private GameScene getGameScene() {
         return (GameScene) scenes.get(GameScreen.GAME);
     }
-
 
     /**
      * Calculates the execution height depending on

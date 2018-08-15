@@ -2,6 +2,8 @@ package controller;
 
 import javafx.application.Application;
 import javafx.stage.Stage;
+import model.GameLogic;
+import model.GameLogicImpl;
 import view.View;
 import view.ViewImpl;
 
@@ -24,7 +26,8 @@ public class ApplicationLauncher extends Application {
     @Override
     public void start(final Stage primaryStage) throws Exception {
         final View view = new ViewImpl(primaryStage);
-        final Controller controller = new ControllerImpl(view);
+        final GameLogic game = new GameLogicImpl();
+        final Controller controller = new ControllerImpl(view, game);
         view.setController(controller);
         view.startMenu();
     }
