@@ -1,8 +1,6 @@
 package controller;
 
 import java.util.List;
-
-import javafx.animation.Animation.Status;
 import utilities.Pair;
 import view.View;
 
