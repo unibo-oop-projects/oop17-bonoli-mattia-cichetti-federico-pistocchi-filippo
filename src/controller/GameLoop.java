@@ -5,6 +5,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+import model.GameLogic;
 import model.lane.LaneWithObstacles;
 import model.world.World;
 import utilities.Direction;
@@ -29,7 +31,7 @@ public class GameLoop extends Thread {
     private View view;
     private volatile State state;
     private World world;
-    private WorldCreatorFactory wcFactory;
+    private GameLogic game;
     private GameDifficult diff;
     private Set<GameObserver> observers;
     private ModManagerImpl modManager;
@@ -39,13 +41,15 @@ public class GameLoop extends Thread {
      * @param fps 
      * @param v view
      * @param d difficult
+     * @param g gamelogic
      */
-    public GameLoop(final int fps, final View v, final GameDifficult d) {
+    public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g) {
         this.fps = fps;
         view = v;
         state = State.READY;
-        wcFactory = new WorldCreatorFactoryImpl(fps);
+        game = g;
         diff = d;
+        game.setDifficult(diff);
         observers = new HashSet<>();
     }
  
@@ -130,14 +134,8 @@ public class GameLoop extends Thread {
      * start the game loop.
      */
     public synchronized void startGameLoop() {
-        // todo: create world based on difficult
-        switch (diff) {
-        case EASY: world = wcFactory.createEasyWorld(); break;
-        case NORMAL: world = wcFactory.createNormalWorld(); break;
-        case HARD: world = wcFactory.createHardWorld(); break;
-        default:
-            break;
-        }
+        // todo: gameloop should not contain world anymore
+        world = game.getWorldCreator().createWorld();
         state = State.RUNNING;
         this.start();
     }

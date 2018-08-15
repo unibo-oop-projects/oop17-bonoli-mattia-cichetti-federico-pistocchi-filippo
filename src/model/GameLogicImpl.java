@@ -2,7 +2,9 @@ package model;
 
 import controller.GameDifficult;
 import model.frog.Frog;
+import model.obstacle.GameObjectImpl.GameObjectType;
 import model.score.ScoreManager;
+import model.score.ScoreManagerImpl;
 import model.world.World;
 /**
  *
@@ -19,6 +21,8 @@ public class GameLogicImpl implements GameLogic {
      * 
      */
     public GameLogicImpl() {
+        score = new ScoreManagerImpl();
+        //frog = new Frog(world, 12, 1.0, GameObjectType.FROG);
         worldCreator = new WorldCreatorImpl();
         worldCreator.setFPS(60);
         timer = 40;

@@ -1,6 +1,8 @@
 package controller;
 
 import java.util.List;
+
+import model.GameLogic;
 import utilities.Pair;
 import view.View;
 
@@ -19,19 +21,21 @@ public class ControllerImpl implements Controller {
     private int fps = FPS_DEFAULT;
     private GameDifficult diff = DIFF_DEFAULT;
     private boolean modSpawn = MOD_DEFAULT;
+    private GameLogic game;
 
     /**
      * @param v view
      */
-    public ControllerImpl(final View v) {
+    public ControllerImpl(final View v, final GameLogic g) {
         view = v;
+        game = g;
         lm = new LeaderboardManagerImpl();
     }
     /**
      * start the game loop.
      */
     public void startGame() {
-        gameLoop = new GameLoop(fps, view, diff);
+        gameLoop = new GameLoop(fps, view, diff, game);
         gameLoop.startGameLoop();
     }
     /**
