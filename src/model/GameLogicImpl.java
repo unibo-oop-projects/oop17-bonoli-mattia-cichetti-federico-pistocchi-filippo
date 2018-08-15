@@ -16,7 +16,8 @@ public class GameLogicImpl implements GameLogic {
     private Frog frog;
     private ScoreManager score;
     private GameDifficult diff;
-    private WorldCreator worldCreator; 
+    private WorldCreator worldCreator;
+
     /**
      * 
      */
@@ -24,6 +25,8 @@ public class GameLogicImpl implements GameLogic {
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
     }
+
+    /**/
     @Override
     public void initializeGame(final int fps) {
         worldCreator.setFPS(fps);
@@ -31,6 +34,7 @@ public class GameLogicImpl implements GameLogic {
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(0.0));
     }
 
+    /**/
     @Override
     public void update() {
         world.getLane().forEach(l -> l.update());
@@ -69,6 +73,8 @@ public class GameLogicImpl implements GameLogic {
         this.diff = d;
         score.setDifficult(diff);
     }
+
+    /********************* GENERAL PURPOSE GETTERS ************************/
 
     /**
      * Default getter for the World.

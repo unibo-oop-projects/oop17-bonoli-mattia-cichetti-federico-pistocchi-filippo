@@ -25,8 +25,8 @@ public class OptionMenu extends AbstractScene {
         final GridPane pane = (GridPane) getRoot();
         final View view = v;
         final Button back = new Button("Back");
-        final Label modLabel = new Label("Mod Spawing");
-        final CheckBox modOpt = new CheckBox();
+        final Label resLabel = new Label("Resizable Window (glitches may happen!)");
+        final CheckBox resOpt = new CheckBox();
         final Label difLabel = new Label("Difficulty Level");
         final ChoiceBox<GameDifficult> difOpt = new ChoiceBox<>();
         difOpt.getItems().addAll(GameDifficult.values());
@@ -35,8 +35,8 @@ public class OptionMenu extends AbstractScene {
         fpsOpt.getItems().addAll(60, 30);
         final Button save = new Button("Save");
         pane.setAlignment(Pos.CENTER); 
-        pane.add(modLabel, 0, 0);
-        pane.add(modOpt, 2, 0);
+        pane.add(resLabel, 0, 0);
+        pane.add(resOpt, 2, 0);
         pane.add(difLabel, 0, 1);
         pane.add(difOpt, 2, 1);
         pane.add(fpsLabel, 0, 2);
@@ -53,6 +53,7 @@ public class OptionMenu extends AbstractScene {
             if (fpsOpt.getSelectionModel().getSelectedItem() != null) {
                 view.getController().setFPS(fpsOpt.getSelectionModel().getSelectedItem());
             }
+            view.getController().setResizableView(resOpt.isSelected() ? true : false);
         });
 }
 

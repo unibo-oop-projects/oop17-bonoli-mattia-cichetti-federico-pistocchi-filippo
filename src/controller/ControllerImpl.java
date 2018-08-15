@@ -13,14 +13,14 @@ public class ControllerImpl implements Controller {
 
     private static final int FPS_DEFAULT = 60;
     private static final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
-    private static final boolean MOD_DEFAULT = true;
+    private static final boolean RES_DEFAULT = false;
 
     private final LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
     private int fps = FPS_DEFAULT;
     private GameDifficult diff = DIFF_DEFAULT;
-    private boolean modSpawn = MOD_DEFAULT;
+    private boolean resizable = RES_DEFAULT;
     private GameLogic game;
 
     /**
@@ -79,20 +79,22 @@ public class ControllerImpl implements Controller {
     public void setFPS(final int fps) {
        this.fps = fps;
     }
-    /**
-     *  enable/disable mod spawning.
-     *  @param spawn 
-     */
-    public void setModSpawing(final boolean spawn) {
-        this.modSpawn = spawn;
+
+    /**/
+    @Override
+    public void setResizableView(final boolean res) {
+        this.resizable = res;
     }
 
-    /**
-     * Getter for the GameLoop.
-     * @return gameLoop
-     */
-    public GameLoop getGameLoop() {
-        return this.gameLoop;
+    /**/
+    @Override
+    public boolean isResizableView() {
+        return this.resizable;
     }
 
+    /**/
+    @Override
+    public GameLogic getGameLogic() {
+        return this.game;
+    }
 }

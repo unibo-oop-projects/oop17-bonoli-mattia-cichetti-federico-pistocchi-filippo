@@ -52,11 +52,11 @@ public class MainMenu extends AbstractScene {
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
         leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
-        start.setOnAction(e -> { 
+        start.setOnAction(e -> {
             view.changeScene(ViewImpl.GameScreen.GAME);
             //to be implemented
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
-            Platform.runLater(() -> s.initialize(v.getController().getGameLoop().getGame().getWorld()
+            Platform.runLater(() -> s.initialize(v.getController().getGameLogic().getWorld()
                                         .getLane().stream()
                                         .map(l -> l.getLaneType())
                                         .collect(Collectors.toList())));

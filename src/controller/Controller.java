@@ -2,6 +2,7 @@ package controller;
 
 import java.util.List;
 
+import model.GameLogic;
 import utilities.Pair;
 
 /**
@@ -45,15 +46,21 @@ public interface Controller {
     void setFPS(int fps);
 
     /**
-     * allow mod to spawn.
-     * @param spawn 
+     *  enable/disable resizable view.
+     *  @param res Whether the view of the game will be resizable or not
      */
-    void setModSpawing(boolean spawn);
+    void setResizableView(boolean res);
+
+    /**
+     * 
+     * @return true if view is resizable, false otherwise.
+     */
+    boolean isResizableView();
 
     /**
      * Getter for the GameLoop.
      * @return gameLoop
      */
-    GameLoop getGameLoop();
+    GameLogic getGameLogic();
 
 }
