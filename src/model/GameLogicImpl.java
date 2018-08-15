@@ -1,6 +1,12 @@
 package model;
 
+import java.util.Arrays;
+import java.util.LinkedList;
+import java.util.Optional;
+
 import controller.GameDifficult;
+import controller.input.Move;
+import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.score.ScoreManager;
@@ -17,11 +23,13 @@ public class GameLogicImpl implements GameLogic {
     private ScoreManager score;
     private GameDifficult diff;
     private WorldCreator worldCreator;
+    private Move inputHandler;
 
     /**
      * 
      */
     public GameLogicImpl() {
+        inputHandler = new Move();
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
     }
@@ -53,8 +61,10 @@ public class GameLogicImpl implements GameLogic {
     }
 
     @Override
-    public void registerInput() {
-        //input handler
+    public void registerInput(final Optional<KeyCode> input) {
+        if (input.isPresent()) {
+            inputHandler.execute(frog, new LinkedList<KeyCode>(Arrays.asList(input.get())));
+        }
     }
 
     /**/

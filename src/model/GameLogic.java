@@ -1,6 +1,9 @@
 package model;
 
+import java.util.Optional;
+
 import controller.GameDifficult;
+import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.score.ScoreManager;
 import model.world.World;
@@ -24,7 +27,7 @@ public interface GameLogic {
     /**
      * get the user input.
      */
-    void registerInput();
+    void registerInput(Optional<KeyCode> input);
     /**
      * set the game to the next level if the current one is completed.
      */

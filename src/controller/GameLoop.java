@@ -1,9 +1,13 @@
 package controller;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.HashSet;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
+
+import javafx.scene.input.KeyCode;
 import model.lane.LaneWithObstacles;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
@@ -63,6 +67,7 @@ public class GameLoop extends Thread {
             if (!state.equals(State.PAUSED)) {
                 //game is active
                 //input handling
+                game.registerInput(view.getInput());
                 //update model
                 long start = System.currentTimeMillis();
                 game.update();
@@ -98,7 +103,7 @@ public class GameLoop extends Thread {
                 game.getWorld().getDen().forEach(d -> densToDraw.add(new ViewableEntity(
                         d.getGameObjectType(), d.getCenter(), Constants.WORLD_NUMBER_OF_LANE - 1, 
                                 Direction.FACING_RIGHT)));
-
+                
                 entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 
                         (Constants.WORLD_RIGHT_LIMIT - Constants.WORLD_LEFT_LIMIT) / 2, 
                         0, Direction.FACING_UP));
@@ -107,6 +112,9 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
                 view.updateTimer((double) timerSec / GAME_TIME);
+                //update dens
+               // view.drawDens(game.getWorld().getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
+                                                              //  .collect(Collectors.toList()));
                 //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
@@ -140,6 +148,7 @@ public class GameLoop extends Thread {
      * start the game loop.
      */
     public synchronized void startGameLoop() {
+        // todo: gameloop should not contain world anymore
         game.initializeGame(fps);
         state = State.RUNNING;
         this.start();
