@@ -4,7 +4,6 @@ import controller.GameDifficult;
 import model.frog.Frog;
 import model.score.ScoreManager;
 import model.world.World;
-
 /**
  *
  */
@@ -14,6 +13,7 @@ public class GameLogicImpl implements GameLogic {
     private ScoreManager score;
     private GameDifficult diff;
     private WorldCreator worldCreator;
+    private int timer;
  
     /**
      * 
@@ -21,10 +21,13 @@ public class GameLogicImpl implements GameLogic {
     public GameLogicImpl() {
         worldCreator = new WorldCreatorImpl();
         worldCreator.setFPS(60);
+        timer = 40;
     }
 
     @Override
     public void update() {
+        world.getLane().forEach(l -> l.update());
+        timer++;
     }
 
     @Override
