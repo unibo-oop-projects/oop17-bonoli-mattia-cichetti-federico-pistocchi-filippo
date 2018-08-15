@@ -1,6 +1,9 @@
 package model;
 
 import controller.GameDifficult;
+import model.frog.Frog;
+import model.score.ScoreManager;
+import model.world.World;
 
 /**
  * public interface for game logic class.
@@ -27,5 +30,34 @@ public interface GameLogic {
      * @param d difficult
      */
     void setDifficult(GameDifficult d);
+
+    /**
+     * Default getter for the World.
+     * @return world
+     */
+    World getWorld();
+
+    /**
+     * Default getter for the Frog.
+     * @return frog
+     */
+    Frog getFrog();
+    /**
+     * Default getter for the ScoreManager.
+     * @return scoreManager
+     */
+    ScoreManager getScoreManager();
+
+    /**
+     * Default getter for the difficulty.
+     * @return difficult
+     */
+    GameDifficult getDifficult();
+
+    /**
+     * Default getter for the WorldCreator.
+     * @return worldCreator
+     */
+    WorldCreator getWorldCreator();
 
 }
