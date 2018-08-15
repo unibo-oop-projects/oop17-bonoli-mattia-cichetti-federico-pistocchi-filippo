@@ -1,5 +1,6 @@
 package controller;
 
+import model.GameLogic;
 import model.mod.ModObstacle;
 import model.world.World;
 
@@ -21,9 +22,9 @@ public interface ModManager {
 
     /**
      * Setter for the world.
-     * @param w The world to set on this ModManager
+     * @param g The GameLogic to set on this ModManager
      */
-    void setWorld(World w);
+    void setGameLogic(GameLogic g);
 
     /**
      * Sets a new mod creation delay time.

@@ -7,7 +7,6 @@ import java.util.Set;
 import java.util.stream.Collectors;
 import model.GameLogic;
 import model.lane.LaneWithObstacles;
-import model.world.World;
 import utilities.Direction;
 import utilities.Pair;
 import view.View;
@@ -32,7 +31,6 @@ public class GameLoop extends Thread {
     private GameLogic game;
     private GameDifficult diff;
     private Set<GameObserver> observers;
-    private ModManagerImpl modManager;
     private int timerSec;
 
     /**
@@ -56,7 +54,7 @@ public class GameLoop extends Thread {
      */
     public void run() {
         timerSec = GAME_TIME;
-        modManager = new ModManagerImpl(this, 100);
+        new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
         while (!(state.equals(State.STOPPED))) {
@@ -143,12 +141,13 @@ public class GameLoop extends Thread {
     public synchronized void resumeGameLoop() {
         state = State.RUNNING;
     }
+
     /**
-     * Simple getter for the World.
-     * @return the world this GameLoop is updating
+     * Simple getter for the GameLogic this GameLoop is updating.
+     * @return GameLogic
      */
-    public World getWorld() {
-        return game.getWorld();
+    public GameLogic getGame() {
+        return this.game;
     }
 
     /**

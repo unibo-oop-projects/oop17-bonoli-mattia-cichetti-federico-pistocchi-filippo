@@ -56,7 +56,8 @@ public class MainMenu extends AbstractScene {
             view.changeScene(ViewImpl.GameScreen.GAME);
             //to be implemented
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
-            Platform.runLater(() -> s.initialize(v.getController().getGameLoop().getWorld().getLane().stream()
+            Platform.runLater(() -> s.initialize(v.getController().getGameLoop().getGame().getWorld()
+                                        .getLane().stream()
                                         .map(l -> l.getLaneType())
                                         .collect(Collectors.toList())));
             view.getController().startGame();
