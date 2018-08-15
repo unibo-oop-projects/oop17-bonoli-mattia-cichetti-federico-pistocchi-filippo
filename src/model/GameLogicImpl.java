@@ -35,7 +35,7 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void update() {
         world.getLane().forEach(l -> l.update());
-        timer++;
+        timer--;
     }
 
     @Override
