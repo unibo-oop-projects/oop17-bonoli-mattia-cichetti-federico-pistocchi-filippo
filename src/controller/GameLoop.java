@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import model.GameLogic;
 import model.lane.LaneWithObstacles;
 import model.world.World;

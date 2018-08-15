@@ -10,6 +10,7 @@ import model.world.World;
  *
  */
 public class GameLogicImpl implements GameLogic {
+    private static final int STARTING_LANE = 12;
 
     private World world;
     private Frog frog;
@@ -27,7 +28,7 @@ public class GameLogicImpl implements GameLogic {
     public void initializeGame(final int fps) {
         worldCreator.setFPS(fps);
         world = worldCreator.createWorld();
-        frog = new Frog(world, 12, 1.0, GameObjectType.FROG.create(0.0));
+        frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(0.0));
         worldCreator.setFPS(fps);
     }
 
