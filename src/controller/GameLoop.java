@@ -70,6 +70,7 @@ public class GameLoop extends Thread {
                 //input handling
                 //update model
                 game.update();
+                counter++;
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 for (int l = 0; l < game.getWorld().getLane().size(); l++) {
                     final int lane = l;

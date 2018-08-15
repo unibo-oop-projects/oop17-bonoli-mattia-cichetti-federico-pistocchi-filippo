@@ -25,6 +25,7 @@ public class GameLogicImpl implements GameLogic {
     }
     @Override
     public void initializeGame(final int fps) {
+        worldCreator.setFPS(fps);
         world = worldCreator.createWorld();
         frog = new Frog(world, 12, 1.0, GameObjectType.FROG.create(0.0));
         worldCreator.setFPS(fps);
