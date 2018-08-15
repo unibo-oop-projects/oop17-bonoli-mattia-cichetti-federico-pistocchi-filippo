@@ -133,7 +133,7 @@ public class GameLoop extends Thread {
      */
     public synchronized void startGameLoop() {
         // todo: gameloop should not contain world anymore
-        game.initializeGame();
+        game.initializeGame(fps);
         state = State.RUNNING;
         this.start();
     }

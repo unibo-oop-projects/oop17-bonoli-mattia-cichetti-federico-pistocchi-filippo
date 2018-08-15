@@ -12,7 +12,7 @@ public interface GameLogic {
     /**
      * initialize game: create the starting world, set the frog position and the timer.
      */
-    void initializeGame();
+    void initializeGame(int fps);
     /**
      * updates all game objects, to be called every frame in gameloop.
      */

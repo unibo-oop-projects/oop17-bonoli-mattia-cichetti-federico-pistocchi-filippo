@@ -3,7 +3,6 @@ package model;
 import controller.GameDifficult;
 import model.frog.Frog;
 import model.obstacle.GameObjectImpl.GameObjectType;
-import model.obstacle.ObstacleBaseType;
 import model.score.ScoreManager;
 import model.score.ScoreManagerImpl;
 import model.world.World;
@@ -24,13 +23,13 @@ public class GameLogicImpl implements GameLogic {
     public GameLogicImpl() {
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
-        worldCreator.setFPS(60);
     }
     @Override
-    public void initializeGame() {
+    public void initializeGame(final int fps) {
         world = worldCreator.createWorld();
         frog = new Frog(world, 12, 1.0, GameObjectType.FROG.create(0.0));
         timer = 40;
+        worldCreator.setFPS(fps);
     }
 
     @Override
