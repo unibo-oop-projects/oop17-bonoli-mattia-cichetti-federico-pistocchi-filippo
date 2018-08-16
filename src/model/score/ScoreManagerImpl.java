@@ -12,7 +12,7 @@ public class ScoreManagerImpl implements ScoreManager {
     private static final int POINT_PER_DEN = 50;
     private static final int POINT_PER_DEATH = -40;
 
-    private long score;
+    private int score;
     private int laneReached;
     private int scoreMultiplier;
 
@@ -49,7 +49,7 @@ public class ScoreManagerImpl implements ScoreManager {
      * 
      */
     @Override
-    public long getScore() {
+    public int getScore() {
         return this.score;
     }
 
@@ -57,7 +57,7 @@ public class ScoreManagerImpl implements ScoreManager {
      * 
      */
     @Override
-    public void addScore(final long score) {
+    public void addScore(final int score) {
         this.missingDifficultException();
         this.score += score * this.scoreMultiplier;
     }

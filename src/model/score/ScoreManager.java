@@ -17,12 +17,12 @@ public interface ScoreManager {
     /**
      * @return the actual score.
      */
-    long getScore();
+    int getScore();
 
     /**
      * @param score to add.
      */
-    void addScore(long score);
+    void addScore(int score);
 
     /**
      * 

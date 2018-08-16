@@ -69,7 +69,7 @@ public class EndMenu extends AbstractScene {
 
     @Override
     public void initialize() { 
-        points = view.getController().getLeaderboardManager().getNewScore();
+        points = view.getController().getLeaderboardManager().getPartialScore();
         pointsLabel.setText(String.valueOf(points));
         if (view.getController().getLeaderboardManager().checkScore(points)) {
             inputBox.setVisible(true);
