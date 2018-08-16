@@ -59,7 +59,7 @@ public class ScoreManagerImpl implements ScoreManager {
     @Override
     public void addScore(final int score) {
         this.missingDifficultException();
-        this.score += score * this.scoreMultiplier;
+        this.score += score;
     }
 
     /**
@@ -68,7 +68,7 @@ public class ScoreManagerImpl implements ScoreManager {
     @Override
     public void frogMovedSuccesfully(final int lane) {
         this.missingDifficultException();
-        if (Constants.WORLD_NUMBER_OF_LANE == lane) {
+        if (Constants.WORLD_NUMBER_OF_LANE - 1 == lane) {
             this.laneReached = 0;
             this.score += ScoreManagerImpl.POINT_PER_DEN;
         } else {
