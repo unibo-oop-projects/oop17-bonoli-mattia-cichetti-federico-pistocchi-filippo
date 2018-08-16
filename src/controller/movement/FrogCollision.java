@@ -41,21 +41,21 @@ public class FrogCollision {
         boolean onLog = false;
         if (currentLane.getLaneType() == LaneType.STREET) {
             for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.isColliding(frog)) {              //If the frog IS colliding on the STREET, meaning that it hit a car 
-                    return true;                                                                                                        //return TRUE
+                if (gameObject.isColliding(frog)) {                                             //If the frog IS colliding on the STREET, meaning that it hit a car 
+                    return true;                                                                //return TRUE
                 }
             }
         }
 
         if (currentLane.getLaneType() == LaneType.RIVER) {
             for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.isColliding(frog)) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
-                    onLog = true;                                                                                                //return TRUE
+                if (gameObject.isColliding(frog)) {                                             //If the frog IS colliding on the RIVER, meaning that it is on a log
+                    onLog = true;                                                               //set onLog TRUE
                 }
             }
-            return (onLog) ?  false :  true;
+            return (!onLog);                                                                     //return false if frog in on the log, true otherwise
         }
-        return false; 
+        return false;                                                                            //default to false for lane with no obstacles
     }
 
     /**
@@ -78,11 +78,10 @@ public class FrogCollision {
      * @return true if the frog hit a mod, NULL otherwise.
      */
     public Optional<ModObstacle> modCollision() {
-        for (ModObstacle modObject : currentLane.getMods()) {
+        for (ModObstacle modObject : currentLane.getMods()) {                                                                   //If the frog IS colliding a mod on any lane
             if (modObject.isColliding(frog)) {
-                //If the frog IS colliding a mod on any lane
-                currentLane.removeMod(modObject);        //TODO set non modifiable ? 
-                return Optional.of(modObject);                                                                                  //return TRUE
+                currentLane.removeMod(modObject);                                                                               //remove mod from field
+                return Optional.of(modObject);                                                                                  //return optional of said mod
             }
         }
         return Optional.empty();

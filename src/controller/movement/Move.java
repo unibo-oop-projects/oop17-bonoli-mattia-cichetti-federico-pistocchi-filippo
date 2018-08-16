@@ -5,12 +5,14 @@ import java.util.Optional;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import utilities.Constants;
-
+import utilities.Direction;
 /**
  * 
  */
 public class Move implements FrogCommand {
-
+    
+    
+    private Direction facing = Direction.FACING_UP;
     /**
      * The amount the frog will move horizontally every input.
      */
@@ -47,21 +49,25 @@ public class Move implements FrogCommand {
             switch (inputs.get()) {
             case W:                                                                                              //TODO Changing controls ?
                 if (frog.getOccupiedLane() + verticalMovementValue < Constants.WORLD_NUMBER_OF_LANE) {
+                    facing = Direction.FACING_UP;
                     frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
                 }
                 break;
             case A:
                 if (frog.getCenter() - lateralMovementValue >= Constants.WORLD_LEFT_LIMIT && frog.getCenter() - lateralMovementValue <= Constants.WORLD_RIGHT_LIMIT) {
+                    facing = Direction.FACING_LEFT;
                     frog.moveTo(frog.getOccupiedLane(), frog.getCenter() - lateralMovementValue);
                 }
                 break;
             case S:
                 if (frog.getOccupiedLane() - verticalMovementValue >= 0) {
+                    facing = Direction.FACING_DOWN;
                     frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter());
                 }
                 break;
             case D:
                 if (frog.getCenter() + lateralMovementValue >= Constants.WORLD_LEFT_LIMIT && frog.getCenter() + lateralMovementValue <= Constants.WORLD_RIGHT_LIMIT) {
+                    facing = Direction.FACING_RIGHT;
                     frog.moveTo(frog.getOccupiedLane(), frog.getCenter() + lateralMovementValue);
                 }
                 break;
