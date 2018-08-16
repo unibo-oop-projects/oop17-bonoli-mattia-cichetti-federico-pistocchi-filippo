@@ -1,13 +1,14 @@
 package model;
 
-import java.util.Arrays;
-import java.util.LinkedList;
 import java.util.Optional;
 
 import controller.GameDifficult;
-import controller.input.Move;
+import controller.movement.FrogCollision;
+import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
+import model.mod.ModType;
+import model.obstacle.GameObject;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.score.ScoreManager;
 import model.score.ScoreManagerImpl;
@@ -17,7 +18,8 @@ import model.world.World;
  */
 public class GameLogicImpl implements GameLogic {
     private static final int STARTING_LANE = 12;
-
+    private static final int STARTING_LIVES = 3;
+    
     private World world;
     private Frog frog;
     private ScoreManager score;
@@ -41,6 +43,7 @@ public class GameLogicImpl implements GameLogic {
         worldCreator.setDifficult(diff);
         world = worldCreator.createWorld();
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(0.0));
+        frog.setLives(STARTING_LIVES);
     }
 
     /**/
@@ -51,19 +54,33 @@ public class GameLogicImpl implements GameLogic {
     }
 
     @Override
-    public void checkCollision() {
-        //collisions
-        //if collision
-            //remove life
-            //decrease score
-        //if frog life == 0
-            //end game
+    public void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
+        FrogCollision collisions = new FrogCollision(frog, world);
+        if (collisions.checkCollision()) {
+                //remove life
+                frog.setLives(frog.getLives()-1);                               //Lives needs to be set prior to this point, maybe based on difficulty ? For now used a constant
+                //decrease score
+                
+                //if frog life == 0
+                if(frog.getLives() == 0) {
+                //end game
+                }    
+        }
+        if (collisions.denReached()) {
+                //reset frog
+                frog.moveTo(STARTING_LANE, 0.0);
+                //add score
+        }
+        ModType modHit = collisions.modCollision();
+        if (modHit != null) {
+                //execute mod
+        }
     }
 
     @Override
     public void registerInput(final Optional<KeyCode> input) {
-        if (input.isPresent()) {
-            inputHandler.execute(frog, new LinkedList<KeyCode>(Arrays.asList(input.get())));
+        if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
+            inputHandler.execute(frog, input);
         }
     }
 

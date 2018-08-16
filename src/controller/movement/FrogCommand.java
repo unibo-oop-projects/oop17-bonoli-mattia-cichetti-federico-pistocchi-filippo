@@ -1,7 +1,8 @@
-package controller.input;
+package controller.movement;
 
 import model.frog.Frog;
-import java.util.LinkedList;
+import java.util.Optional;
+
 import javafx.scene.input.KeyCode; //Controller should be distinct from graphic engine
 
 /**
@@ -13,5 +14,5 @@ public interface FrogCommand {
      * @param frog the frog game object to execute the command on
      * @param inputs the list of inputs received 
      */
-    void execute(Frog frog, LinkedList<KeyCode> inputs);
+    void execute(Frog frog, Optional<KeyCode> inputs);
 }

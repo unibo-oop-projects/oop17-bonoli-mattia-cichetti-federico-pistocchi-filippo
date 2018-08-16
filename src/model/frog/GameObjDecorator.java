@@ -12,6 +12,7 @@ public abstract class GameObjDecorator implements GameObject {
     private final GameObject gameObject;
     private int occupiedLane;
     private double speed;
+    private int lives;
 
     /**
     * Wrapper for the GameObject, sets own fields while delegating common fields to the GameObject interface.
@@ -94,6 +95,20 @@ public abstract class GameObjDecorator implements GameObject {
     */
     public void udpatePosition() {
         gameObject.setCenter(gameObject.getCenter() + this.speed);
+    }
+
+    /**
+     * @return the lives of the object.
+     */
+    public int getLives() {
+        return lives;
+    }
+
+    /**
+     * @param lives sets the lives of the object.
+     */
+    public void setLives(final int lives) {
+        this.lives = lives;
     }
 
 }

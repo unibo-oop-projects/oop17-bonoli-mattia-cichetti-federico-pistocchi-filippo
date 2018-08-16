@@ -1,6 +1,6 @@
-package controller.input;
+package controller.movement;
 
-import java.util.LinkedList;
+import java.util.Optional;
 
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
@@ -41,19 +41,27 @@ public class Move implements FrogCommand {
      * @param inputs the list of key codes received
      */
 
-    public void execute(final Frog frog, final LinkedList<KeyCode> inputs) {
-        if (!inputs.isEmpty()) {
-            if (inputs.removeFirst() == KeyCode.W) {
+    public void execute(final Frog frog, final Optional<KeyCode> inputs) {
+        if (inputs.isPresent()) {
+            switch (inputs.get()) {
+            case W:
+                frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter()); //Check direction
+                break;
+            case A:
+                frog.moveTo(frog.getOccupiedLane(), frog.getCenter() - lateralMovementValue);
+                break;
+            case S:
                 frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
-            } else if (inputs.removeFirst() == KeyCode.A) {
-                frog.moveTo(frog.getOccupiedLane(), frog.getCenter() - lateralMovementValue); //Check direction
-            } else if (inputs.removeFirst() == KeyCode.S) {
-                frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter());
-            } else if (inputs.removeFirst() == KeyCode.D) {
+                break;
+            case D:
                 frog.moveTo(frog.getOccupiedLane(), frog.getCenter() + lateralMovementValue);
+
+            default:
+                break;
             }
+            System.out.println("New frog position:" + frog.getCenter() + " ; " + frog.getOccupiedLane());
+
         }
 
     }
-
 }

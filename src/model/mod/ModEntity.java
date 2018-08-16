@@ -1,6 +1,7 @@
 package model.mod;
 
 import model.obstacle.GameObject;
+import model.obstacle.GameObjectBoundingBox;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.GameObjectImpl.GameObjectType;
 
@@ -91,6 +92,12 @@ public class ModEntity implements ModObstacle {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public GameObjectBoundingBox getBoundingBox() {
+        // TODO either implement this, leave it empty or change GameObject Interface
+        return null;
     }
 
 }

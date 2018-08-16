@@ -5,6 +5,7 @@ package model.frog;
 
 import model.lane.LaneType;
 import model.obstacle.GameObject;
+import model.obstacle.GameObjectBoundingBox;
 import model.obstacle.ObstacleBaseType;
 import model.world.World;
 
@@ -55,5 +56,11 @@ public class Frog extends GameObjDecorator {
      */
     public final boolean denReached() {
         return (world.getLane().size() <= super.getOccupiedLane());
+    }
+
+    @Override
+    public GameObjectBoundingBox getBoundingBox() {
+        // TODO either implement this, leave it empty or change GameObject Interface
+        return null;
     }
 }
