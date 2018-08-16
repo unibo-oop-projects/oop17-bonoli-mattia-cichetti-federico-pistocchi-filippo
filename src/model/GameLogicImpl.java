@@ -34,7 +34,6 @@ public class GameLogicImpl implements GameLogic {
     private GameDifficult diff;
     private WorldCreator worldCreator;
     private Move inputHandler;
-
     /**
      * 
      */
@@ -64,7 +63,15 @@ public class GameLogicImpl implements GameLogic {
         frog.udpatePosition();
         checkCollision();
     }
-    
+
+    @Override
+    public boolean gameOver() {
+        if (frog.getLives() == 0) {
+            return true;
+        }
+        return false;
+    }
+
     private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
         FrogCollision collisions = new FrogCollision(frog, world);
         if (collisions.checkCollision()) {
@@ -171,4 +178,5 @@ public class GameLogicImpl implements GameLogic {
     public void registerObserver(final GameObserver g) {
         this.observers.add(g);
     }
+
 }

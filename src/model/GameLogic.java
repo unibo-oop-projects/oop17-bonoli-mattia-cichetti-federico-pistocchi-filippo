@@ -16,6 +16,7 @@ import utilities.GameObserver;
 public interface GameLogic {
     /**
      * initialize game: create the starting world, set the frog position and the timer.
+     * @param fps to be displayed
      */
     void initializeGame(int fps);
     /**
@@ -23,7 +24,13 @@ public interface GameLogic {
      */
     void update();
     /**
+     * check if game is over.
+     * @return true if game is ended or false otherwise
+     */
+    boolean gameOver();
+    /**
      * get the user input.
+     * @param input received
      */
     void registerInput(Optional<KeyCode> input);
     /**
