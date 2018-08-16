@@ -20,6 +20,7 @@ import utilities.GameObserver;
 public class GameLogicImpl implements GameLogic {
     private static final int STARTING_LANE = 0;
     private static final int STARTING_LIVES = 3;
+    private static final double STARTING_WIDTH = 50.0;
 
     private final Set<GameObserver> observers;
     private World world;
@@ -45,7 +46,7 @@ public class GameLogicImpl implements GameLogic {
         worldCreator.setFPS(fps);
         worldCreator.setDifficult(diff);
         world = worldCreator.createWorld();
-        frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(0.0));
+        frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         frog.setLives(STARTING_LIVES);
     }
 
