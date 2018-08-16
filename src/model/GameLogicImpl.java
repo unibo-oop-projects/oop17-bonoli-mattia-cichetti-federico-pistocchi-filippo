@@ -22,7 +22,10 @@ import utilities.GameObserver;
 public class GameLogicImpl implements GameLogic {
     private static final int STARTING_LANE = 0;
     private static final int STARTING_LIVES = 3;
-    private static final double STARTING_WIDTH = 50.0;
+    /**
+     * starting width, standard is half lane.
+     */
+    public static final double STARTING_WIDTH = 50.0;
 
     private final Set<GameObserver> observers;
     private World world;

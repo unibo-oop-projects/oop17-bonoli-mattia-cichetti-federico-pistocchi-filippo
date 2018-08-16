@@ -1,5 +1,7 @@
 package model.mod;
 
+import model.GameLogicImpl;
+
 /**
  * Enumeration of Mod types. Differences between Mod types will determine 
  * the code executed by the ModEngine when a Mod is activated.
@@ -41,7 +43,7 @@ public enum ModType {
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART(g -> g.getFrog().moveTo(0, 0.5), g -> { }, 1, 0.10),
+   RESTART(g -> g.getFrog().moveTo(0, GameLogicImpl.STARTING_WIDTH), g -> { }, 1, 0.10),
 
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
