@@ -43,8 +43,8 @@ public interface GameObject {
      * @return true if the objects collide, false otherwise
      */
     default boolean isColliding(GameObject gameObject) {
-        return (gameObject.getCenter() + gameObject.getWidth() / 2 <= this.getCenter() - gameObject.getWidth() / 2
-                || gameObject.getCenter() - gameObject.getWidth() / 2 >= this.getCenter() + gameObject.getWidth() / 2);
+        return (!(gameObject.getCenter() + gameObject.getWidth() / 2 <= this.getCenter() - gameObject.getWidth() / 2
+                || gameObject.getCenter() - gameObject.getWidth() / 2 >= this.getCenter() + gameObject.getWidth() / 2));
     }
 
 }

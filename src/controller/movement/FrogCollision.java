@@ -77,7 +77,7 @@ public class FrogCollision {
         for (ModObstacle modObject : currentLane.getMods()) {
             if (modObject.isColliding(frog)) {
                 //If the frog IS colliding a mod on any lane
-                currentLane.getMods().remove(modObject);
+                currentLane.removeMod(modObject);        //TODO set non modifiable ? 
                 return Optional.of(modObject);                                                                                  //return TRUE
             }
         }

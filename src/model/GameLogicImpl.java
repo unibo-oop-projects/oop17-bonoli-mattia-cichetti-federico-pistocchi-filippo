@@ -9,10 +9,12 @@ import controller.movement.FrogCollision;
 import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
+import model.mod.ModObstacle;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.score.ScoreManager;
 import model.score.ScoreManagerImpl;
 import model.world.World;
+import utilities.Constants;
 import utilities.GameObserver;
 /**
  *
@@ -56,6 +58,7 @@ public class GameLogicImpl implements GameLogic {
         world.getLane().forEach(l -> l.update());
         score.frogMovedSuccesfully(frog.getOccupiedLane());
         frog.updateSpeed();
+        checkCollision();                                                       
     }
 
     @Override
@@ -63,7 +66,9 @@ public class GameLogicImpl implements GameLogic {
         FrogCollision collisions = new FrogCollision(frog, world);
         if (collisions.checkCollision()) {
                 //remove life
-                frog.setLives(frog.getLives() - 1);                               //Lives needs to be set prior to this point, maybe based on difficulty ? For now used a constant
+                frog.setLives(frog.getLives() - 1);
+                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);                
+                System.out.println("Collision! Frog lives:" + frog.getLives()); 
                 //decrease score
 
                 //if frog life == 0
@@ -73,11 +78,12 @@ public class GameLogicImpl implements GameLogic {
         }
         if (collisions.denReached()) {
                 //reset frog
-                frog.moveTo(STARTING_LANE, 0.0);
+                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
                 //add score
         }
-        if (collisions.modCollision().isPresent()) {
-            observers.forEach(o -> o.update(collisions.modCollision().get()));
+        Optional<ModObstacle> mod = collisions.modCollision();
+        if (mod.isPresent()) {
+            observers.forEach(o -> o.update(mod.get()));
         }
     }
 
