@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
+import utilities.Constants;
 
 /**
  * 
@@ -44,17 +45,26 @@ public class Move implements FrogCommand {
     public void execute(final Frog frog, final Optional<KeyCode> inputs) {
         if (inputs.isPresent()) {
             switch (inputs.get()) {
-            case W:
-                frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter()); //Check direction
+            case W:                                                                                                                                                      //TODO Changing controls ?
+                if (frog.getOccupiedLane() - verticalMovementValue >= 0 && frog.getOccupiedLane() - verticalMovementValue <= Constants.WORLD_NUMBER_OF_LANE) {
+                    frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter());                                                                      //TODO Check direction
+                }
                 break;
             case A:
-                frog.moveTo(frog.getOccupiedLane(), frog.getCenter() - lateralMovementValue);
+                if (frog.getCenter() - lateralMovementValue >= Constants.WORLD_LEFT_LIMIT && frog.getCenter() - lateralMovementValue <= Constants.WORLD_RIGHT_LIMIT) {    //TODO Check checks
+                    frog.moveTo(frog.getOccupiedLane(), frog.getCenter() - lateralMovementValue);
+                }
                 break;
             case S:
-                frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
+                if (frog.getOccupiedLane() + verticalMovementValue >= 0 && frog.getOccupiedLane() + verticalMovementValue <= Constants.WORLD_NUMBER_OF_LANE) {
+                    frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
+                }
                 break;
             case D:
-                frog.moveTo(frog.getOccupiedLane(), frog.getCenter() + lateralMovementValue);
+                if (frog.getCenter() + lateralMovementValue >= Constants.WORLD_LEFT_LIMIT && frog.getCenter() + lateralMovementValue <= Constants.WORLD_RIGHT_LIMIT) {
+                    frog.moveTo(frog.getOccupiedLane(), frog.getCenter() + lateralMovementValue);
+                }
+                break;
 
             default:
                 break;
