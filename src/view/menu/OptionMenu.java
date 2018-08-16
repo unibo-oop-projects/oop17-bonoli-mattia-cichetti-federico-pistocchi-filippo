@@ -16,7 +16,7 @@ import view.ViewImpl;
  */
 public class OptionMenu extends AbstractScene {
 
-    private boolean resizable = true;
+    private boolean resizable = ViewImpl.RES_DEFAULT;
     /**
      * @param width of the scene
      * @param height of the scene
@@ -57,11 +57,11 @@ public class OptionMenu extends AbstractScene {
             if (fpsOpt.getSelectionModel().getSelectedItem() != null) {
                 view.getController().setFPS(fpsOpt.getSelectionModel().getSelectedItem());
             }
-            view.getController().setResizableView(resOpt.isSelected() ? true : false);
+            view.setResizable(resizable);
         });
         resOpt.selectedProperty().addListener(e -> {
             resizable = !resizable;
-            view.getController().setResizableView(resizable);
+            view.setResizable(resizable);
         });
 }
 
