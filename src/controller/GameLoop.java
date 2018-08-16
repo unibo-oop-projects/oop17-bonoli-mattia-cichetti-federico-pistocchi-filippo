@@ -82,7 +82,7 @@ public class GameLoop extends Thread {
                     counter = 0;
                 }
                 if (game.gameOver() || timerSec == 0) {
-                    leaderboardManager.setNewScore((int) game.getScoreManager().getScore());
+                    leaderboardManager.setPartialScore(game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
                     this.stopGameLoop();
                 }
@@ -118,7 +118,7 @@ public class GameLoop extends Thread {
                 view.drawDens(densToDraw);
                 view.updateTimer((double) timerSec / GAME_TIME);
                 view.updateLives(game.getFrog().getLives());
-                view.updateScore((int) game.getScoreManager().getScore());
+                view.updateScore(game.getScoreManager().getScore());
                 //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up

@@ -16,7 +16,7 @@ import view.ViewImpl;
  * end menu.
  */
 public class EndMenu extends AbstractScene {
-    
+
     private int points;
     private final View view;
     private final Label pointsLabel;
@@ -64,13 +64,12 @@ public class EndMenu extends AbstractScene {
                 view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
             }
         });
-        //add new leaerboard entry, if username is empty show alert
         exit.setOnAction(e -> Platform.exit());
     }
 
     @Override
     public void initialize() { 
-        points = view.getController().getLeaderboardManager().getNewScore();
+        points = view.getController().getLeaderboardManager().getPartialScore();
         pointsLabel.setText(String.valueOf(points));
         if (view.getController().getLeaderboardManager().checkScore(points)) {
             inputBox.setVisible(true);

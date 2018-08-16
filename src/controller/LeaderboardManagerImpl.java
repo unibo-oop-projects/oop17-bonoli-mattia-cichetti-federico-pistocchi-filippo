@@ -21,7 +21,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
      * Max number of score to manage.
      */
     public static final int MAX_SCORE_NUMBER = 5;
-    private int newScore;
+    private int partialScore;
     /**
      * leaderboard file path.
      */
@@ -95,19 +95,18 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
             return true;
         }
         if (s >= scoreList.get(scoreList.size() - 1).getY()) {
-            newScore = s;
             return true;
         }
         return false;
     }
     @Override
-    public int getNewScore() {
-        return newScore;
+    public int getPartialScore() {
+        return partialScore;
     }
 
     @Override
-    public void setNewScore(int points) {
-        this.newScore = points;
+    public void setPartialScore(final int points) {
+        this.partialScore = points;
     }
 
     private void readDataFromFile() {

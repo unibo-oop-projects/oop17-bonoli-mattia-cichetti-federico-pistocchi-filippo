@@ -39,7 +39,7 @@ public interface LeaderboardManager {
      * get the last score added after ended the game.
      * @return last score.
      */
-    int getNewScore();
+    int getPartialScore();
 
-    void setNewScore(int points);
+    void setPartialScore(int points);
 }
