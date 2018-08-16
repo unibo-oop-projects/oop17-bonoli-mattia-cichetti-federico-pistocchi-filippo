@@ -37,6 +37,22 @@ public class Move implements FrogCommand {
     }
 
     /**
+     * Gets the value of field lateralMovementValue.
+     * @return lateralMovementValue
+     */
+    public double getLateralMovementValue() {
+        return lateralMovementValue;
+    }
+
+    /**
+     * Gets the value of field verticalMovementValue.
+     * @return verticalMovementValue
+     */
+    public int getVerticalMovementValue() {
+        return verticalMovementValue;
+    }
+
+    /**
      * Moves the frog based on the first key in the list. WASD used as directional keys.
      * @param frog the frog game object to move
      * @param inputs the list of key codes received

@@ -3,6 +3,7 @@ package model;
 import java.util.Optional;
 
 import controller.GameDifficult;
+import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.score.ScoreManager;
@@ -67,6 +68,12 @@ public interface GameLogic {
      * @return worldCreator
      */
     WorldCreator getWorldCreator();
+
+    /**
+     * Default getter for the InputHandler.
+     * @return InputHandler
+     */
+    Move getInputHandler();
 
     /**
      * Adds an Observer to the GameLogic (may be used for collisions).
