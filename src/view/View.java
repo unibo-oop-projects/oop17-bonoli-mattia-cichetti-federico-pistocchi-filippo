@@ -74,4 +74,9 @@ public interface View {
      * @param k The input's KeyCode
      */
     void addInput(KeyCode k);
+    /**
+     * set the stage resizable.
+     * @param resizable property
+     */
+    void setResizable(boolean resizable);
 }

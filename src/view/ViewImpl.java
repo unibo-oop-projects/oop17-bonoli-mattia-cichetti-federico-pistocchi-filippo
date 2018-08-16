@@ -36,12 +36,15 @@ public class ViewImpl implements View {
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
     private static final double MINIMUM_MULTIPLIER = 1.0;
+    
+    public static final boolean RES_DEFAULT = false;
 
     private final Stage mainStage;
     private AbstractScene currentScene;
     private final Map<GameScreen, AbstractScene> scenes;
     private Controller controller;
     private final List<KeyCode> inputs;
+    private boolean resizable = RES_DEFAULT;
     /**
      * constructor.
      * @param s main stage
@@ -81,6 +84,7 @@ public class ViewImpl implements View {
         mainStage.setScene(scenes.get(GameScreen.MAINMENU));
         mainStage.centerOnScreen();
         mainStage.setTitle("JavaFX - Frogger");
+        mainStage.setResizable(resizable);
         //mainStage.initStyle(StageStyle.UNDECORATED);
         mainStage.setOnCloseRequest(e -> Platform.exit());
         mainStage.setMinHeight(getExecutionHeight() / MINIMUM_MULTIPLIER);
@@ -96,7 +100,7 @@ public class ViewImpl implements View {
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
             Platform.runLater(() -> mainStage.setScene(currentScene));
-            mainStage.setResizable(getController().isResizableView() ? true : false);
+            mainStage.setResizable(resizable);
         } else {
             throw new IllegalArgumentException();
         }
@@ -189,5 +193,9 @@ public class ViewImpl implements View {
     @Override
     public void updateLives(final int newLives) {
         Platform.runLater(() -> getGameScene().updateLives(newLives));
+    }
+    @Override
+    public void setResizable(boolean resizable) {
+        this.resizable = resizable;
     }
 }
