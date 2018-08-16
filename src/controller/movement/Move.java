@@ -15,7 +15,7 @@ public class Move implements FrogCommand {
     /**
      * The amount the frog will move horizontally every input.
      */
-    private double lateralMovementValue = 10.0;
+    private double lateralMovementValue = 7.0;
     /**
      * The amount the frog will move vertically every input.
      */

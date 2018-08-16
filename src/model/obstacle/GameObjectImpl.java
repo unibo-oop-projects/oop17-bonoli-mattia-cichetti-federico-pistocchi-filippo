@@ -60,7 +60,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          * 
          */
-        TURTLE(6.0, ObstacleBaseType.TURTLE),
+        TURTLE(5.0, ObstacleBaseType.TURTLE),
 
         /**
          * 
@@ -70,17 +70,17 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          * 
          */
-        FROG(6.0, ObstacleBaseType.FROG),
+        FROG(5.0, ObstacleBaseType.FROG),
 
         /**
          * 
          */
-        FILLED_DEN(8.0, ObstacleBaseType.DEN),
+        FILLED_DEN(10.0, ObstacleBaseType.DEN),
 
         /**
          * 
          */
-        EMPTY_DEN(8.0, ObstacleBaseType.DEN);
+        EMPTY_DEN(10.0, ObstacleBaseType.DEN);
 
 
         private final double width;
