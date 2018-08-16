@@ -25,6 +25,10 @@ public final class Constants {
      * The number of lanes in the world.
      */
     public static final int WORLD_NUMBER_OF_LANE = 13;
+    /**
+     * number of roads in the world.
+     */
+    public static final int WORLD_NUMBER_OF_ROADS = 5;
 
     /**
      * This is an array containing all the available ModTypes.

@@ -2,6 +2,7 @@ package model;
 
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
 
@@ -9,6 +10,7 @@ import controller.GameDifficult;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.world.WorldImpl;
+import utilities.Constants;
 
 /**
  * world creator.
@@ -35,33 +37,38 @@ public class WorldCreatorImpl implements WorldCreator {
         riverObst.addAll(Arrays.asList(GameObjectType.BIG_LOG, GameObjectType.MEDIUM_LOG, GameObjectType.SMALL_LOG));
         roadObst.addAll(Arrays.asList(GameObjectType.PURPLE_CAR, GameObjectType.RACE_CAR, GameObjectType.TRUCK, GameObjectType.WHITE_CAR, GameObjectType.YELLOW_CAR));
     }
-
-    @Override
+    /**
+     * creates a new randomic world.
+     * @return new world.
+     */
     public World createWorld() {
-        return new WorldImpl.Builder()
-                .addSafeLane()
-                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed() * diff.getMultiplier(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed() * diff.getMultiplier(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addStreet(getRandomSpeed(), roadObst.get(rand.nextInt(roadObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addSafeLane()
-                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
-                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
-                .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-                .addEndLane()
-                .build();
+        WorldImpl.Builder builder = new WorldImpl.Builder();
+        builder.addSafeLane();
+        Collections.shuffle(roadObst);
+        roadObst.stream().limit(Constants.WORLD_NUMBER_OF_ROADS).forEach(o -> builder.addStreet(getRandomSpeed(), o, (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier())));
+        builder.addSafeLane();
+        builder.addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
+        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
+        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+        .addEndLane();
+        return builder.build();
     }
-
+    /**
+     * set difficult, to calculate world creation.
+     * @param d difficult
+     */
     @Override
-    public void setDifficult(GameDifficult d) {
+    public void setDifficult(final GameDifficult d) {
         this.diff = d;
     }
-
+    /**
+     * set the game fsp to calculate appropriate obstacle speed.
+     * @param fps frequence of updates
+     */
     @Override
-    public void setFPS(int fps) {
+    public void setFPS(final int fps) {
         this.fps = fps;
     }
     /**
