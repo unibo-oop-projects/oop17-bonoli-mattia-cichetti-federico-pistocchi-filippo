@@ -29,7 +29,8 @@ public class GameLoop extends Thread {
 
     private static final Integer PLACEHOLDER = 0;
     private static final int GAME_TIME = 40;
-
+    private static final int MS_PER_SECOND = 1000;
+ 
     private int fps;
     private View view;
     private volatile State state;
@@ -37,6 +38,7 @@ public class GameLoop extends Thread {
     private GameDifficult diff;
     private Set<GameObserver> observers;
     private int timerSec;
+    private LeaderboardManager leaderboardManager;
 
     /**
      * @param fps 
@@ -44,12 +46,13 @@ public class GameLoop extends Thread {
      * @param d difficult
      * @param g gamelogic
      */
-    public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g) {
+    public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g, final LeaderboardManager lm) {
         this.fps = fps;
         view = v;
         state = State.READY;
         game = g;
         diff = d;
+        leaderboardManager = lm;
         game.setDifficult(diff);
         observers = new HashSet<>();
     }
@@ -63,23 +66,24 @@ public class GameLoop extends Thread {
         new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
-        long timePerFrame = 1000 / fps;
+        long timePerFrame = MS_PER_SECOND / fps;
+ 
         while (!(state.equals(State.STOPPED))) {
             if (!state.equals(State.PAUSED)) {
                 //game is active
+                long start = System.currentTimeMillis();
                 //input handling
                 game.registerInput(view.getInput());
                 //update model
-                long start = System.currentTimeMillis();
                 game.update();
                 counter++;
                 if (counter == fps) {
-                    //System.out.println("Time left: " + timerSec);
                     timerSec--;
                     counter = 0;
                 }
                 if (game.gameOver() || timerSec == 0) {
-                    view.changeScene(GameScreen.ENDMENU);
+                    leaderboardManager.setNewScore((int) game.getScoreManager().getScore());
+                    view.changeScene(GameScreen.ENDMENU).initialize();
                     this.stopGameLoop();
                 }
                 //drawing

@@ -19,8 +19,9 @@ public class EndMenu extends AbstractScene {
     
     private int points;
     private final View view;
-    final Label pointsLabel;
-    final HBox inputBox;
+    private final Label pointsLabel;
+    private final HBox inputBox;
+    private final HBox bottomBox;
 
     /**
      * @param width of the scene
@@ -39,7 +40,7 @@ public class EndMenu extends AbstractScene {
         final Button mainMenu = new Button("MENU");
         final Button exit = new Button("EXIT");
         inputBox = new HBox(username, save);
-        final HBox bottomBox = new HBox(leaderboardMenu, mainMenu);
+        bottomBox = new HBox(leaderboardMenu, mainMenu);
         final VBox topBox = new VBox(infoLogo, pointsLabel);
         //todo: set label point label with value from controller
         pane.setTop(topBox);
@@ -75,6 +76,7 @@ public class EndMenu extends AbstractScene {
             inputBox.setVisible(true);
         } else {
             inputBox.setVisible(false);
+            bottomBox.setVisible(true);
         }
     }
 
