@@ -3,6 +3,7 @@ package utilities;
 import java.util.HashMap;
 import java.util.Map;
 
+import controller.GameDifficult;
 import model.mod.ModType;
 import model.obstacle.GameObjectImpl.GameObjectType;
 
@@ -10,6 +11,15 @@ import model.obstacle.GameObjectImpl.GameObjectType;
  * This is an utility class containing public constants.
  */
 public final class Constants {
+    /**
+     * default difficult setting.
+     */
+    public static final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
+
+    /**
+     * default fps setting.
+     */
+    public static final int FPS_DEFAULT = 60;
 
     /**
      * The left border of the field.

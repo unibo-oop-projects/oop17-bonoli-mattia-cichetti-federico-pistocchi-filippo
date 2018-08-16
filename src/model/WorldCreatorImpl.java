@@ -26,7 +26,7 @@ public class WorldCreatorImpl implements WorldCreator {
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
     private int fps;
-    private GameDifficult diff = GameDifficult.EASY;
+    private GameDifficult diff = Constants.DIFF_DEFAULT;
 
     /**
      * constructor.

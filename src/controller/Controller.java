@@ -44,19 +44,6 @@ public interface Controller {
      * @param fps to be execute from gameloop.
      */
     void setFPS(int fps);
-
-    /**
-     *  enable/disable resizable view.
-     *  @param res Whether the view of the game will be resizable or not
-     */
-    void setResizableView(boolean res);
-
-    /**
-     * 
-     * @return true if view is resizable, false otherwise.
-     */
-    boolean isResizableView();
-
     /**
      * Getter for the GameLoop.
      * @return gameLoop

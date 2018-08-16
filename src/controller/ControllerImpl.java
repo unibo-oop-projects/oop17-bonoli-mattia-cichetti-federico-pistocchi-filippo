@@ -1,6 +1,7 @@
 package controller;
 
 import model.GameLogic;
+import utilities.Constants;
 import view.View;
 
 /**
@@ -8,16 +9,11 @@ import view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private static final int FPS_DEFAULT = 60;
-    private static final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
-    private static final boolean RES_DEFAULT = false;
-
     private final LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
-    private int fps = FPS_DEFAULT;
-    private GameDifficult diff = DIFF_DEFAULT;
-    private boolean resizable = RES_DEFAULT;
+    private int fps = Constants.FPS_DEFAULT;
+    private GameDifficult diff = Constants.DIFF_DEFAULT;
     private GameLogic game;
 
     /**
@@ -76,19 +72,6 @@ public class ControllerImpl implements Controller {
     public void setFPS(final int fps) {
        this.fps = fps;
     }
-
-    /**/
-    @Override
-    public void setResizableView(final boolean res) {
-        this.resizable = res;
-    }
-
-    /**/
-    @Override
-    public boolean isResizableView() {
-        return this.resizable;
-    }
-
     /**/
     @Override
     public GameLogic getGameLogic() {
