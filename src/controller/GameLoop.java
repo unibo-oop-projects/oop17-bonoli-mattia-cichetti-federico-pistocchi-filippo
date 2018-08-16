@@ -128,6 +128,8 @@ public class GameLoop extends Thread {
                 //game is paused
                 try {
                     sleep(timePerFrame);
+                    //nullify input if caught when paused
+                    view.getInput();
                 } catch (InterruptedException e) { }
             }
         }
