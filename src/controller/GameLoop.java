@@ -28,7 +28,7 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final int GAME_TIME = 5;
+    private static final int GAME_TIME = 40;
 
     private int fps;
     private View view;
@@ -128,7 +128,7 @@ public class GameLoop extends Thread {
             } else {
                 //game is paused
                 try {
-                    sleep(1);
+                    sleep(timePerFrame);
                 } catch (InterruptedException e) { }
             }
         }
