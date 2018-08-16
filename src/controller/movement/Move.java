@@ -39,6 +39,22 @@ public class Move implements FrogCommand {
     }
 
     /**
+     * Gets the value of field lateralMovementValue.
+     * @return lateralMovementValue
+     */
+    public double getLateralMovementValue() {
+        return lateralMovementValue;
+    }
+
+    /**
+     * Gets the value of field verticalMovementValue.
+     * @return verticalMovementValue
+     */
+    public int getVerticalMovementValue() {
+        return verticalMovementValue;
+    }
+
+    /**
      * Moves the frog based on the first key in the list. WASD used as directional keys.
      * @param frog the frog game object to move
      * @param inputs the list of key codes received
@@ -48,6 +64,7 @@ public class Move implements FrogCommand {
         if (inputs.isPresent()) {
             switch (inputs.get()) {
             case W:                                                                                              //TODO Changing controls ?
+
                 if (frog.getOccupiedLane() + verticalMovementValue < Constants.WORLD_NUMBER_OF_LANE) {
                     facing = Direction.FACING_UP;
                     frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
@@ -60,6 +77,7 @@ public class Move implements FrogCommand {
                 }
                 break;
             case S:
+
                 if (frog.getOccupiedLane() - verticalMovementValue >= 0) {
                     facing = Direction.FACING_DOWN;
                     frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter());
@@ -74,7 +92,7 @@ public class Move implements FrogCommand {
 
             default:
                 break;
-            }          
+            }
         }
 
     }

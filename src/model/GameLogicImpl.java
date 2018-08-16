@@ -60,6 +60,7 @@ public class GameLogicImpl implements GameLogic {
         checkCollision();
         frog.updateSpeed();
         frog.udpatePosition();
+        checkCollision();
     }
 
     @Override
@@ -68,7 +69,7 @@ public class GameLogicImpl implements GameLogic {
         if (collisions.checkCollision()) {
                 //remove life
                 frog.setLives(frog.getLives() - 1);
-                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);                
+                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
                 System.out.println("Collision! Frog lives:" + frog.getLives()); 
                 //decrease score
 
@@ -153,6 +154,14 @@ public class GameLogicImpl implements GameLogic {
      */
     public WorldCreator getWorldCreator() {
         return worldCreator;
+    }
+
+    /**
+     * Default getter for the InputHandler.
+     * @return InputHandler
+     */
+    public Move getInputHandler() {
+        return inputHandler;
     }
 
     /**************** REGISTER OBSERVERS ****************/

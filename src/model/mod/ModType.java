@@ -23,7 +23,15 @@ public enum ModType {
     * LEFT will move the frog RIGHT
     * RIGHT will move the frog LEFT
     */
-   INVERTEDCONTROLS(g -> { }, g -> { }, 600, 0.25),
+   INVERTEDCONTROLS(
+    g -> {
+      g.getInputHandler().setLateralMovementValue((-1) * g.getInputHandler().getLateralMovementValue());
+      g.getInputHandler().setVerticalMovementValue((-1) * g.getInputHandler().getVerticalMovementValue());
+   }, 
+    g -> { 
+      g.getInputHandler().setLateralMovementValue((-1) * g.getInputHandler().getLateralMovementValue());
+      g.getInputHandler().setVerticalMovementValue((-1) * g.getInputHandler().getVerticalMovementValue());
+    }, 600, 0.25),
 
    /**
     * LESSTIME malus simply subtracts some time from the timer.
@@ -39,7 +47,14 @@ public enum ModType {
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
     * bonus) doubles each of the frog's movement by two.
     */
-   DOUBLEJUMP(g -> { }, g -> { }, 600, 0.10),
+   DOUBLEJUMP(g -> {
+      g.getInputHandler().setLateralMovementValue(2 * g.getInputHandler().getLateralMovementValue());
+      g.getInputHandler().setVerticalMovementValue(2 * g.getInputHandler().getVerticalMovementValue());
+   }, 
+    g -> { 
+      g.getInputHandler().setLateralMovementValue(g.getInputHandler().getLateralMovementValue() / 2);
+      g.getInputHandler().setVerticalMovementValue(g.getInputHandler().getVerticalMovementValue() / 2);
+    }, 600, 0.10),
 
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
@@ -49,13 +64,15 @@ public enum ModType {
    /**
     * ADDLIFE adds a life to the frog.
     */
-   ADDLIFE(g -> { }, g -> { }, 1, 0.30),
+   ADDLIFE(g -> g.getFrog().setLives(g.getFrog().getLives() + 1), 
+            g -> { }, 1, 0.30),
 
    /**
     * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
     * the game ends.
     */
-   SUBTRACTLIFE(g -> { }, g -> { }, 1, 0.30);
+   SUBTRACTLIFE(g -> g.getFrog().setLives(g.getFrog().getLives() - 1), 
+                g -> { }, 1, 0.30);
 
 /********************************************************************************/
 

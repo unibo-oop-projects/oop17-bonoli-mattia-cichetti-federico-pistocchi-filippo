@@ -50,6 +50,7 @@ public class ModManagerImpl implements ModManager {
         this.activeMods.put(m, m.getModType().getTimeActive());
         m.getModType().getMod().execute(game);
         this.modsOnStage--;
+        System.out.println("Activated Mod: " + m.getModType().name());
     }
 
     /**/
@@ -87,9 +88,7 @@ public class ModManagerImpl implements ModManager {
             final ModType chosenType = Constants.MODARRAY[chosenTypeIndex];
             //System.out.println(chosenType.toString());
             if (spawnChance >= (1 - chosenType.getChance())) {
-
                 final int chosenLane = rand.nextInt(game.getWorld().getLane().size());
-
                 final double center = rand.nextDouble() 
                         * (Constants.WORLD_RIGHT_LIMIT - (GameObjectType.MOD.getWidth() / 2));
                 try {

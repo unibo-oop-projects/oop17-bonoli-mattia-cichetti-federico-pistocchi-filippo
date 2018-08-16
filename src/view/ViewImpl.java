@@ -178,4 +178,16 @@ public class ViewImpl implements View {
     public void addInput(final KeyCode k) {
         this.inputs.add(k);
     }
+
+    /**/
+    @Override
+    public void updateScore(final int newScore) {
+        Platform.runLater(() -> getGameScene().updateScore(newScore));
+    }
+
+    /**/
+    @Override
+    public void updateLives(final int newLives) {
+        Platform.runLater(() -> getGameScene().updateLives(newLives));
+    }
 }

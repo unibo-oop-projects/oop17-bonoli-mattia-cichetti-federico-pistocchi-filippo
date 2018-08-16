@@ -52,6 +52,18 @@ public interface View {
     void updateTimer(double newRemainingTime);
 
     /**
+     * Updates the score label.
+     * @param newScore 
+     */
+    void updateScore(int newScore);
+
+    /**
+     * Updates the Lives panel.
+     * @param newLives The new lives value.
+     */
+    void updateLives(int newLives);
+
+    /**
      * Gets the first input from a list of inputs collected during a single frame.
      * @return the first input.
      */
