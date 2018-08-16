@@ -115,9 +115,6 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
                 view.updateTimer((double) timerSec / GAME_TIME);
-                //update dens
-               // view.drawDens(game.getWorld().getDen().stream().map(d -> new Pair<>(d.getCenter(), true))
-                                                              //  .collect(Collectors.toList()));
                 //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
