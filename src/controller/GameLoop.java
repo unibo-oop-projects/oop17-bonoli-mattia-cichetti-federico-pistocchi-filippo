@@ -72,17 +72,15 @@ public class GameLoop extends Thread {
                 //update model
                 long start = System.currentTimeMillis();
                 game.update();
-                view.updateLives(game.getFrog().getLives());
-                view.updateScore((int) game.getScoreManager().getScore());
                 counter++;
                 if (counter == fps) {
                     //System.out.println("Time left: " + timerSec);
                     timerSec--;
                     counter = 0;
-                    if (timerSec == 0) {
-                        view.changeScene(GameScreen.ENDMENU);
-                        this.stopGameLoop();
-                    }
+                }
+                if (game.gameOver() || timerSec == 0) {
+                    view.changeScene(GameScreen.ENDMENU);
+                    this.stopGameLoop();
                 }
                 //drawing
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
@@ -115,6 +113,8 @@ public class GameLoop extends Thread {
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
                 view.updateTimer((double) timerSec / GAME_TIME);
+                view.updateLives(game.getFrog().getLives());
+                view.updateScore((int) game.getScoreManager().getScore());
                 //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
                 //keeping up
