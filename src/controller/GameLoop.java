@@ -9,9 +9,9 @@ import java.util.Set;
 
 import javafx.scene.input.KeyCode;
 import model.lane.LaneWithObstacles;
-import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 import model.GameLogic;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Direction;
 import utilities.GameObserver;
 import view.View;

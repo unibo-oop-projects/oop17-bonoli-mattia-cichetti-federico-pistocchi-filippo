@@ -4,9 +4,9 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import model.gameobject.GameObject;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModObstacle;
-import model.obstacle.GameObject;
 
 /**
  * This class is a template that handles Mods and lane types.

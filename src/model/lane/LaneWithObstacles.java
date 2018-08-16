@@ -3,8 +3,8 @@ package model.lane;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.obstacle.GameObject;
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObject;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 
 /**

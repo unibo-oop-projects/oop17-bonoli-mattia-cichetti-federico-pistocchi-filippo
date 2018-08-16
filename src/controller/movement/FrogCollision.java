@@ -3,12 +3,12 @@ package controller.movement;
 import java.util.Optional;
 
 import model.frog.Frog;
+import model.gameobject.GameObject;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.mod.ModObstacle;
-import model.obstacle.GameObject;
-import model.obstacle.GameObjectImpl.GameObjectType;
 
 /** 
  * Checks if the frog is colliding with any kind of obstacle.

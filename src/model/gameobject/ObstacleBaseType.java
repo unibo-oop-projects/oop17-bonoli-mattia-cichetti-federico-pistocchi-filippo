@@ -1,4 +1,4 @@
-package model.obstacle;
+package model.gameobject;
 
 /**
  * This enumeration represents the base type of an obstacle.

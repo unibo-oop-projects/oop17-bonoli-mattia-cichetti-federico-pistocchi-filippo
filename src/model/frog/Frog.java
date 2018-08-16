@@ -3,9 +3,9 @@
  */
 package model.frog;
 
+import model.gameobject.GameObject;
+import model.gameobject.ObstacleBaseType;
 import model.lane.LaneType;
-import model.obstacle.GameObject;
-import model.obstacle.ObstacleBaseType;
 import model.world.World;
 
 /**

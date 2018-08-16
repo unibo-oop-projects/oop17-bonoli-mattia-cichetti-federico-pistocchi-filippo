@@ -3,7 +3,7 @@ package model.lane;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.obstacle.GameObject;
+import model.gameobject.GameObject;
 
 /**
  * This class represents a lane where there's no obstacle.

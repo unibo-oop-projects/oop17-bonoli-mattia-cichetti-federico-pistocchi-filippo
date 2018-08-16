@@ -1,4 +1,4 @@
-package model.obstacle;
+package model.gameobject;
 
 import java.util.Iterator;
 

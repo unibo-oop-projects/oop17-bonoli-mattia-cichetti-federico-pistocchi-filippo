@@ -8,11 +8,11 @@ import java.util.Random;
 import java.util.stream.Collectors;
 
 import model.GameLogic;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.mod.ModType;
-import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
  * The default implementation for the ModManager.

@@ -4,8 +4,8 @@ import java.util.HashMap;
 import java.util.Map;
 
 import controller.GameDifficult;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.mod.ModType;
-import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
  * This is an utility class containing public constants.

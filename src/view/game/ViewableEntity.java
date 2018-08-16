@@ -1,6 +1,6 @@
 package view.game;
 
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Direction;
 
 /**

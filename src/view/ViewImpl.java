@@ -5,7 +5,7 @@ import javafx.geometry.Rectangle2D;
 import javafx.scene.input.KeyCode;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 import view.game.GameScene;
 import view.game.ViewableEntity;

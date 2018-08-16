@@ -2,9 +2,9 @@ package model.lane;
 
 import java.util.List;
 
+import model.gameobject.GameObject;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModObstacle;
-import model.obstacle.GameObject;
 
 /**
  * Lane interface represents the concept of a lane in the game world.

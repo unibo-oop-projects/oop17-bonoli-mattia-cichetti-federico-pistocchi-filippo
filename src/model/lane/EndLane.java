@@ -5,8 +5,8 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
-import model.obstacle.GameObject;
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObject;
+import model.gameobject.GameObjectImpl.GameObjectType;
 
 /**
  * The last lane of the field.

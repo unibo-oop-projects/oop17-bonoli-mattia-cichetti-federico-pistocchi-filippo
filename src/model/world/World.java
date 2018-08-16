@@ -2,8 +2,8 @@ package model.world;
 
 import java.util.List;
 
+import model.gameobject.GameObject;
 import model.lane.Lane;
-import model.obstacle.GameObject;
 
 
 /**

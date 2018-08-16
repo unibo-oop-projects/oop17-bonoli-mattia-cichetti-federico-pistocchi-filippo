@@ -1,8 +1,8 @@
-package model.obstacle;
+package model.gameobject;
 
 import java.util.Random;
 
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 
 /**

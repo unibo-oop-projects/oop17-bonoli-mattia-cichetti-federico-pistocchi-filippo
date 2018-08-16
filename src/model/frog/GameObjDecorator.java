@@ -1,9 +1,9 @@
 package model.frog;
 
-import model.obstacle.GameObject;
-import model.obstacle.ObstacleBaseType;
+import model.gameobject.GameObject;
+import model.gameobject.ObstacleBaseType;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Constants;
-import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
 * Decorator to add functionality required for the frog to a GameObject.

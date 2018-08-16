@@ -6,10 +6,10 @@ import static org.junit.Assert.fail;
 
 import org.junit.Test;
 
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModEntity;
 import model.mod.ModType;
-import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.world.WorldImpl;
 

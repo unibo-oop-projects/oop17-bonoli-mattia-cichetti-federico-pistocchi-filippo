@@ -2,9 +2,9 @@ package tests;
 
 import org.junit.Test;
 
-import model.obstacle.CentersIterator;
-import model.obstacle.TurtlePositionStrategy;
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.CentersIterator;
+import model.gameobject.TurtlePositionStrategy;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.world.WorldImpl;
 

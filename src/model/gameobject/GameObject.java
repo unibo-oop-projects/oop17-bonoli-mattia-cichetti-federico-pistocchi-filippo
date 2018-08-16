@@ -1,6 +1,6 @@
-package model.obstacle;
+package model.gameobject;
 
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObjectImpl.GameObjectType;
 
 /**
  * This interface represents an object in a lanes.

@@ -4,17 +4,17 @@ import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
+import model.gameobject.CentersIterator;
+import model.gameobject.GameObject;
+import model.gameobject.ObstacleBaseType;
+import model.gameobject.ObstaclePostionStrategy;
+import model.gameobject.TurtlePositionStrategy;
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.lane.EndLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
-import model.obstacle.CentersIterator;
-import model.obstacle.GameObject;
-import model.obstacle.ObstacleBaseType;
-import model.obstacle.ObstaclePostionStrategy;
-import model.obstacle.TurtlePositionStrategy;
-import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 
 /**
