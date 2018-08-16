@@ -86,6 +86,9 @@ public class ScoreManagerImpl implements ScoreManager {
     public void frogDies() {
         this.missingDifficultException();
         this.score += ScoreManagerImpl.POINT_PER_DEATH * this.scoreMultiplier;
+        if (score < 0) {
+            score = 0;
+        }
         this.laneReached = 0;
     }
 
