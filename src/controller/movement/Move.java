@@ -62,7 +62,8 @@ public class Move implements FrogCommand {
         if (inputs.isPresent()) {
             switch (inputs.get()) {
             case W:                                                                                              //TODO Changing controls ?
-                if (frog.getOccupiedLane() + verticalMovementValue < Constants.WORLD_NUMBER_OF_LANE) {
+                if (frog.getOccupiedLane() + verticalMovementValue < Constants.WORLD_NUMBER_OF_LANE 
+                        && frog.getOccupiedLane() + verticalMovementValue > 0) {
                     frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
                 }
                 break;
@@ -72,7 +73,8 @@ public class Move implements FrogCommand {
                 }
                 break;
             case S:
-                if (frog.getOccupiedLane() - verticalMovementValue >= 0) {
+                if (frog.getOccupiedLane() - verticalMovementValue >= 0
+                        && frog.getOccupiedLane() - verticalMovementValue < Constants.WORLD_NUMBER_OF_LANE) {
                     frog.moveTo(frog.getOccupiedLane() - verticalMovementValue, frog.getCenter());
                 }
                 break;
