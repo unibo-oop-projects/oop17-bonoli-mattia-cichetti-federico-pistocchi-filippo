@@ -12,7 +12,9 @@ import utilities.Constants;
 public class ObstaclePostionStrategy implements CentersIterator {
 
     private static final String ERROR_MESSAGE = "Must use TurtlePositionStrategy to manages turtle centers.";
-    private static final double MIN_DISTANCE = 10.0;
+    private static final double MIN_DISTANCE = 15.0;
+    private static final int RANDOM_DISTANCE = 5;
+
 
     private final GameObjectType obstacleType;
     private final double distance;
@@ -28,7 +30,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
             throw new UnsupportedOperationException(ObstaclePostionStrategy.ERROR_MESSAGE);
         }
         this.obstacleType = obstacleType;
-        this.distance = new Random().nextInt(10) + MIN_DISTANCE;
+        this.distance = new Random().nextInt(RANDOM_DISTANCE) + MIN_DISTANCE;
         this.numberOfObstacleCreated = 0;
         this.calculateNext();
     }
@@ -38,7 +40,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
      */
     @Override
     public boolean hasNext() {
-        return (this.nextCenter + this.obstacleType.getWidth() / 2) < Constants.WORLD_RIGHT_LIMIT;
+        return (this.nextCenter + this.obstacleType.getWidth() / 2) < (Constants.WORLD_RIGHT_LIMIT - this.obstacleType.getWidth());
     }
 
     /**

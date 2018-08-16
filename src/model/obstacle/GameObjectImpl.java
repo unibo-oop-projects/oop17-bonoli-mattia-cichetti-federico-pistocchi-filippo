@@ -60,7 +60,7 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         /**
          * 
          */
-        TURTLE(5.0, ObstacleBaseType.TURTLE),
+        TURTLE(6.0, ObstacleBaseType.TURTLE),
 
         /**
          * 
