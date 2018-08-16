@@ -182,12 +182,12 @@ public class ViewImpl implements View {
     /**/
     @Override
     public void updateScore(final int newScore) {
-        getGameScene().updateScore(newScore);
+        Platform.runLater(() -> getGameScene().updateScore(newScore));
     }
 
     /**/
     @Override
     public void updateLives(final int newLives) {
-        getGameScene().updateLives(newLives);
+        Platform.runLater(() -> getGameScene().updateLives(newLives));
     }
 }
