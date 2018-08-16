@@ -69,21 +69,21 @@ public class GameLogicImpl implements GameLogic {
     public void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
         FrogCollision collisions = new FrogCollision(frog, world);
         if (collisions.checkCollision()) {
-                //remove life
-                frog.setLives(frog.getLives() - 1);
-                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-                System.out.println("Collision! Frog lives:" + frog.getLives()); 
-                //decrease score
-
-                //if frog life == 0
-                if (frog.getLives() == 0) {
-                //end game
-                }
+            //remove life
+            frog.setLives(frog.getLives() - 1);
+            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+            System.out.println("Collision! Frog lives:" + frog.getLives()); 
+            //decrease score
+            score.frogDies();
+            //if frog life == 0
+            if (frog.getLives() == 0) {
+            //end game
+            }
         }
         if (collisions.denReached()) {
-                //reset frog
-                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-                //add score
+            //reset frog
+            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+            //add score
         }
         Optional<ModObstacle> mod = collisions.modCollision();
         if (mod.isPresent()) {
