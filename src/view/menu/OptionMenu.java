@@ -29,6 +29,7 @@ public class OptionMenu extends AbstractScene {
         final Button back = new Button("Back");
         final Label resLabel = new Label("Resizable Window (glitches may happen!)");
         final CheckBox resOpt = new CheckBox();
+        resOpt.setSelected(false);
         final Label difLabel = new Label("Difficulty Level");
         final ChoiceBox<GameDifficult> difOpt = new ChoiceBox<>();
         difOpt.getItems().addAll(GameDifficult.values());
