@@ -68,9 +68,7 @@ public class Move implements FrogCommand {
 
             default:
                 break;
-            }
-            System.out.println("New frog position:" + frog.getCenter() + " ; " + frog.getOccupiedLane());
-
+            }          
         }
 
     }

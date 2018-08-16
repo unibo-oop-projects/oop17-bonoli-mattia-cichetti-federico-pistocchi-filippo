@@ -38,20 +38,24 @@ public class FrogCollision {
      * @return true if the frog is hitting an obstacle or is in the river, false otherwise. 
      */
     public boolean checkCollision() {
+        boolean onLog = false;
         if (currentLane.getLaneType() == LaneType.STREET) {
             for (GameObject gameObject : currentLane.getObstacle()) {
                 if (gameObject.isColliding(frog)) {              //If the frog IS colliding on the STREET, meaning that it hit a car 
                     return true;                                                                                                        //return TRUE
                 }
             }
-        } else if (currentLane.getLaneType() == LaneType.RIVER) {
-                    for (GameObject gameObject : currentLane.getObstacle()) {
-                        if (gameObject.isColliding(frog)) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
-                            return false;                                                                                                //return TRUE
-                        }else {return true;}
-                    }
+        }
+
+        if (currentLane.getLaneType() == LaneType.RIVER) {
+            for (GameObject gameObject : currentLane.getObstacle()) {
+                if (gameObject.isColliding(frog)) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
+                    onLog = true;                                                                                                //return TRUE
                 }
-        return false;
+            }
+            return (onLog) ?  false :  true;
+        }
+        return false; 
     }
 
     /**
