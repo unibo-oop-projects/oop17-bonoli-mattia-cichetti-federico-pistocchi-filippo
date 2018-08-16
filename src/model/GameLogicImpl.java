@@ -18,7 +18,7 @@ import utilities.GameObserver;
  *
  */
 public class GameLogicImpl implements GameLogic {
-    private static final int STARTING_LANE = 12;
+    private static final int STARTING_LANE = 0;
     private static final int STARTING_LIVES = 3;
 
     private final Set<GameObserver> observers;
