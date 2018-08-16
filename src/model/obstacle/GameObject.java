@@ -37,4 +37,10 @@ public interface GameObject {
      */
     ObstacleBaseType getBaseType();
 
+    /**
+     * An object describing the space occupied by a GameObject.
+     * @return the bounding box of the GameObjects.
+     */
+    GameObjectBoundingBox getBoundingBox();
+
 }

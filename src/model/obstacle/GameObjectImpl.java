@@ -198,4 +198,9 @@ public final class GameObjectImpl implements GameObject { // NOPMD
         }
         return obstacleType == other.obstacleType;
     }
+
+    @Override
+    public GameObjectBoundingBox getBoundingBox() {
+        return new GameObjectBoundingBox(this);
+    }
 }
