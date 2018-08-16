@@ -105,9 +105,9 @@ public class GameLoop extends Thread {
                         d.getGameObjectType(), d.getCenter(), Constants.WORLD_NUMBER_OF_LANE - 1, 
                                 Direction.FACING_RIGHT)));
 
-                entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 
-                        (Constants.WORLD_RIGHT_LIMIT - Constants.WORLD_LEFT_LIMIT) / 2, 
-                        0, Direction.FACING_UP));
+                entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
+                        game.getFrog().getCenter(), 
+                        game.getFrog().getOccupiedLane(), Direction.FACING_UP));
 
                 //draw view
                 view.draw(entityToDraw);
