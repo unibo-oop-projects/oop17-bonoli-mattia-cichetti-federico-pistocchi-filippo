@@ -8,6 +8,7 @@ import java.util.Random;
 
 import controller.GameDifficult;
 import model.obstacle.GameObjectImpl.GameObjectType;
+import model.obstacle.ObstacleBaseType;
 import model.world.World;
 import model.world.WorldImpl;
 import utilities.Constants;
@@ -28,14 +29,19 @@ public class WorldCreatorImpl implements WorldCreator {
     private GameDifficult diff = GameDifficult.EASY;
 
     /**
-     * factory constructor.
+     * constructor.
      */
     public WorldCreatorImpl() {
         rand = new Random();
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
-        riverObst.addAll(Arrays.asList(GameObjectType.BIG_LOG, GameObjectType.MEDIUM_LOG, GameObjectType.SMALL_LOG));
-        roadObst.addAll(Arrays.asList(GameObjectType.PURPLE_CAR, GameObjectType.RACE_CAR, GameObjectType.TRUCK, GameObjectType.WHITE_CAR, GameObjectType.YELLOW_CAR));
+        for (GameObjectType t : GameObjectType.values()) {
+            if (t.getBaseType() == ObstacleBaseType.LOG) {
+                riverObst.add(t);
+            } else if (t.getBaseType() == ObstacleBaseType.VEHICLE) {
+                roadObst.add(t);
+            }
+        }
     }
     /**
      * creates a new randomic world.
