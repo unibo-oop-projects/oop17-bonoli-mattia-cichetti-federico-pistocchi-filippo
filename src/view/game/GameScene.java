@@ -211,7 +211,7 @@ public class GameScene extends AbstractGameScene {
     }
 
     private void draw(final ViewableEntity entity) {
-        final LaneView lane = lanes.get(lanes.size() - 1 - entity.getLaneNum());
+        final LaneView lane = lanes.get(lanes.size() - 1 - entity.getLaneNum());                        //TODO check for OOB, error: pastebin.com/xrDFiHa2
         final String texture = Constants.TEXTURES.get(entity.getType());
         try {
             final Image img = getImage(texture);
