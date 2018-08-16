@@ -55,6 +55,7 @@ public class GameLogicImpl implements GameLogic {
     public void update() {
         world.getLane().forEach(l -> l.update());
         score.frogMovedSuccesfully(frog.getOccupiedLane());
+        frog.updateSpeed();
     }
 
     @Override
