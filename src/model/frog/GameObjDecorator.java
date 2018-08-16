@@ -2,6 +2,7 @@ package model.frog;
 
 import model.obstacle.GameObject;
 import model.obstacle.ObstacleBaseType;
+import utilities.Constants;
 import model.obstacle.GameObjectImpl.GameObjectType;
 
 /**
@@ -94,7 +95,9 @@ public abstract class GameObjDecorator implements GameObject {
     * Move the object based on the set position.
     */
     public void udpatePosition() {
-        gameObject.setCenter(gameObject.getCenter() + this.speed);
+        if ((gameObject.getCenter() + this.speed) >= Constants.WORLD_LEFT_LIMIT && (gameObject.getCenter() + this.speed) <= Constants.WORLD_RIGHT_LIMIT) {
+            gameObject.setCenter(gameObject.getCenter() + this.speed);
+        }
     }
 
     /**

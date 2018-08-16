@@ -46,9 +46,9 @@ public class FrogCollision {
             }
         } else if (currentLane.getLaneType() == LaneType.RIVER) {
                     for (GameObject gameObject : currentLane.getObstacle()) {
-                        if (!gameObject.isColliding(frog)) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
-                            return true;                                                                                                //return TRUE
-                        }
+                        if (gameObject.isColliding(frog)) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
+                            return false;                                                                                                //return TRUE
+                        }else {return true;}
                     }
                 }
         return false;

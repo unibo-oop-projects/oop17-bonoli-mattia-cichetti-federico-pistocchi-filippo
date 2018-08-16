@@ -57,8 +57,9 @@ public class GameLogicImpl implements GameLogic {
     public void update() {
         world.getLane().forEach(l -> l.update());
         score.frogMovedSuccesfully(frog.getOccupiedLane());
+        checkCollision();
         frog.updateSpeed();
-        checkCollision();                                                       
+        frog.udpatePosition();
     }
 
     @Override
