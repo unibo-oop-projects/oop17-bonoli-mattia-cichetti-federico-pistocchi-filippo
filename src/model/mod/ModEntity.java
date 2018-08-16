@@ -93,11 +93,4 @@ public class ModEntity implements ModObstacle {
         }
         return true;
     }
-
-    @Override
-    public GameObjectBoundingBox getBoundingBox() {
-        // TODO either implement this, leave it empty or change GameObject Interface
-        return null;
-    }
-
 }

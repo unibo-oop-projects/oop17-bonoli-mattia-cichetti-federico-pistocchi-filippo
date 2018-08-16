@@ -57,10 +57,4 @@ public class Frog extends GameObjDecorator {
     public final boolean denReached() {
         return (world.getLane().size() <= super.getOccupiedLane());
     }
-
-    @Override
-    public GameObjectBoundingBox getBoundingBox() {
-        // TODO either implement this, leave it empty or change GameObject Interface
-        return null;
-    }
 }

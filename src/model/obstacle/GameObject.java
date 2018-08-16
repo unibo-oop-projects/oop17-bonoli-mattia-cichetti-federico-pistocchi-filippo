@@ -38,9 +38,13 @@ public interface GameObject {
     ObstacleBaseType getBaseType();
 
     /**
-     * An object describing the space occupied by a GameObject.
-     * @return the bounding box of the GameObjects.
+     * Returns true if this Game Object and the one provided are colliding.
+     * @param gameObject the Game Object to use for the collision check.
+     * @return true if the objects collide, false otherwise
      */
-    GameObjectBoundingBox getBoundingBox();
+    default boolean isColliding(GameObject gameObject) {
+        return (gameObject.getCenter() + gameObject.getWidth() / 2 <= this.getCenter() - gameObject.getWidth() / 2
+                || gameObject.getCenter() - gameObject.getWidth() / 2 >= this.getCenter() + gameObject.getWidth() / 2);
+    }
 
 }

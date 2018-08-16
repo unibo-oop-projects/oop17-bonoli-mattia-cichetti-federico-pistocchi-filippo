@@ -9,6 +9,8 @@ import model.lane.LaneType;
 import model.mod.ModObstacle;
 import model.mod.ModType;
 import model.obstacle.GameObject;
+import model.obstacle.GameObjectImpl;
+import model.obstacle.GameObjectImpl.GameObjectType;
 
 /** 
  * Checks if the frog is colliding with any kind of obstacle.
@@ -40,13 +42,13 @@ public class FrogCollision {
     public boolean checkCollision() {
         if (currentLane.getLaneType() == LaneType.STREET) {
             for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.getBoundingBox().isColliding(gameObject.getBoundingBox(), frog.getBoundingBox())) {              //If the frog IS colliding on the STREET, meaning that it hit a car 
+                if (gameObject.isColliding(frog)) {              //If the frog IS colliding on the STREET, meaning that it hit a car 
             return true;                                                                                                        //return TRUE
                 }
             }
         } else if (currentLane.getLaneType() == LaneType.RIVER) {
                     for (GameObject gameObject : currentLane.getObstacle()) {
-                        if (!gameObject.getBoundingBox().isColliding(gameObject.getBoundingBox(), frog.getBoundingBox())) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
+                        if (!gameObject.isColliding(frog)) {     //If the frog IS NOT colliding on the RIVER, meaning that it missed the log
                     return true;                                                                                                //return TRUE
                         }
                     }
@@ -61,7 +63,7 @@ public class FrogCollision {
     public boolean denReached() {
         if (currentLane.getLaneType() == LaneType.END_LANE) {
             for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.getBoundingBox().isColliding(gameObject.getBoundingBox(), frog.getBoundingBox())) {              //If the frog IS colliding on the END_LANE, meaning it reached a den
+                if (gameObject.isColliding(frog) && gameObject.getGameObjectType() == GameObjectType.EMPTY_DEN) {              //If the frog IS colliding on the END_LANE, meaning it reached a den
                     return true;                                                                                                //return TRUE
                 }
             }
@@ -75,7 +77,7 @@ public class FrogCollision {
      */
     public Optional<ModObstacle> modCollision() {
         for (ModObstacle modObject : currentLane.getMods()) {
-            if (modObject.getBoundingBox().isColliding(modObject.getBoundingBox(), frog.getBoundingBox())) {
+            if (modObject.isColliding(frog)) {
                 //If the frog IS colliding a mod on any lane
                 currentLane.getMods().remove(modObject);
                 return Optional.of(modObject);                                                                                  //return TRUE
