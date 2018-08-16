@@ -38,7 +38,7 @@ public class MainMenu extends AbstractScene {
         final Button leaderboard = new Button("LEADERBOARD");
         final Button exit = new Button("EXIT");
         final Button credits = new Button("CREDITS");
-        final Button rules = new Button("ISTRUCTIONS");
+        final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
         box.setAlignment(Pos.CENTER);
         box.setSpacing(30);

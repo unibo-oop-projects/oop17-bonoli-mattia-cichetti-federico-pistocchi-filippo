@@ -71,7 +71,7 @@ public class ModManagerImpl implements ModManager {
             }
         }
         if (counter >= modDelay && modsOnStage < MOD_LIMIT) {
-            System.out.println("Trying to add mod");
+            //System.out.println("Trying to add mod");
             tryAddingMod();
             counter = 0;
         }

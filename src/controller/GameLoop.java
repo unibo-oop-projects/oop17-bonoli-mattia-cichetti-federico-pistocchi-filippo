@@ -76,7 +76,7 @@ public class GameLoop extends Thread {
                 view.updateScore((int) game.getScoreManager().getScore());
                 counter++;
                 if (counter == fps) {
-                    System.out.println("Time left: " + timerSec);
+                    //System.out.println("Time left: " + timerSec);
                     timerSec--;
                     counter = 0;
                     if (timerSec == 0) {
@@ -109,7 +109,7 @@ public class GameLoop extends Thread {
 
                 entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
                         game.getFrog().getCenter(), 
-                        game.getFrog().getOccupiedLane(), Direction.FACING_UP));
+                        game.getFrog().getOccupiedLane(), game.getInputHandler().getFacing()));
 
                 //draw view
                 view.draw(entityToDraw);
