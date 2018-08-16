@@ -45,13 +45,13 @@ public class Move implements FrogCommand {
     public void execute(final Frog frog, final Optional<KeyCode> inputs) {
         if (inputs.isPresent()) {
             switch (inputs.get()) {
-            case W:                                                                                                                                                      //TODO Changing controls ?
+            case W:                                                                                              //TODO Changing controls ?
                 if (frog.getOccupiedLane() + verticalMovementValue < Constants.WORLD_NUMBER_OF_LANE) {
-                    frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());                                                                      //TODO Check direction
+                    frog.moveTo(frog.getOccupiedLane() + verticalMovementValue, frog.getCenter());
                 }
                 break;
             case A:
-                if (frog.getCenter() - lateralMovementValue >= Constants.WORLD_LEFT_LIMIT && frog.getCenter() - lateralMovementValue <= Constants.WORLD_RIGHT_LIMIT) {    //TODO Check checks
+                if (frog.getCenter() - lateralMovementValue >= Constants.WORLD_LEFT_LIMIT && frog.getCenter() - lateralMovementValue <= Constants.WORLD_RIGHT_LIMIT) {
                     frog.moveTo(frog.getOccupiedLane(), frog.getCenter() - lateralMovementValue);
                 }
                 break;

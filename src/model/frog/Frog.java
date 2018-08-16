@@ -5,7 +5,6 @@ package model.frog;
 
 import model.lane.LaneType;
 import model.obstacle.GameObject;
-import model.obstacle.GameObjectBoundingBox;
 import model.obstacle.ObstacleBaseType;
 import model.world.World;
 
@@ -14,7 +13,7 @@ import model.world.World;
  */
 public class Frog extends GameObjDecorator {
 
-    private World world;
+    private final World world;
 
     /**
      * @param world The world the frog is in

@@ -7,9 +7,7 @@ import model.world.World;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.mod.ModObstacle;
-import model.mod.ModType;
 import model.obstacle.GameObject;
-import model.obstacle.GameObjectImpl;
 import model.obstacle.GameObjectImpl.GameObjectType;
 
 /** 

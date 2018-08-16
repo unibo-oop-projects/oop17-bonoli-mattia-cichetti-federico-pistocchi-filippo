@@ -1,7 +1,6 @@
 package model.mod;
 
 import model.obstacle.GameObject;
-import model.obstacle.GameObjectBoundingBox;
 import model.obstacle.ObstacleBaseType;
 import model.obstacle.GameObjectImpl.GameObjectType;
 
