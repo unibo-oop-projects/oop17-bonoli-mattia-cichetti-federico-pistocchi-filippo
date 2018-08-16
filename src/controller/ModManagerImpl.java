@@ -13,7 +13,6 @@ import model.mod.ModEntity;
 import model.mod.ModObstacle;
 import model.mod.ModType;
 import model.obstacle.GameObjectImpl.GameObjectType;
-import model.world.World;
 
 /**
  * The default implementation for the ModManager.
@@ -38,7 +37,7 @@ public class ModManagerImpl implements ModManager {
     public ModManagerImpl(final GameLoop g, final long defaultModDelay) {
         this.activeMods = new HashMap<>();
         g.registerObserver(i -> this.tick());
-        /* g.getCollisionManager().registerObserver(m -> activateMod(m));*/
+        g.getGame().registerObserver(m ->  this.activateMod((ModObstacle) m));
         this.game = g.getGame();
         this.modDelay = defaultModDelay;
         this.counter = 0;

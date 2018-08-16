@@ -7,6 +7,7 @@ import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.score.ScoreManager;
 import model.world.World;
+import utilities.GameObserver;
 
 /**
  * public interface for game logic class.
@@ -67,4 +68,9 @@ public interface GameLogic {
      */
     WorldCreator getWorldCreator();
 
+    /**
+     * Adds an Observer to the GameLogic (may be used for collisions).
+     * @param g GameObserver 
+     */
+    void registerObserver(GameObserver g);
 }

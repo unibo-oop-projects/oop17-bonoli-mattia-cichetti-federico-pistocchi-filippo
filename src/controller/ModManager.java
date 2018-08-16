@@ -2,7 +2,7 @@ package controller;
 
 import model.GameLogic;
 import model.mod.ModObstacle;
-import model.world.World;
+import utilities.GameObserver;
 
 /**
  * A ModManager is used to keep Mods in execution for long periods of time.

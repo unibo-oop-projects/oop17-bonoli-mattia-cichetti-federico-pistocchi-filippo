@@ -1,5 +1,7 @@
 package controller.movement;
 
+import java.util.Optional;
+
 import model.frog.Frog;
 import model.world.World;
 import model.lane.Lane;
@@ -71,12 +73,14 @@ public class FrogCollision {
      * Checks if the frog has hit a mod.
      * @return true if the frog hit a mod, NULL otherwise.
      */
-    public ModType modCollision() {
+    public Optional<ModObstacle> modCollision() {
         for (ModObstacle modObject : currentLane.getMods()) {
-            if (modObject.getBoundingBox().isColliding(modObject.getBoundingBox(), frog.getBoundingBox())) {                    //If the frog IS colliding a mod on any lane
-                return modObject.getModType();                                                                                  //return TRUE
+            if (modObject.getBoundingBox().isColliding(modObject.getBoundingBox(), frog.getBoundingBox())) {
+                //If the frog IS colliding a mod on any lane
+                currentLane.getMods().remove(modObject);
+                return Optional.of(modObject);                                                                                  //return TRUE
             }
         }
-        return null;
+        return Optional.empty();
     }
 }

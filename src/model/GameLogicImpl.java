@@ -1,25 +1,27 @@
 package model;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 import controller.GameDifficult;
 import controller.movement.FrogCollision;
 import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
-import model.mod.ModType;
-import model.obstacle.GameObject;
 import model.obstacle.GameObjectImpl.GameObjectType;
 import model.score.ScoreManager;
 import model.score.ScoreManagerImpl;
 import model.world.World;
+import utilities.GameObserver;
 /**
  *
  */
 public class GameLogicImpl implements GameLogic {
     private static final int STARTING_LANE = 12;
     private static final int STARTING_LIVES = 3;
-    
+
+    private final Set<GameObserver> observers;
     private World world;
     private Frog frog;
     private ScoreManager score;
@@ -34,6 +36,7 @@ public class GameLogicImpl implements GameLogic {
         inputHandler = new Move();
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
+        observers = new HashSet<>();
     }
 
     /**/
@@ -58,22 +61,21 @@ public class GameLogicImpl implements GameLogic {
         FrogCollision collisions = new FrogCollision(frog, world);
         if (collisions.checkCollision()) {
                 //remove life
-                frog.setLives(frog.getLives()-1);                               //Lives needs to be set prior to this point, maybe based on difficulty ? For now used a constant
+                frog.setLives(frog.getLives() - 1);                               //Lives needs to be set prior to this point, maybe based on difficulty ? For now used a constant
                 //decrease score
-                
+
                 //if frog life == 0
-                if(frog.getLives() == 0) {
+                if (frog.getLives() == 0) {
                 //end game
-                }    
+                }
         }
         if (collisions.denReached()) {
                 //reset frog
                 frog.moveTo(STARTING_LANE, 0.0);
                 //add score
         }
-        ModType modHit = collisions.modCollision();
-        if (modHit != null) {
-                //execute mod
+        if (collisions.modCollision().isPresent()) {
+            observers.forEach(o -> o.update(collisions.modCollision().get()));
         }
     }
 
@@ -142,5 +144,12 @@ public class GameLogicImpl implements GameLogic {
      */
     public WorldCreator getWorldCreator() {
         return worldCreator;
+    }
+
+    /**************** REGISTER OBSERVERS ****************/
+    /**/
+    @Override
+    public void registerObserver(final GameObserver g) {
+        this.observers.add(g);
     }
 }

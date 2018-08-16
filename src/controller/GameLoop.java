@@ -13,6 +13,7 @@ import model.obstacle.GameObjectImpl.GameObjectType;
 import utilities.Constants;
 import model.GameLogic;
 import utilities.Direction;
+import utilities.GameObserver;
 import view.View;
 import view.ViewImpl.GameScreen;
 import view.game.ViewableEntity;
@@ -96,14 +97,14 @@ public class GameLoop extends Thread {
                     }
                     game.getWorld().getLane().get(lane).getMods().forEach(m -> {
                         entityToDraw.add(new ViewableEntity(m.getGameObjectType(),
-                                m.getCenter(), game.getWorld().getLane().size() - lane, 
+                                m.getCenter(), lane, 
                                 Direction.FACING_LEFT));
                     });
                 }
                 game.getWorld().getDen().forEach(d -> densToDraw.add(new ViewableEntity(
                         d.getGameObjectType(), d.getCenter(), Constants.WORLD_NUMBER_OF_LANE - 1, 
                                 Direction.FACING_RIGHT)));
-                
+
                 entityToDraw.add(new ViewableEntity(GameObjectType.FROG, 
                         (Constants.WORLD_RIGHT_LIMIT - Constants.WORLD_LEFT_LIMIT) / 2, 
                         0, Direction.FACING_UP));
