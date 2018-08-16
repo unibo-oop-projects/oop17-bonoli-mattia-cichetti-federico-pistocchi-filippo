@@ -23,10 +23,6 @@ public interface GameLogic {
      */
     void update();
     /**
-     * check if a collision happened in a frame. 
-     */
-    void checkCollision();
-    /**
      * get the user input.
      */
     void registerInput(Optional<KeyCode> input);

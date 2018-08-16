@@ -64,9 +64,8 @@ public class GameLogicImpl implements GameLogic {
         frog.udpatePosition();
         checkCollision();
     }
-
-    @Override
-    public void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
+    
+    private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
         FrogCollision collisions = new FrogCollision(frog, world);
         if (collisions.checkCollision()) {
             //remove life
