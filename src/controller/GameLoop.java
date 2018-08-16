@@ -72,6 +72,8 @@ public class GameLoop extends Thread {
                 //update model
                 long start = System.currentTimeMillis();
                 game.update();
+                view.updateLives(game.getFrog().getLives());
+                view.updateScore((int) game.getScoreManager().getScore());
                 counter++;
                 if (counter == fps) {
                     System.out.println("Time left: " + timerSec);
