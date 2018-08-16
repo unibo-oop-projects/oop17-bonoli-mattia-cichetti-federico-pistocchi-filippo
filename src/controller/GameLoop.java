@@ -82,7 +82,7 @@ public class GameLoop extends Thread {
                     counter = 0;
                 }
                 if (game.gameOver() || timerSec == 0) {
-                    leaderboardManager.setNewScore((int) game.getScoreManager().getScore());
+                    leaderboardManager.setPartialScore((int) game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
                     this.stopGameLoop();
                 }
