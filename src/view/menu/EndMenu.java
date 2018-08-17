@@ -63,6 +63,7 @@ public class EndMenu extends AbstractScene {
                 bottomBox.setVisible(true);
                 view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
             }
+            save.setDisable(true);
         });
         exit.setOnAction(e -> Platform.exit());
     }
