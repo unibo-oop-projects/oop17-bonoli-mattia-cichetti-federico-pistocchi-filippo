@@ -17,4 +17,9 @@ public interface ModManager {
      * Tick is called once per GameLoop cycle and decreases the time-to-live of each active Mod.
      */
     void tick();
+
+    /**
+     * Cleans all active mods.
+     */
+    void clean();
 }

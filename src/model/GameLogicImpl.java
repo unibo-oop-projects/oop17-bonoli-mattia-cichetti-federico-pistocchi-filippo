@@ -26,10 +26,6 @@ public class GameLogicImpl implements GameLogic {
      * starting width, default is half lane.
      */
     public static final double STARTING_WIDTH = 50.0;
-    /**
-     * starting time.
-     */
-    public static final int STARTING_GAME_TIME = 120;
 
     private final Set<GameObserver> observers;
     private World world;
@@ -57,7 +53,7 @@ public class GameLogicImpl implements GameLogic {
         world = worldCreator.createWorld();
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         frog.setLives(STARTING_LIVES);
-        gameTime = STARTING_GAME_TIME;
+        gameTime = Constants.STARTING_GAME_TIME;
     }
 
     /**/
@@ -72,7 +68,7 @@ public class GameLogicImpl implements GameLogic {
     /**/
     @Override
     public boolean gameOver() {
-        if (frog.getLives() == 0 || gameTime == 0) {
+        if (frog.getLives() <= 0 || gameTime <= 0) {
             return true;
         }
         return false;
@@ -116,12 +112,12 @@ public class GameLogicImpl implements GameLogic {
             worldCreator.setDifficult(GameDifficult.HARD);
         }
         this.world = worldCreator.createWorld();
-        gameTime = STARTING_GAME_TIME;
+        gameTime = Constants.STARTING_GAME_TIME;
     }
     /**/
     @Override
-    public void advanceTime() {
-       gameTime--;
+    public void advanceTime(final int toDec) {
+       gameTime -= toDec;
     }
     /**/
     @Override
@@ -168,14 +164,6 @@ public class GameLogicImpl implements GameLogic {
      */
     public GameDifficult getDifficult() {
         return diff;
-    }
-
-    /**
-     * Default getter for the WorldCreator.
-     * @return worldCreator
-     */
-    public WorldCreator getWorldCreator() {
-        return worldCreator;
     }
 
     /**

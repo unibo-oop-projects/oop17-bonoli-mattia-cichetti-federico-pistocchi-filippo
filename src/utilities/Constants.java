@@ -41,6 +41,11 @@ public final class Constants {
     public static final int WORLD_NUMBER_OF_ROADS = 5;
 
     /**
+     * starting time.
+     */
+    public static final int STARTING_GAME_TIME = 120;
+
+    /**
      * This is an array containing all the available ModTypes.
      */
     public static final ModType[] MODARRAY = ModType.values();

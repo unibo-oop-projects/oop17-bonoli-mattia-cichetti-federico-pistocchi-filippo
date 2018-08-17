@@ -106,6 +106,13 @@ public class ModManagerImpl implements ModManager {
         }
     }
 
+    /**/
+    @Override
+    public void clean() {
+        activeMods.entrySet().forEach(m -> m.getKey().getModType().getFixer().execute(game));
+        activeMods.clear();
+    }
+
     private void showOnView(final ModType m) {
         g.getView().setModText(m.name());
     }
@@ -113,5 +120,4 @@ public class ModManagerImpl implements ModManager {
     private void clearView() {
         g.getView().clearModText();
     }
-
 }

@@ -38,9 +38,10 @@ public interface GameLogic {
      */
     void advanceLevel();
     /**
-     * decrease time of 1 sec.
+     * decrease time of toDec sec.
+     * @param toDec seconds to remove to the timer
      */
-    void advanceTime();
+    void advanceTime(int toDec);
     /**
      * getter for remaining time.
      * @return time left
@@ -74,12 +75,6 @@ public interface GameLogic {
      * @return difficult
      */
     GameDifficult getDifficult();
-
-    /**
-     * Default getter for the WorldCreator.
-     * @return worldCreator
-     */
-    WorldCreator getWorldCreator();
 
     /**
      * Default getter for the InputHandler.

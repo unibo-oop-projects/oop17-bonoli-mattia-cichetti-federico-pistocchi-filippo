@@ -72,7 +72,7 @@ public class GameLoop extends Thread {
                 game.update();
                 counter++;
                 if (counter == fps) {
-                    game.advanceTime();
+                    game.advanceTime(1);
                     counter = 0;
                 }
                 if (game.gameOver()) {
@@ -110,7 +110,7 @@ public class GameLoop extends Thread {
                 //draw view
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
-                view.updateTimer((double) game.getTime() / GameLogicImpl.STARTING_GAME_TIME);
+                view.updateTimer((double) game.getTime() / Constants.STARTING_GAME_TIME);
                 view.updateLives(game.getFrog().getLives());
                 view.updateScore(game.getScoreManager().getScore());
                 //update observers

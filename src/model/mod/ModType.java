@@ -1,6 +1,7 @@
 package model.mod;
 
 import model.GameLogicImpl;
+import utilities.Constants;
 
 /**
  * Enumeration of Mod types. Differences between Mod types will determine 
@@ -38,7 +39,7 @@ public enum ModType {
    /**
     * LESSTIME malus simply subtracts some time from the timer.
     */
-   LESSTIME(g -> { }, g -> { }, 1, 0.60),
+   LESSTIME(g -> g.advanceTime(Constants.STARTING_GAME_TIME / 15), g -> { }, 1, 0.60),
 
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.

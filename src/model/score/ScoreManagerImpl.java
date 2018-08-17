@@ -10,7 +10,7 @@ public class ScoreManagerImpl implements ScoreManager {
 
     private static final int POINT_PER_LANE = 5;
     private static final int POINT_PER_DEN = 50;
-    private static final int POINT_PER_DEATH = -40;
+    private static final int POINT_PER_DEATH = -30;
 
     private int score;
     private int laneReached;
