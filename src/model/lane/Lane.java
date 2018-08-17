@@ -2,15 +2,15 @@ package model.lane;
 
 import java.util.List;
 
+import model.gameobject.GameObject;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModObstacle;
-import model.obstacle.GameObject;
 
 /**
  * Lane interface represents the concept of a lane in the game world.
  * A lane can have obstacles that move at a given speed and mods which do not move but
  * can change parameters of the game itself.
- * There are also different lane types (street lanes or river lanes for example).
+ * There are also different lane types (street lanes, river lanes, safe lane and end lane).
  */
 public interface Lane {
 
@@ -46,7 +46,7 @@ public interface Lane {
      * @param m The mod to remove.
      * @throws IllegalStateException when mod is not present on the lane.
      */
-    void removeMod(ModObstacle m) throws IllegalStateException;
+    void removeMod(ModObstacle m);
 
     /**
      * @return the speed of obstacles in the lane. 

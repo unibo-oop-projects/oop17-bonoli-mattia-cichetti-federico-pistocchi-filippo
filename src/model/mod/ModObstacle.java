@@ -1,6 +1,6 @@
 package model.mod;
 
-import model.obstacle.GameObject;
+import model.gameobject.GameObject;
 
 /**
  * ModObstacle is an extension of Obstacle that allows other elements to get the ModType from the ModEntity.

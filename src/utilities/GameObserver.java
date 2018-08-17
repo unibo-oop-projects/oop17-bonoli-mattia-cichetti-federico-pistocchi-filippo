@@ -1,4 +1,4 @@
-package controller;
+package utilities;
 
 /**
  * This is a functional interface used by components external to the GameLoop to be notified of events.

@@ -2,6 +2,8 @@ package view.menu;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -20,6 +22,7 @@ public class LeaderboardMenu extends AbstractScene {
 
     private final List<Label> labels;
     private final VBox scoreBox;
+    private View view;
 
     /**
      * @param width of the scene
@@ -28,7 +31,7 @@ public class LeaderboardMenu extends AbstractScene {
      */
     public LeaderboardMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
-        final View view = v;
+        view = v;
         final BorderPane pane = (BorderPane) getRoot();
         labels = new ArrayList<>();
         final Button back = new Button("BACK");
@@ -45,10 +48,22 @@ public class LeaderboardMenu extends AbstractScene {
         HBox.setMargin(back, new Insets(50));
         BorderPane.setAlignment(btnBox, Pos.BOTTOM_CENTER);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
+        reset.setOnAction(e -> {
+            view.getController().getLeaderboardManager().resetAllScore();
+            Platform.runLater(() -> this.initialize());
+        });
     }
 
-    @Override
+    /**
+     * scene initialization.
+     */
     public void initialize() {
-        
+        labels.clear();
+        scoreBox.getChildren().clear();
+        view.getController().getLeaderboardManager().getScoreList().forEach(s -> labels.add(new Label(s.getX() + " - " + s.getY())));
+        if (labels.isEmpty()) {
+            labels.add(new Label("NO SCORE YET"));
+        }
+        labels.forEach(l -> scoreBox.getChildren().add(l));
     }
 }

@@ -10,8 +10,8 @@ import java.util.stream.Collectors;
 
 import org.junit.Test;
 
+import model.gameobject.GameObjectImpl.GameObjectType;
 import model.lane.LaneType;
-import model.obstacle.GameObjectImpl.GameObjectType;
 import model.world.World;
 import model.world.WorldImpl;
 
