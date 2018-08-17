@@ -11,6 +11,7 @@ import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.gameobject.GameObject;
 import model.gameobject.GameObjectImpl.GameObjectType;
+import model.lane.LaneType;
 import model.mod.ModObstacle;
 import model.score.ScoreManager;
 import model.score.ScoreManagerImpl;
@@ -93,6 +94,13 @@ public class GameLogicImpl implements GameLogic {
             //reset frog
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
             //add score
+        } else { 
+            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE) {
+                frog.setLives(frog.getLives() - 1);
+                frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+                System.out.println("Collision! Frog lives:" + frog.getLives()); 
+                score.frogDies();                
+            }
         }
         Optional<ModObstacle> mod = collisions.modCollision();
         if (mod.isPresent()) {
