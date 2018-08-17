@@ -91,7 +91,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
      * @return true if could be added in list, false otherwise
      */
     public boolean checkScore(final int s) {
-        if (scoreList.isEmpty()) {
+        if (scoreList.isEmpty() || scoreList.size() < MAX_SCORE_NUMBER) {
             return true;
         }
         if (s >= scoreList.get(scoreList.size() - 1).getY()) {
