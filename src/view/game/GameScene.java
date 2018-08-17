@@ -22,6 +22,8 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
+import model.gameobject.GameObjectImpl.GameObjectType;
+import model.gameobject.ObstacleBaseType;
 import model.lane.LaneType;
 import utilities.Constants;
 import view.AbstractGameScene;
@@ -45,6 +47,7 @@ public class GameScene extends AbstractGameScene {
     private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
 //Global variables
+    private ImageView bckgImg;
     private final ProgressBar timer;
     private List<LaneView> lanes;
     private final GridPane stateGrid;
@@ -123,6 +126,14 @@ public class GameScene extends AbstractGameScene {
         //A GridPane is used to keep all lanes.
         viewStack = new GridPane();
         lanes = new ArrayList<>();
+        //A background texture for the world
+        bckgImg = new ImageView();
+        try {
+            bckgImg = getImageView(getImage(BackgroundTexture.BACKGROUND.getUrl()));
+        } catch (Exception e) {
+            System.err.println("Could not load background image");
+        }
+        bckgImg.setVisible(false);
 
         /*BOTTOM*/
 
@@ -181,6 +192,10 @@ public class GameScene extends AbstractGameScene {
         OUTER.setRightAnchor(viewStack, CORNER_OFFSET);
         OUTER.setTopAnchor(viewStack, height / RATIO);
         OUTER.setBottomAnchor(viewStack, height / RATIO);
+        OUTER.setLeftAnchor(bckgImg, CORNER_OFFSET);
+        OUTER.setRightAnchor(bckgImg, CORNER_OFFSET);
+        OUTER.setTopAnchor(bckgImg, height / RATIO);
+        OUTER.setBottomAnchor(bckgImg, height / RATIO);
 
 /*      Same goes for the textPane which uses slightly different constants
  *      and no bottom anchors.
@@ -195,6 +210,7 @@ public class GameScene extends AbstractGameScene {
         OUTER.getChildren().add(textPane);
         OUTER.getChildren().add(scoreGrid);
         OUTER.getChildren().add(lives);
+        OUTER.getChildren().add(bckgImg);
         OUTER.getChildren().add(viewStack);
 
         //Adding an event handler for each pressed key
@@ -344,6 +360,11 @@ public class GameScene extends AbstractGameScene {
         updateLives(3);
         updateScore(0);
         timer.setProgress(1);
+
+        /********** Setting BCKIMG **************/
+        bckgImg.fitHeightProperty().bind(viewStack.heightProperty());
+        bckgImg.fitWidthProperty().bind(viewStack.widthProperty());
+        bckgImg.setVisible(true);
 
         /***** EntityVisualLoader CACHING *******/
         Constants.TEXTURES.entrySet().forEach(e -> {

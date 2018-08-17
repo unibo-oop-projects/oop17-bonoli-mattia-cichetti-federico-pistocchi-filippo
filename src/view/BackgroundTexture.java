@@ -24,7 +24,12 @@ public enum BackgroundTexture {
     /**
      * Request for the water image.
      */
-    WATER("res/img/textures/waterlane.png");
+    WATER("res/img/textures/waterlane.png"),
+
+    /**
+     * request for the background image.
+     */
+    BACKGROUND("res/img/textures/background.png");
 
     private final String path;
 
