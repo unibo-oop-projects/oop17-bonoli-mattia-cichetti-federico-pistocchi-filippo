@@ -1,6 +1,6 @@
 .root {
 	-fx-background-color: black;
-	-fx-font: 20px "Helvetica";
+	-fx-font: 22px "Helvetica";
 	-fx-text-fill: white;
 	
 }
@@ -10,7 +10,7 @@
 	-fx-text-fill: white;
 }
 .button:hover{
-	-fx-text-fill: red;
+	-fx-text-fill: linear-gradient(to bottom right, rgb(30, 20, 110), blue);
 }
 .label{
 	-fx-text-fill: white;
