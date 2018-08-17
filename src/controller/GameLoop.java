@@ -34,6 +34,7 @@ public class GameLoop extends Thread {
     private GameDifficult diff;
     private Set<GameObserver> observers;
     private LeaderboardManager leaderboardManager;
+    private ModManager modManager;
 
     /**
      * @param fps 
@@ -51,13 +52,13 @@ public class GameLoop extends Thread {
         leaderboardManager = lm;
         game.setDifficult(diff);
         observers = new HashSet<>();
+        this.modManager = new ModManagerImpl(this, 100);
     }
  
     /**
      * core method.
      */
     public void run() {
-        new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
         long timePerFrame = MS_PER_SECOND / fps;
@@ -76,6 +77,7 @@ public class GameLoop extends Thread {
                     counter = 0;
                 }
                 if (game.gameOver()) {
+                    modManager.clean();
                     leaderboardManager.setPartialScore(game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
                     this.stopGameLoop();

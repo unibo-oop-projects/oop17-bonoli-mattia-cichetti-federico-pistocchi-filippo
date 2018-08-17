@@ -92,7 +92,7 @@ public class ModManagerImpl implements ModManager {
             final int chosenTypeIndex = rand.nextInt(Constants.MODARRAY.length);
             final ModType chosenType = Constants.MODARRAY[chosenTypeIndex];
             if (spawnChance >= (1 - chosenType.getChance())) {
-                final int chosenLane = rand.nextInt(game.getWorld().getLane().size());
+                final int chosenLane = rand.nextInt(game.getWorld().getLane().size() - 1);
                 final double center = rand.nextDouble() 
                         * (Constants.WORLD_RIGHT_LIMIT - (GameObjectType.MOD.getWidth() / 2));
                 try {
@@ -111,6 +111,7 @@ public class ModManagerImpl implements ModManager {
     public void clean() {
         activeMods.entrySet().forEach(m -> m.getKey().getModType().getFixer().execute(game));
         activeMods.clear();
+        clearView();
     }
 
     private void showOnView(final ModType m) {
