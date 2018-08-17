@@ -107,8 +107,9 @@ public class GameLogicImpl implements GameLogic {
         }
     }
 
-    /**/
-    @Override
+    /**
+    *
+    */
     public void advanceLevel() {
         if (diff.equals(GameDifficult.EASY)) {
             worldCreator.setDifficult(GameDifficult.NORMAL);
