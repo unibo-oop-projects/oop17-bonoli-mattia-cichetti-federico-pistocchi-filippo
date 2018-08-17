@@ -34,10 +34,6 @@ public interface GameLogic {
      */
     void registerInput(Optional<KeyCode> input);
     /**
-     * set the game to the next level if the current one is completed.
-     */
-    void advanceLevel();
-    /**
      * decrease time of toDec sec.
      * @param toDec seconds to remove to the timer
      */
