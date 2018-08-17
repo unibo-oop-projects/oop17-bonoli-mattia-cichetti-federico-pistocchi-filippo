@@ -17,6 +17,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
@@ -51,16 +52,18 @@ public class GameScene extends AbstractGameScene {
     private final GridPane timeGrid;
     private final GridPane scoreGrid;
     private final GridPane lives;
+    private final BorderPane textPane;
 //View elements to be changed dynamically
     private final Label scoreLabel;
     private final HBox livingRepr;
-//Temporary constants
+    private final Label newModActivated;
+//Default constants
     private static final int LANE_NUM = 13;
 
-/*  static-access warning is suppressed because we wouldn't be able to call 
-*   "setXAnchor" methods (which are static methods)
-*    without raising a warning otherwise.           */
-
+            /************************************************************************************* 
+             *  static-access warning is suppressed because we wouldn't be able to call          *
+             *          "setXAnchor" methods without otherwise raising a warning.                *
+             *************************************************************************************/
     /**
      * Constructor for the GameView.
      * @throws Exception when building the lanes and textures are not found.
@@ -109,6 +112,11 @@ public class GameScene extends AbstractGameScene {
         Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
+
+        //A label that must be shown on the center-top of the view in a BorderPane
+        newModActivated = new Label();
+        this.textPane = new BorderPane();
+        textPane.setCenter(newModActivated);
 
         /*MID*/
 
@@ -174,9 +182,17 @@ public class GameScene extends AbstractGameScene {
         OUTER.setTopAnchor(viewStack, height / RATIO);
         OUTER.setBottomAnchor(viewStack, height / RATIO);
 
+/*      Same goes for the textPane which uses slightly different constants
+ *      and no bottom anchors.
+ */
+        OUTER.setLeftAnchor(textPane, CORNER_OFFSET);
+        OUTER.setRightAnchor(textPane, CORNER_OFFSET);
+        OUTER.setTopAnchor(textPane, height / (RATIO * 2));
+
         //All corner elements are added to the outer AnchorPane
         OUTER.getChildren().add(stateGrid);
         OUTER.getChildren().add(timeGrid);
+        OUTER.getChildren().add(textPane);
         OUTER.getChildren().add(scoreGrid);
         OUTER.getChildren().add(lives);
         OUTER.getChildren().add(viewStack);
@@ -247,6 +263,21 @@ public class GameScene extends AbstractGameScene {
      */
     public void updateTimer(final double newValue) {
         this.timer.setProgress(newValue);
+    }
+
+    /**
+     * Sets the text for the mod label that shows which mod has been activated.
+     * @param s The string indicating the name of the ModType.
+     */
+    public void updateModView(final String s) {
+        this.newModActivated.setText("New mod activated: " + s);
+    }
+
+    /**
+     * Removes the text for the mod label (to be called after a while).
+     */
+    public void clearModView() {
+        this.newModActivated.setText("");
     }
 
     /********************************** INIT METHODS *********************************/

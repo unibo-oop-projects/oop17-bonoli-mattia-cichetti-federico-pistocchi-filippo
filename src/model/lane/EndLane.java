@@ -39,7 +39,7 @@ public class EndLane extends AbstractLane {
     }
 
     /**
-     * This method doesn't return a defensive copy as long as you can manipulate the list.
+     * This method doesn't return a defensive copy so the list can be manipulated.
      */
     @Override
     public List<GameObject> getObstacle() {

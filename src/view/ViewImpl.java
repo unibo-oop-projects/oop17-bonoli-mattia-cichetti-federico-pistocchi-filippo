@@ -36,7 +36,11 @@ public class ViewImpl implements View {
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
     private static final double MINIMUM_MULTIPLIER = 1.0;
-    
+
+    /**
+     * This constant boolean is the default value for the option that
+     * sets the view resizable.
+     */
     public static final boolean RES_DEFAULT = false;
 
     private final Stage mainStage;
@@ -106,6 +110,7 @@ public class ViewImpl implements View {
         }
         return currentScene;
     }
+
     /**
      * set controller reference.
      * @param c controller
@@ -194,8 +199,22 @@ public class ViewImpl implements View {
     public void updateLives(final int newLives) {
         Platform.runLater(() -> getGameScene().updateLives(newLives));
     }
+
+    /**/
     @Override
-    public void setResizable(boolean resizable) {
+    public void setModText(final String s) {
+        Platform.runLater(() -> getGameScene().updateModView(s));
+    }
+
+    /**/
+    @Override
+    public void clearModText() {
+        Platform.runLater(() -> getGameScene().clearModView());
+    }
+
+    /**/
+    @Override
+    public void setResizable(final boolean resizable) {
         this.resizable = resizable;
     }
 }

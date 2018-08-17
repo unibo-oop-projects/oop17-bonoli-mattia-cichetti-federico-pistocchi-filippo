@@ -1,17 +1,13 @@
 package controller;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.HashSet;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Set;
 
-import javafx.scene.input.KeyCode;
 import model.lane.LaneWithObstacles;
 import utilities.Constants;
 import model.GameLogic;
-import model.gameobject.GameObjectImpl.GameObjectType;
 import utilities.Direction;
 import utilities.GameObserver;
 import view.View;
@@ -45,6 +41,7 @@ public class GameLoop extends Thread {
      * @param v view
      * @param d difficult
      * @param g gamelogic
+     * @param lm leaderboard manager
      */
     public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g, final LeaderboardManager lm) {
         this.fps = fps;
@@ -61,7 +58,6 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
-
         timerSec = GAME_TIME;
         new ModManagerImpl(this, 100);
         System.out.println("game loop started");
@@ -138,27 +134,32 @@ public class GameLoop extends Thread {
             }
         }
     }
+
     /**
      * stop the game loop.
      */
     public synchronized void stopGameLoop() {
         this.state = State.STOPPED;
     }
+
     /**
      * pause the game loop.
      */
     public synchronized void pauseGameLoop() {
         state = State.PAUSED;
     }
+
     /**
      * start the game loop.
      */
+
     public synchronized void startGameLoop() {
         // todo: gameloop should not contain world anymore
         game.initializeGame(fps);
         state = State.RUNNING;
         this.start();
     }
+
     /**
      * resume game loop.
      */
@@ -175,12 +176,21 @@ public class GameLoop extends Thread {
     }
 
     /**
+     * Simple getter for the View this GameLoop is updating.
+     * @return view
+     */
+    public View getView() {
+        return this.view;
+    }
+
+    /**
      * Registers a GameObserver to the list of observers that is updated once per tick.
      * @param o The GameObserver to register.
      */
     public void registerObserver(final GameObserver o) {
         this.observers.add(o);
     }
+
     /**
      * getter for current gameloop status.
      * @return state of the gameloop

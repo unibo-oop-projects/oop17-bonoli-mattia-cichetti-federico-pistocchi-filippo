@@ -17,13 +17,15 @@ public class ControllerImpl implements Controller {
     private GameLogic game;
 
     /**
-     * @param v view
+     * @param v View
+     * @param g GameLogic
      */
     public ControllerImpl(final View v, final GameLogic g) {
         view = v;
         game = g;
         lm = new LeaderboardManagerImpl();
     }
+
     /**
      * start the game loop.
      */
@@ -31,6 +33,7 @@ public class ControllerImpl implements Controller {
         gameLoop = new GameLoop(fps, view, diff, game, lm);
         gameLoop.startGameLoop();
     }
+
     /**
      * stop the game.
      */
@@ -39,18 +42,21 @@ public class ControllerImpl implements Controller {
             gameLoop.stopGameLoop();
         }
     }
+
     /**
      * pause the game.
      */
     public void pauseGame() {
         gameLoop.pauseGameLoop();
     }
+
     /**
      * resume the game from pause.
      */
     public void resumeGame() {
         gameLoop.resumeGameLoop();
     }
+
     /**
      * retrieve the score.
      * @return score list
@@ -58,6 +64,7 @@ public class ControllerImpl implements Controller {
     public LeaderboardManager getLeaderboardManager() {
         return lm;
     }
+
     /**
      * set the difficult.
      * @param d difficult
@@ -65,6 +72,7 @@ public class ControllerImpl implements Controller {
     public void setDifficult(final GameDifficult d) {
         diff = d;
     }
+
     /**
      * set the FPS.
      * @param fps to be displayed
@@ -72,6 +80,7 @@ public class ControllerImpl implements Controller {
     public void setFPS(final int fps) {
        this.fps = fps;
     }
+
     /**/
     @Override
     public GameLogic getGameLogic() {

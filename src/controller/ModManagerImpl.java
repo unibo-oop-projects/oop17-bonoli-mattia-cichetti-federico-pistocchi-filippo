@@ -22,19 +22,23 @@ public class ModManagerImpl implements ModManager {
 
     private static final int MOD_LIMIT = 4;
     private static final double MOD_SPAWN_RATE = 1 / 3;
+    private static final int TEXT_UPDATE_FRAME_AFTER = 250;
 
-    private long modDelay;
-    private long counter;
+    private int counter;
+    private int textUpdateFrame;
+    private int modDelay;
     private int modsOnStage;
     private Map<ModObstacle, Integer> activeMods;
     private GameLogic game;
+    private GameLoop g;
 
     /**
      * Constructor that adds two listeners to GameLoop and CollisionManager components.
      * @param g the GameLoop
      * @param defaultModDelay The delay between the spawning of two mods. It changes with difficulty.
      */
-    public ModManagerImpl(final GameLoop g, final long defaultModDelay) {
+    public ModManagerImpl(final GameLoop g, final int defaultModDelay) {
+        this.g = g;
         this.activeMods = new HashMap<>();
         g.registerObserver(i -> this.tick());
         g.getGame().registerObserver(m ->  this.activateMod((ModObstacle) m));
@@ -42,6 +46,7 @@ public class ModManagerImpl implements ModManager {
         this.modDelay = defaultModDelay;
         this.counter = 0;
         this.modsOnStage = 0;
+        this.textUpdateFrame = 0;
     }
 
     /**/
@@ -50,7 +55,8 @@ public class ModManagerImpl implements ModManager {
         this.activeMods.put(m, m.getModType().getTimeActive());
         m.getModType().getMod().execute(game);
         this.modsOnStage--;
-        System.out.println("Activated Mod: " + m.getModType().name());
+        showOnView(m.getModType());
+        textUpdateFrame = counter + TEXT_UPDATE_FRAME_AFTER;
     }
 
     /**/
@@ -70,23 +76,21 @@ public class ModManagerImpl implements ModManager {
                 });
             }
         }
-        if (counter >= modDelay && modsOnStage < MOD_LIMIT) {
-            //System.out.println("Trying to add mod");
+        if (counter == textUpdateFrame) {
+            clearView();
+        }
+        if (counter % modDelay == 0 && modsOnStage < MOD_LIMIT) {
             tryAddingMod();
-            counter = 0;
         }
     }
 
     private void tryAddingMod() {
         final Random rand = new Random();
         double spawnChance = rand.nextDouble();
-        //System.out.println(spawnChance);
         if (spawnChance > MOD_SPAWN_RATE) {
             spawnChance = rand.nextDouble();
-            //System.out.println(spawnChance);
             final int chosenTypeIndex = rand.nextInt(Constants.MODARRAY.length);
             final ModType chosenType = Constants.MODARRAY[chosenTypeIndex];
-            //System.out.println(chosenType.toString());
             if (spawnChance >= (1 - chosenType.getChance())) {
                 final int chosenLane = rand.nextInt(game.getWorld().getLane().size());
                 final double center = rand.nextDouble() 
@@ -113,6 +117,14 @@ public class ModManagerImpl implements ModManager {
     @Override
     public void setModDelay(final int newModDelay) {
         this.modDelay = newModDelay;
+    }
+
+    private void showOnView(final ModType m) {
+        g.getView().setModText(m.name());
+    }
+
+    private void clearView() {
+        g.getView().clearModText();
     }
 
 }

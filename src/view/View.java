@@ -74,9 +74,21 @@ public interface View {
      * @param k The input's KeyCode
      */
     void addInput(KeyCode k);
+
     /**
      * set the stage resizable.
      * @param resizable property
      */
     void setResizable(boolean resizable);
+
+    /**
+     * Updates the mod text by showing the name of the most recent activated mod.
+     * @param s The name of the mod.
+     */
+    void setModText(String s);
+
+    /**
+     * Clears the mod text.
+     */
+    void clearModText();
 }
