@@ -9,6 +9,7 @@ import controller.movement.FrogCollision;
 import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
+import model.gameobject.GameObject;
 import model.gameobject.GameObjectImpl.GameObjectType;
 import model.mod.ModObstacle;
 import model.score.ScoreManager;
@@ -64,9 +65,6 @@ public class GameLogicImpl implements GameLogic {
         frog.updateSpeed();
         frog.udpatePosition();
         checkCollision();
-        if (world.getDen().stream().allMatch(d -> d.getGameObjectType().equals(GameObjectType.FILLED_DEN))) {
-            advanceLevel();
-        }
     }
     /**/
     @Override
@@ -76,12 +74,50 @@ public class GameLogicImpl implements GameLogic {
         }
         return false;
     }
+
+    private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
+        FrogCollision collisions = new FrogCollision(frog, world);
+        if (collisions.checkCollision()) {
+            //remove life
+            frog.setLives(frog.getLives() - 1);
+            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+            System.out.println("Collision! Frog lives:" + frog.getLives()); 
+            //decrease score
+            score.frogDies();
+            //if frog life == 0
+        }
+        Optional<GameObject> denHit = collisions.denReached();
+        if (denHit.isPresent()) {
+            world.getDen().remove(denHit.get());
+            System.out.println("Hit free den");
+            //reset frog
+            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+            //add score
+        }
+        Optional<ModObstacle> mod = collisions.modCollision();
+        if (mod.isPresent()) {
+            observers.forEach(o -> o.update(mod.get()));
+        }
+    }
     /**/
     @Override
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
             inputHandler.execute(frog, input);
         }
+    }
+
+    /**
+    *
+    */
+    public void advanceLevel() {
+        if (diff.equals(GameDifficult.EASY)) {
+            worldCreator.setDifficult(GameDifficult.NORMAL);
+        } else if (diff.equals(GameDifficult.NORMAL)) {
+            worldCreator.setDifficult(GameDifficult.HARD);
+        }
+        this.world = worldCreator.createWorld();
+        gameTime = Constants.STARTING_GAME_TIME;
     }
     /**/
     @Override
@@ -148,37 +184,5 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void registerObserver(final GameObserver g) {
         this.observers.add(g);
-    }
-
-    private void advanceLevel() {
-        if (diff.equals(GameDifficult.EASY)) {
-            worldCreator.setDifficult(GameDifficult.NORMAL);
-        } else if (diff.equals(GameDifficult.NORMAL)) {
-            worldCreator.setDifficult(GameDifficult.HARD);
-        }
-        this.world = worldCreator.createWorld();
-        gameTime = Constants.STARTING_GAME_TIME;
-    }
-
-    private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
-        FrogCollision collisions = new FrogCollision(frog, world);
-        if (collisions.checkCollision()) {
-            //remove life
-            frog.setLives(frog.getLives() - 1);
-            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            System.out.println("Collision! Frog lives:" + frog.getLives()); 
-            //decrease score
-            score.frogDies();
-            //if frog life == 0
-        }
-        if (collisions.denReached()) {
-            //reset frog
-            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            //add score
-        }
-        Optional<ModObstacle> mod = collisions.modCollision();
-        if (mod.isPresent()) {
-            observers.forEach(o -> o.update(mod.get()));
-        }
     }
 }

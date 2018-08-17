@@ -62,15 +62,15 @@ public class FrogCollision {
      * Checks if the frog has safely reached a den.
      * @return true if the frog is in a den, false otherwise.
      */
-    public boolean denReached() {
+    public Optional<GameObject> denReached() {
         if (currentLane.getLaneType() == LaneType.END_LANE) {
             for (GameObject gameObject : currentLane.getObstacle()) {
                 if (gameObject.isColliding(frog) && gameObject.getGameObjectType() == GameObjectType.EMPTY_DEN) {              //If the frog IS colliding on the END_LANE, meaning it reached a den
-                    return true;                                                                                                //return TRUE
+                    return Optional.of(gameObject);                                                                                                //return TRUE
                 }
             }
         }
-        return false;
+        return Optional.empty();
     }
 
     /**

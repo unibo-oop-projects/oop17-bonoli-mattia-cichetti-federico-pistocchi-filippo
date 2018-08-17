@@ -22,7 +22,7 @@ public class EndMenu extends AbstractScene {
     private final Label pointsLabel;
     private final HBox inputBox;
     private final HBox bottomBox;
-
+    private final Button save;
     /**
      * @param width of the scene
      * @param height of the scene
@@ -35,7 +35,7 @@ public class EndMenu extends AbstractScene {
         pointsLabel = new Label();
         final Label infoLogo = new Label("GAME OVER");
         final TextField username = new TextField();
-        final Button save = new Button("SAVE");
+        save = new Button("SAVE");
         final Button leaderboardMenu = new Button("LEADERBOARD");
         final Button mainMenu = new Button("MENU");
         final Button exit = new Button("EXIT");
@@ -62,14 +62,17 @@ public class EndMenu extends AbstractScene {
             } else {
                 bottomBox.setVisible(true);
                 view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
+                save.setDisable(true);
+                username.clear();
             }
-            save.setDisable(true);
         });
         exit.setOnAction(e -> Platform.exit());
     }
 
     @Override
     public void initialize() { 
+        save.setDisable(false);
+        bottomBox.setVisible(false);
         points = view.getController().getLeaderboardManager().getPartialScore();
         pointsLabel.setText(String.valueOf(points));
         if (view.getController().getLeaderboardManager().checkScore(points)) {

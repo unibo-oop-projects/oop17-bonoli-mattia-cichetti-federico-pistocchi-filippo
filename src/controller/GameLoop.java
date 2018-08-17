@@ -4,11 +4,9 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-
 import model.lane.LaneWithObstacles;
 import utilities.Constants;
 import model.GameLogic;
-import model.GameLogicImpl;
 import utilities.Direction;
 import utilities.GameObserver;
 import view.View;
