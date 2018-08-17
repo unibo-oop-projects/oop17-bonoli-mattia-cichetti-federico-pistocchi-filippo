@@ -6,15 +6,15 @@ public enum GameDifficult {
     /**
      * easy mode.
      */
-    EASY(0.8),
+    EASY(0.5),
     /**
      * normal mode.
      */
-    NORMAL(1.0),
+    NORMAL(0.8),
     /**
      * hard mode.
      */
-    HARD(1.35);
+    HARD(1);
 
     private double multiplier;
 
