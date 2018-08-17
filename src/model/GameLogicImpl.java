@@ -3,7 +3,6 @@ package model;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-
 import controller.GameDifficult;
 import controller.movement.FrogCollision;
 import controller.movement.Move;
@@ -123,7 +122,7 @@ public class GameLogicImpl implements GameLogic {
     /**
     *
     */
-    public void advanceLevel() {
+    private void advanceLevel() {
         if (diff.equals(GameDifficult.EASY)) {
             worldCreator.setDifficult(GameDifficult.NORMAL);
         } else if (diff.equals(GameDifficult.NORMAL)) {
@@ -132,6 +131,7 @@ public class GameLogicImpl implements GameLogic {
         this.world = worldCreator.createWorld();
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         gameTime = Constants.STARTING_GAME_TIME;
+        frog.setLives(STARTING_LIVES);
     }
     /**/
     @Override
