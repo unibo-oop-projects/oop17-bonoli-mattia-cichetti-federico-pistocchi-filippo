@@ -26,11 +26,11 @@ public class ModManagerImpl implements ModManager {
 
     private int counter;
     private int textUpdateFrame;
-    private int modDelay;
+    private final int modDelay;
     private int modsOnStage;
-    private Map<ModObstacle, Integer> activeMods;
-    private GameLogic game;
-    private GameLoop g;
+    private final Map<ModObstacle, Integer> activeMods;
+    private final GameLogic game;
+    private final GameLoop g;
 
     /**
      * Constructor that adds two listeners to GameLoop and CollisionManager components.
@@ -104,19 +104,6 @@ public class ModManagerImpl implements ModManager {
                 }
             }
         }
-    }
-
-    /**/
-    @Override
-    public void setGameLogic(final GameLogic g) {
-        this.game = g;
-        this.modsOnStage = 0;
-    }
-
-    /**/
-    @Override
-    public void setModDelay(final int newModDelay) {
-        this.modDelay = newModDelay;
     }
 
     private void showOnView(final ModType m) {
