@@ -26,13 +26,13 @@ public class GameLoop extends Thread {
     private static final int MS_PER_SECOND = 1000;
  
     private int fps;
-    private View view;
+    private final View view;
     private volatile State state;
-    private GameLogic game;
+    private final GameLogic game;
     private GameDifficult diff;
-    private Set<GameObserver> observers;
-    private LeaderboardManager leaderboardManager;
-    private ModManager modManager;
+    private final Set<GameObserver> observers;
+    private final LeaderboardManager leaderboardManager;
+    private final ModManager modManager;
 
     /**
      * @param fps 
@@ -76,6 +76,8 @@ public class GameLoop extends Thread {
                 }
                 if (game.gameOver()) {
                     modManager.clean();
+                    game.detachObserver();
+                    observers.clear();
                     leaderboardManager.setPartialScore(game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
                     this.stopGameLoop();

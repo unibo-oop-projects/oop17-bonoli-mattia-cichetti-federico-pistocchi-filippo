@@ -83,4 +83,9 @@ public interface GameLogic {
      * @param g GameObserver 
      */
     void registerObserver(GameObserver g);
+
+    /**
+     * Detaches all registered observers in this GameLogic.
+     */
+    void detachObserver();
 }

@@ -99,7 +99,7 @@ public class GameLogicImpl implements GameLogic {
                 frog.setLives(frog.getLives() - 1);
                 frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
                 System.out.println("Collision! Frog lives:" + frog.getLives()); 
-                score.frogDies();                
+                score.frogDies();
             }
         }
         Optional<ModObstacle> mod = collisions.modCollision();
@@ -192,5 +192,11 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void registerObserver(final GameObserver g) {
         this.observers.add(g);
+    }
+
+    /**/
+    @Override
+    public void detachObserver() {
+        this.observers.clear();
     }
 }
