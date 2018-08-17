@@ -66,6 +66,11 @@ public class GameLogicImpl implements GameLogic {
         frog.updateSpeed();
         frog.udpatePosition();
         checkCollision();
+        //all den are filled, advance level
+        if (world.getDen().stream().allMatch(d -> d.getGameObjectType() == GameObjectType.FILLED_DEN)) {
+            System.out.println("Advance level");
+            advanceLevel();
+        }
     }
     /**/
     @Override
@@ -125,6 +130,7 @@ public class GameLogicImpl implements GameLogic {
             worldCreator.setDifficult(GameDifficult.HARD);
         }
         this.world = worldCreator.createWorld();
+        frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         gameTime = Constants.STARTING_GAME_TIME;
     }
     /**/
