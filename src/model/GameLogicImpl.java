@@ -69,7 +69,7 @@ public class GameLogicImpl implements GameLogic {
         frog.udpatePosition();
         checkCollision();
     }
-
+    /**/
     @Override
     public boolean gameOver() {
         if (frog.getLives() == 0 || gameTime == 0) {
@@ -99,7 +99,7 @@ public class GameLogicImpl implements GameLogic {
             observers.forEach(o -> o.update(mod.get()));
         }
     }
-
+    /**/
     @Override
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
@@ -118,12 +118,12 @@ public class GameLogicImpl implements GameLogic {
         this.world = worldCreator.createWorld();
         gameTime = STARTING_GAME_TIME;
     }
-
+    /**/
     @Override
     public void advanceTime() {
        gameTime--;
     }
-
+    /**/
     @Override
     public int getTime() {
         return gameTime;
