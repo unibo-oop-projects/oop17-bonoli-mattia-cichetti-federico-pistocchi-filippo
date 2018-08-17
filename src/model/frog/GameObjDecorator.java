@@ -1,8 +1,9 @@
 package model.frog;
 
-import model.obstacle.GameObject;
-import model.obstacle.GameObjectBaseType;
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObject;
+import model.gameobject.ObstacleBaseType;
+import model.gameobject.GameObjectImpl.GameObjectType;
+import utilities.Constants;
 
 /**
 * Decorator to add functionality required for the frog to a GameObject.
@@ -12,19 +13,18 @@ public abstract class GameObjDecorator implements GameObject {
     private final GameObject gameObject;
     private int occupiedLane;
     private double speed;
+    private int lives;
 
     /**
     * Wrapper for the GameObject, sets own fields while delegating common fields to the GameObject interface.
     * @param occupiedLane index of the lane the object is in, 0 being the top most one
     * @param speed speed at which the object will move once the updatePosition is called, used while the frog is on the logs
-    * @param center is the center of the object
     * @param gameObject is the gameObject to be decorated
     */
-    public GameObjDecorator(final int occupiedLane, final double speed, final double center, final GameObject gameObject) {
+    public GameObjDecorator(final int occupiedLane, final double speed, final GameObject gameObject) {
         this.gameObject = gameObject;
         this.speed = speed;
         this.occupiedLane = occupiedLane;
-        gameObject.setCenter(center);
     }
 
     /**
@@ -59,7 +59,7 @@ public abstract class GameObjDecorator implements GameObject {
     /**
     *@return the base type of the object 
     */
-    public GameObjectBaseType getBaseType() {
+    public ObstacleBaseType getBaseType() {
         return gameObject.getBaseType();
     }
 
@@ -67,7 +67,7 @@ public abstract class GameObjDecorator implements GameObject {
     *@return the lane the object is in
     */
     public int getOccupiedLane() {
-        return occupiedLane;
+        return this.occupiedLane;
     }
 
     /**
@@ -81,7 +81,7 @@ public abstract class GameObjDecorator implements GameObject {
     *@return the speed the object will move every time updatePosition is called
     */
     public double getSpeed() {
-        return speed;
+        return this.speed;
     }
 
     /**
@@ -95,7 +95,23 @@ public abstract class GameObjDecorator implements GameObject {
     * Move the object based on the set position.
     */
     public void udpatePosition() {
-        gameObject.setCenter(gameObject.getCenter() + this.speed);
+        if ((gameObject.getCenter() + this.speed) >= Constants.WORLD_LEFT_LIMIT && (gameObject.getCenter() + this.speed) <= Constants.WORLD_RIGHT_LIMIT) {
+            gameObject.setCenter(gameObject.getCenter() + this.speed);
+        }
+    }
+
+    /**
+     * @return the lives of the object.
+     */
+    public int getLives() {
+        return lives;
+    }
+
+    /**
+     * @param lives sets the lives of the object.
+     */
+    public void setLives(final int lives) {
+        this.lives = lives;
     }
 
 }

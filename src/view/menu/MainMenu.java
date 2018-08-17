@@ -1,6 +1,6 @@
 package view.menu;
 
-import java.util.Arrays;
+import java.util.stream.Collectors;
 
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -10,14 +10,11 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import utilities.Direction;
 import view.AbstractScene;
-import view.TextureLocation;
 import view.View;
 import view.ViewImpl;
 import view.ViewImpl.GameScreen;
 import view.game.GameScene;
-import view.game.ViewableEntity;
 
 /**
  * Layout for main menu.
@@ -39,7 +36,7 @@ public class MainMenu extends AbstractScene {
         final Button leaderboard = new Button("LEADERBOARD");
         final Button exit = new Button("EXIT");
         final Button credits = new Button("CREDITS");
-        final Button rules = new Button("ISTRUCTIONS");
+        final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
         box.setAlignment(Pos.CENTER);
         box.setSpacing(30);
@@ -52,23 +49,16 @@ public class MainMenu extends AbstractScene {
 
         exit.setOnAction(e -> Platform.exit());
         options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
-        leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD));
-        start.setOnAction(e -> { 
+        leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
+        start.setOnAction(e -> {
             view.changeScene(ViewImpl.GameScreen.GAME);
             //to be implemented
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
-            s.initialize();
-            //this is an example of how to initially draw the frog 
-            s.drawEntities(Arrays.asList(new ViewableEntity(30, 10, 
-                                        TextureLocation.FROG.getUrl(), 12,
-                                        Direction.FACING_UP),
-                                        new ViewableEntity(60, 10, TextureLocation.FROG.getUrl(),
-                                                            12, Direction.FACING_DOWN),
-                                        new ViewableEntity(90, 10, TextureLocation.FROG.getUrl(),
-                                                            12, Direction.FACING_RIGHT),
-                                        new ViewableEntity(0, 10, TextureLocation.FROG.getUrl(),
-                                                12, Direction.FACING_LEFT)));
-                                                
+            Platform.runLater(() -> s.initialize(v.getController().getGameLogic().getWorld()
+                                        .getLane().stream()
+                                        .map(l -> l.getLaneType())
+                                        .collect(Collectors.toList())));
+            view.getController().startGame();
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.INFORMATION);

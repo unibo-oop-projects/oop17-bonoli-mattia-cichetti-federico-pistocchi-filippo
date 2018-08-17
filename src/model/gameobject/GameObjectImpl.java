@@ -1,9 +1,9 @@
-package model.obstacle;
+package model.gameobject;
 
 /**
  *
  */
-public class GameObjectImpl implements GameObject { // NOPMD
+public final class GameObjectImpl implements GameObject { // NOPMD
 
     /* 
      * Suppressed warning "Class cannot be instantiated and does not provide any static methods or fields"
@@ -13,69 +13,79 @@ public class GameObjectImpl implements GameObject { // NOPMD
     /**
      * GameObjectType represents what the object is.
      * The first parameter is the width of the obstacle.
-     * The second parameter is the BaseType of the GameObject
+     * The second parameter is the BaseType of the GameObject.
     */
     public enum GameObjectType {
 
         /**
          *
          */
-        TRUCK(12.0, GameObjectBaseType.VEHICLE),
+        TRUCK(12.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        PURPLE_CAR(7.0, GameObjectBaseType.VEHICLE),
+        PURPLE_CAR(7.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        RACE_CAR(7.0, GameObjectBaseType.VEHICLE),
+        RACE_CAR(7.0, ObstacleBaseType.VEHICLE),
 
         /**
          * 
          */
-        YELLOW_CAR(7.0, GameObjectBaseType.VEHICLE),
+        YELLOW_CAR(7.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        WHITE_CAR(6.0, GameObjectBaseType.VEHICLE),
+        WHITE_CAR(6.0, ObstacleBaseType.VEHICLE),
 
         /**
          *
          */
-        BIG_LOG(40.0, GameObjectBaseType.LOG),
+        BIG_LOG(40.0, ObstacleBaseType.LOG),
 
         /**
          *
          */
-        MEDIUM_LOG(26.0, GameObjectBaseType.LOG),
+        MEDIUM_LOG(26.0, ObstacleBaseType.LOG),
 
         /**
          *
          */
-        SMALL_LOG(19.0, GameObjectBaseType.LOG),
+        SMALL_LOG(19.0, ObstacleBaseType.LOG),
 
         /**
          * 
          */
-        TURTLE(6.0, GameObjectBaseType.TURTLE),
+        TURTLE(6.0, ObstacleBaseType.TURTLE),
 
         /**
          * 
          */
-        MOD(8.0, GameObjectBaseType.MOD),
+        MOD(8.0, ObstacleBaseType.MOD),
 
         /**
          * 
          */
-        FROG(10.0, GameObjectBaseType.FROG);
+        FROG(5.0, ObstacleBaseType.FROG),
+
+        /**
+         * 
+         */
+        FILLED_DEN(10.0, ObstacleBaseType.DEN),
+
+        /**
+         * 
+         */
+        EMPTY_DEN(10.0, ObstacleBaseType.DEN);
 
         private final double width;
-        private final GameObjectBaseType baseType;
+        private final ObstacleBaseType baseType;
 
-        GameObjectType(final double width, final GameObjectBaseType baseType) {
+        GameObjectType(final double width, final ObstacleBaseType baseType) {
             this.width = width;
             this.baseType = baseType;
         }
@@ -91,7 +101,7 @@ public class GameObjectImpl implements GameObject { // NOPMD
          *
          * @return the baseType effective type of the obstacle.
          */
-        public GameObjectBaseType getBaseType() {
+        public ObstacleBaseType getBaseType() {
             return this.baseType;
         }
 
@@ -155,8 +165,36 @@ public class GameObjectImpl implements GameObject { // NOPMD
      * 
      */
     @Override
-    public GameObjectBaseType getBaseType() {
+    public ObstacleBaseType getBaseType() {
         return this.obstacleType.getBaseType();
     }
 
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        long temp;
+        temp = Double.doubleToLongBits(center);
+        result = prime * result + (int) (temp ^ (temp >>> 32));
+        result = prime * result + ((obstacleType == null) ? 0 : obstacleType.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final GameObjectImpl other = (GameObjectImpl) obj;
+        if (Double.doubleToLongBits(center) != Double.doubleToLongBits(other.center)) {
+            return false;
+        }
+        return obstacleType == other.obstacleType;
+    }
 }

@@ -1,8 +1,6 @@
 package controller;
 
-import java.util.List;
-
-import utilities.Pair;
+import model.GameLogic;
 
 /**
  * public interface for controller.
@@ -24,14 +22,29 @@ public interface Controller {
     void pauseGame();
 
     /**
-     * uses leaderboard manager object.
-     * @return list of the scores.
+     * resume game from pause state.
      */
-    List<Pair<String, Integer>> getScoreList();
+    void resumeGame();
+
+    /**
+     * get leaderboard manager object.
+     * @return leaderboard manager
+     */
+    LeaderboardManager getLeaderboardManager();
     /**
      * set the difficult.
      * @param diff 
      */
     void setDifficult(GameDifficult diff);
+    /**
+     * set fps option.
+     * @param fps to be execute from gameloop.
+     */
+    void setFPS(int fps);
+    /**
+     * Getter for the GameLoop.
+     * @return gameLoop
+     */
+    GameLogic getGameLogic();
 
 }

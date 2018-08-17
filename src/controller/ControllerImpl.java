@@ -1,60 +1,70 @@
 package controller;
 
-import java.util.List;
-import java.util.Optional;
-
-import model.world.World;
-import utilities.Pair;
+import model.GameLogic;
+import utilities.Constants;
 import view.View;
-import view.ViewImpl;
 
 /**
  * controller implementation.
  */
 public class ControllerImpl implements Controller {
 
-    private LeaderboardManager lm;
+    private final LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
-    private int fps;
-    private World world;
-    private GameDifficult diff = GameDifficult.EASY;
+    private int fps = Constants.FPS_DEFAULT;
+    private GameDifficult diff = Constants.DIFF_DEFAULT;
+    private GameLogic game;
 
     /**
-     * @param v view
-     * @param fps to be displayed
+     * @param v View
+     * @param g GameLogic
      */
-    public ControllerImpl(final View v, final int fps) {
+    public ControllerImpl(final View v, final GameLogic g) {
         view = v;
+        game = g;
         lm = new LeaderboardManagerImpl();
-        //JUST PLACEHOLDER FOR NOW
-        gameLoop = new GameLoop(fps, this, view, diff);
     }
+
     /**
      * start the game loop.
      */
     public void startGame() {
+        gameLoop = new GameLoop(fps, view, diff, game, lm);
         gameLoop.startGameLoop();
     }
+
     /**
      * stop the game.
      */
     public void stopGame() {
-        gameLoop.stopGameLoop();
+        if (gameLoop != null && gameLoop.isActive()) {
+            gameLoop.stopGameLoop();
+        }
     }
+
     /**
      * pause the game.
      */
     public void pauseGame() {
         gameLoop.pauseGameLoop();
     }
+
+    /**
+     * resume the game from pause.
+     */
+    public void resumeGame() {
+        gameLoop.resumeGameLoop();
+    }
+
     /**
      * retrieve the score.
      * @return score list
      */
-    public List<Pair<String, Integer>> getScoreList() {
-        return lm.getScoreList();
+    public LeaderboardManager getLeaderboardManager() {
+        return lm;
     }
+
     /**
      * set the difficult.
      * @param d difficult
@@ -63,4 +73,17 @@ public class ControllerImpl implements Controller {
         diff = d;
     }
 
+    /**
+     * set the FPS.
+     * @param fps to be displayed
+     */
+    public void setFPS(final int fps) {
+       this.fps = fps;
+    }
+
+    /**/
+    @Override
+    public GameLogic getGameLogic() {
+        return this.game;
+    }
 }

@@ -10,9 +10,9 @@ public class ScoreManagerImpl implements ScoreManager {
 
     private static final int POINT_PER_LANE = 5;
     private static final int POINT_PER_DEN = 50;
-    private static final int POINT_PER_DEATH = -40;
+    private static final int POINT_PER_DEATH = -30;
 
-    private long score;
+    private int score;
     private int laneReached;
     private int scoreMultiplier;
 
@@ -49,7 +49,7 @@ public class ScoreManagerImpl implements ScoreManager {
      * 
      */
     @Override
-    public long getScore() {
+    public int getScore() {
         return this.score;
     }
 
@@ -57,9 +57,9 @@ public class ScoreManagerImpl implements ScoreManager {
      * 
      */
     @Override
-    public void addScore(final long score) {
+    public void addScore(final int score) {
         this.missingDifficultException();
-        this.score += score * this.scoreMultiplier;
+        this.score += score;
     }
 
     /**
@@ -68,7 +68,7 @@ public class ScoreManagerImpl implements ScoreManager {
     @Override
     public void frogMovedSuccesfully(final int lane) {
         this.missingDifficultException();
-        if (Constants.WORLD_NUMBER_OF_LANE + 1 == lane) {
+        if (Constants.WORLD_NUMBER_OF_LANE - 1 == lane) {
             this.laneReached = 0;
             this.score += ScoreManagerImpl.POINT_PER_DEN;
         } else {
@@ -86,6 +86,9 @@ public class ScoreManagerImpl implements ScoreManager {
     public void frogDies() {
         this.missingDifficultException();
         this.score += ScoreManagerImpl.POINT_PER_DEATH * this.scoreMultiplier;
+        if (score < 0) {
+            score = 0;
+        }
         this.laneReached = 0;
     }
 

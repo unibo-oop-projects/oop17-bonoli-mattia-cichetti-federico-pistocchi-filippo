@@ -1,0 +1,99 @@
+package model;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.Random;
+
+import controller.GameDifficult;
+import model.gameobject.ObstacleBaseType;
+import model.gameobject.GameObjectImpl.GameObjectType;
+import model.world.World;
+import model.world.WorldImpl;
+import utilities.Constants;
+
+/**
+ * world creator.
+ */
+public class WorldCreatorImpl implements WorldCreator {
+
+    private static final int MIN_SPEED = 5;
+    private static final int MAX_SPEED = 15;
+    private static final int MIN_OBST = 2;
+    private static final int MAX_OBST = 5;
+    private static final int MAX_TURTLE = 4;
+    private Random rand;
+    private List<GameObjectType> riverObst;
+    private List<GameObjectType> roadObst;
+    private int fps;
+    private GameDifficult diff = Constants.DIFF_DEFAULT;
+
+    /**
+     * constructor.
+     */
+    public WorldCreatorImpl() {
+        rand = new Random();
+        riverObst = new ArrayList<>();
+        roadObst = new ArrayList<>();
+        for (GameObjectType t : GameObjectType.values()) {
+            if (t.getBaseType() == ObstacleBaseType.LOG) {
+                riverObst.add(t);
+            } else if (t.getBaseType() == ObstacleBaseType.VEHICLE) {
+                roadObst.add(t);
+            }
+        }
+    }
+    /**
+     * creates a new randomic world.
+     * @return new world.
+     */
+    public World createWorld() {
+        WorldImpl.Builder builder = new WorldImpl.Builder();
+        builder.addSafeLane();
+        Collections.shuffle(roadObst);
+        roadObst.stream().limit(Constants.WORLD_NUMBER_OF_ROADS).forEach(o -> builder.addStreet(getRandomSpeed(), o, (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRoadObstacleMultiplier())));
+        builder.addSafeLane();
+        builder.addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRiverObstacleMultiplier()))
+        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_TURTLE))
+        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRiverObstacleMultiplier()))
+        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_TURTLE))
+        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRiverObstacleMultiplier()))
+        .addEndLane();
+        return builder.build();
+    }
+    /**
+     * set difficult, to calculate world creation.
+     * @param d difficult
+     */
+    @Override
+    public void setDifficult(final GameDifficult d) {
+        this.diff = d;
+    }
+    /**
+     * set the game fsp to calculate appropriate obstacle speed.
+     * @param fps frequence of updates
+     */
+    @Override
+    public void setFPS(final int fps) {
+        this.fps = fps;
+    }
+    /**
+     * return a random number in range.
+     * @param lower bound
+     * @param upper bound
+     * @return random in range
+     */
+    private int getRandomInRange(final int lower, final int upper) {
+        return rand.nextInt(upper - lower) + lower;
+    }
+    /**
+     * generate a random speed: the sign determines the direction of movement.
+     * if the generated speed is 0, it adds the min speed value and choose a random direction (-1, 1).
+     * (1d /fps) ensure synchronization with gameloop ticks;
+     * @return random double
+     */
+    private double getRandomSpeed() {
+        return ((MIN_SPEED + rand.nextInt(MAX_SPEED - MIN_SPEED + 1)) * (rand.nextBoolean() ? -1 : 1)) * (1d / fps) * diff.getSpeedMultiplier();
+    }
+
+}

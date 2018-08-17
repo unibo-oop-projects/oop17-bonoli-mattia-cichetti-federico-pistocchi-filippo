@@ -1,22 +1,20 @@
 package model.world;
 
-import java.util.Arrays;
+import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import model.den.Den;
-import model.den.DenImpl;
+import model.gameobject.CentersIterator;
+import model.gameobject.GameObject;
+import model.gameobject.ObstacleBaseType;
+import model.gameobject.ObstaclePostionStrategy;
+import model.gameobject.TurtlePositionStrategy;
+import model.gameobject.GameObjectImpl.GameObjectType;
+import model.lane.EndLane;
 import model.lane.Lane;
 import model.lane.LaneType;
 import model.lane.LaneWithObstacles;
 import model.lane.SafeLane;
-import model.obstacle.CentersIterator;
-import model.obstacle.GameObject;
-import model.obstacle.GameObjectImpl.GameObjectType;
-import model.obstacle.GameObjectBaseType;
-import model.obstacle.ObstaclePostionStrategy;
-import model.obstacle.TurtlePositionStrategy;
 import utilities.Constants;
 
 /**
@@ -29,12 +27,10 @@ public final class WorldImpl implements World { //NOPMD
      * This is not correct because there's a public constructor so class can be instantiated.
      */
 
-    private static final List<Integer> DEN_CENTERS = new LinkedList<>(Arrays.asList(300, 600, 900, 1200, 1500));
     private static final int FIRST_RIVER_LANE = 8;
     private static final int LAST_STREET_LANE = 6;
 
     private final List<Lane> lanes;
-    private final List<Den> dens;
 
     /**
      * 
@@ -42,18 +38,23 @@ public final class WorldImpl implements World { //NOPMD
      * @param obstacleReferences are the turtles that can go down.
      */
     private WorldImpl(final List<Lane> lanes) {
-        this.lanes = lanes;
-        this.dens = WorldImpl.DEN_CENTERS.stream()
-                                         .map(p -> new DenImpl(p))
-                                         .collect(Collectors.toList());
+        this.lanes = Collections.unmodifiableList(lanes);
     }
+
 
     /**
      * This is a pattern builder for the class world.
+     * The correct way to build world is:
+     * 1 safe lane
+     * 5 street
+     * 1 safe lane
+     * 5 river
+     * 1 end lane.
      */
     public static class Builder {
 
         private final List<Lane> lanes = new LinkedList<>();
+        private CentersIterator obstacleStrategy;
 
         /**
          * Add a lane without obstacles in the world.
@@ -64,6 +65,18 @@ public final class WorldImpl implements World { //NOPMD
                 throw new UnsupportedOperationException();
             }
             this.lanes.add(new SafeLane());
+            return this;
+        }
+
+        /**
+         * Add a lane the last lane.
+         * @return the builder.
+         */
+        public Builder addEndLane() {
+            if (this.lanes.size() != Constants.WORLD_NUMBER_OF_LANE - 1) {
+                throw new UnsupportedOperationException();
+            }
+            this.lanes.add(new EndLane());
             return this;
         }
 
@@ -79,7 +92,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() > LAST_STREET_LANE) {
                 throw new UnsupportedOperationException();
             }
-            if (obstacleType.getBaseType() != GameObjectBaseType.VEHICLE) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
@@ -98,7 +111,7 @@ public final class WorldImpl implements World { //NOPMD
             if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
                 throw new UnsupportedOperationException();
             }
-            if (obstacleType.getBaseType() != GameObjectBaseType.LOG) {
+            if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
                 throw new IllegalArgumentException();
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
@@ -137,7 +150,7 @@ public final class WorldImpl implements World { //NOPMD
          * @return the obstacle set.
          */
         private List<GameObject> createObstacleSet(final GameObjectType obstacleType, final int numObstacle) {
-            final CentersIterator obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
+            this.obstacleStrategy = new ObstaclePostionStrategy(obstacleType);
             final List<GameObject> l = new LinkedList<>();
             for (int i = 0; i < numObstacle && obstacleStrategy.hasNext(); i++) {
                 l.add(obstacleType.create(obstacleStrategy.next()));
@@ -146,7 +159,7 @@ public final class WorldImpl implements World { //NOPMD
         }
 
         private List<GameObject> createTurtleSet(final int groupBy) {
-            final CentersIterator obstacleStrategy = new TurtlePositionStrategy(groupBy);
+            this.obstacleStrategy = new TurtlePositionStrategy(groupBy);
             final List<GameObject> l = new LinkedList<>();
             while (obstacleStrategy.hasNext()) {
                 l.add(GameObjectType.TURTLE.create(obstacleStrategy.next()));
@@ -168,8 +181,8 @@ public final class WorldImpl implements World { //NOPMD
      * 
      */
     @Override
-    public List<Den> getDen() {
-        return this.dens;
+    public List<GameObject> getDen() {
+        return this.lanes.get(Constants.WORLD_NUMBER_OF_LANE - 1).getObstacle();
     }
 
 }

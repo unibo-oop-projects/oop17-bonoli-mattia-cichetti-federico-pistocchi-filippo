@@ -1,8 +1,8 @@
 package model.mod;
 
-import model.obstacle.GameObject;
-import model.obstacle.GameObjectBaseType;
-import model.obstacle.GameObjectImpl.GameObjectType;
+import model.gameobject.GameObject;
+import model.gameobject.GameObjectImpl.GameObjectType;
+import model.gameobject.ObstacleBaseType;
 
 /**
  *
@@ -22,6 +22,7 @@ public class ModEntity implements ModObstacle {
         this.base = base;
     }
 
+    /**/
     @Override
     public double getCenter() {
         return base.getCenter();
@@ -46,7 +47,7 @@ public class ModEntity implements ModObstacle {
 
     /**/
     @Override
-    public GameObjectBaseType getBaseType() {
+    public ObstacleBaseType getBaseType() {
         return base.getBaseType();
     }
 
@@ -56,4 +57,39 @@ public class ModEntity implements ModObstacle {
         return this.modType;
     }
 
+    /**/
+    @Override
+    public int hashCode() {
+        final int prime = 31;
+        int result = 1;
+        result = prime * result + ((base == null) ? 0 : base.hashCode());
+        result = prime * result + ((modType == null) ? 0 : modType.hashCode());
+        return result;
+    }
+
+    /**/
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        ModEntity other = (ModEntity) obj;
+        if (base == null) {
+            if (other.base != null) {
+                return false;
+            }
+        } else if (!base.equals(other.base)) {
+            return false;
+        }
+        if (modType != other.modType) {
+            return false;
+        }
+        return true;
+    }
 }

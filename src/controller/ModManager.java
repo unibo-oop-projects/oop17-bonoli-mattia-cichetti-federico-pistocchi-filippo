@@ -1,7 +1,6 @@
 package controller;
 
 import model.mod.ModObstacle;
-import model.world.World;
 
 /**
  * A ModManager is used to keep Mods in execution for long periods of time.
@@ -20,14 +19,7 @@ public interface ModManager {
     void tick();
 
     /**
-     * Setter for the world.
-     * @param w The world to set on this ModManager
+     * Cleans all active mods.
      */
-    void setWorld(World w);
-
-    /**
-     * Sets a new mod creation delay time.
-     * @param newModDelay The new delay time for spawning mods.
-     */
-    void setModDelay(int newModDelay);
+    void clean();
 }

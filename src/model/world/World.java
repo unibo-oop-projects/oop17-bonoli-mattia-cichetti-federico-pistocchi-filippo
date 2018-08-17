@@ -2,7 +2,7 @@ package model.world;
 
 import java.util.List;
 
-import model.den.Den;
+import model.gameobject.GameObject;
 import model.lane.Lane;
 
 
@@ -18,8 +18,8 @@ public interface World {
     List<Lane> getLane();
 
     /**
-     * @return a list of Den.
+     * @return dens.
      */
-    List<Den> getDen();
+    List<GameObject> getDen();
 
 }

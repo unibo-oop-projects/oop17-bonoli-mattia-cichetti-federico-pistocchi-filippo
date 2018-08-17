@@ -1,5 +1,8 @@
 package model.mod;
 
+import model.GameLogicImpl;
+import utilities.Constants;
+
 /**
  * Enumeration of Mod types. Differences between Mod types will determine 
  * the code executed by the ModEngine when a Mod is activated.
@@ -23,45 +26,59 @@ public enum ModType {
     * LEFT will move the frog RIGHT
     * RIGHT will move the frog LEFT
     */
-   INVERTEDCONTROLS(g -> { }, g -> { }, 600, 0.45),
+   INVERTEDCONTROLS(
+    g -> {
+      g.getInputHandler().setLateralMovementValue((-1) * g.getInputHandler().getLateralMovementValue());
+      g.getInputHandler().setVerticalMovementValue((-1) * g.getInputHandler().getVerticalMovementValue());
+   }, 
+    g -> { 
+      g.getInputHandler().setLateralMovementValue((-1) * g.getInputHandler().getLateralMovementValue());
+      g.getInputHandler().setVerticalMovementValue((-1) * g.getInputHandler().getVerticalMovementValue());
+    }, 600, 0.25),
 
    /**
     * LESSTIME malus simply subtracts some time from the timer.
     */
-   LESSTIME(g -> { }, g -> { }, 1, 0.80),
+   LESSTIME(g -> g.advanceTime(Constants.STARTING_GAME_TIME / 15), g -> { }, 1, 0.60),
 
    /**
     * RESTART puts the frog back at the starting point on the first SafeLane.
     */
-   RESTART(g -> { }, g -> { }, 1, 0.30),
+   RESTART(g -> g.getFrog().moveTo(0, GameLogicImpl.STARTING_WIDTH), g -> { }, 1, 0.10),
 
    /**
     * DOUBLEJUMP malus (for certain people who are trying to beat the game faster might be a 
     * bonus) doubles each of the frog's movement by two.
     */
-   DOUBLEJUMP(g -> { }, g -> { }, 600, 0.30),
+   DOUBLEJUMP(g -> {
+      g.getInputHandler().setLateralMovementValue(2 * g.getInputHandler().getLateralMovementValue());
+      g.getInputHandler().setVerticalMovementValue(2 * g.getInputHandler().getVerticalMovementValue());
+   }, 
+    g -> { 
+      g.getInputHandler().setLateralMovementValue(g.getInputHandler().getLateralMovementValue() / 2);
+      g.getInputHandler().setVerticalMovementValue(g.getInputHandler().getVerticalMovementValue() / 2);
+    }, 600, 0.10),
 
    /**
     * ADDSCORE is the most basic bonus of them all. It just adds some score.
     */
-   ADDSCORE(g -> { }, g -> { }, 1, 0.85),
+   ADDSCORE(g -> g.getScoreManager().addScore(100), g -> { }, 1, 0.65),
 
    /**
     * ADDLIFE adds a life to the frog.
     */
-   ADDLIFE(g -> { }, g -> { }, 1, 0.50),
+   ADDLIFE(g -> g.getFrog().setLives(g.getFrog().getLives() + 1), 
+            g -> { }, 1, 0.30),
 
    /**
     * SUBTRACTLIFE subtracts a life to the frog. If the life subtracted is the last one,
     * the game ends.
     */
-   SUBTRACTLIFE(g -> { }, g -> { }, 1, 0.50);
+   SUBTRACTLIFE(g -> g.getFrog().setLives(g.getFrog().getLives() - 1), 
+                g -> { }, 1, 0.30);
 
 /********************************************************************************/
 
-    /* All mods visually look the same, so LENGTH and TEXTURE are constants.    */
-    private static final double LENGTH = 1;
-    private static final String TEXTURE = "res/img/mod.png";
     private final Mod mod;
     private final Mod fixer;
     private final int timeActive;
@@ -72,27 +89,6 @@ public enum ModType {
         this.fixer = fixer;
         this.timeActive = timeActive;
         this.chance = chance;
-    }
-
-    /**
-     * This method returns the length of the Mod object.
-     * A Mod object is a square sized length*length.
-     * @return length of the Mod object
-     */
-    public double getLength() {
-        return LENGTH;
-    }
-
-    /**
-     * This method returns the String indicating 
-     * the location of the texture for the mod type.
-     * In the original game all mods look the same, 
-     * but with changes in the future any mod might 
-     * have a different texture.
-     * @return texture The location of the mod.
-     */
-    public String getTextureLocation() {
-        return TEXTURE;
     }
 
     /**

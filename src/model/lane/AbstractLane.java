@@ -4,12 +4,12 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import model.gameobject.GameObject;
 import model.mod.ModAlreadyPresentException;
 import model.mod.ModObstacle;
-import model.obstacle.GameObject;
 
 /**
- * This class is a template that can handle Mods.
+ * This class is a template that handles Mods and lane types.
  * Only one mod per lane can be added.
  */
 public abstract class AbstractLane implements Lane {
@@ -67,6 +67,7 @@ public abstract class AbstractLane implements Lane {
     /**
      * Removes a mod from the lane.
      * @param m The mod to remove.
+     * @throws IllegalStateException
      */
     public void removeMod(final ModObstacle m) {
         if (this.mods.contains(m)) {

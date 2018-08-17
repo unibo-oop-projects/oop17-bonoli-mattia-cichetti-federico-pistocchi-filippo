@@ -1,11 +1,11 @@
-package model.obstacle;
+package model.gameobject;
 
 /**
  * This enumeration represents the base type of an obstacle.
  * Now is easier distinguish obstacles.
  *
  */
-public enum GameObjectBaseType {
+public enum ObstacleBaseType {
 
     /**
      * Logs moves in the river.
@@ -30,6 +30,11 @@ public enum GameObjectBaseType {
     /**
      * The frog.
      */
-    FROG;
+    FROG,
+
+    /**
+     * A den.
+     */
+    DEN;
 
 }

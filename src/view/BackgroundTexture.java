@@ -4,16 +4,7 @@ package view;
  * Enumeration that contains usable names for the objects in the view and their corresponding
  * Image files paths so that it is easy to modify paths or add more textures to the game.
  */
-public enum TextureLocation {
-    /**
-     * Request for the frog image.
-     * This shall be added to the frog once it's available.
-     */
-    FROG("res/img/frog/frog_normal_state.png"),
-    /**
-     * Request for the den image.
-     */
-    DEN("res/img/textures/den.png"),
+public enum BackgroundTexture {
     /**
      * Request for the last lane image.
      */
@@ -33,11 +24,16 @@ public enum TextureLocation {
     /**
      * Request for the water image.
      */
-    WATER("res/img/textures/waterlane.png");
+    WATER("res/img/textures/waterlane.png"),
+
+    /**
+     * request for the background image.
+     */
+    BACKGROUND("res/img/textures/background.png");
 
     private final String path;
 
-    TextureLocation(final String str) {
+    BackgroundTexture(final String str) {
         this.path = str;
     }
 
