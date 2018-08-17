@@ -8,6 +8,7 @@ import java.util.Set;
 import model.lane.LaneWithObstacles;
 import utilities.Constants;
 import model.GameLogic;
+import model.GameLogicImpl;
 import utilities.Direction;
 import utilities.GameObserver;
 import view.View;
@@ -24,7 +25,6 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final int GAME_TIME = 40;
     private static final int MS_PER_SECOND = 1000;
  
     private int fps;
@@ -33,7 +33,6 @@ public class GameLoop extends Thread {
     private GameLogic game;
     private GameDifficult diff;
     private Set<GameObserver> observers;
-    private int timerSec;
     private LeaderboardManager leaderboardManager;
 
     /**
@@ -58,7 +57,6 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
-        timerSec = GAME_TIME;
         new ModManagerImpl(this, 100);
         System.out.println("game loop started");
         int counter = 0;
@@ -74,10 +72,10 @@ public class GameLoop extends Thread {
                 game.update();
                 counter++;
                 if (counter == fps) {
-                    timerSec--;
+                    game.advanceTime();
                     counter = 0;
                 }
-                if (game.gameOver() || timerSec == 0) {
+                if (game.gameOver()) {
                     leaderboardManager.setPartialScore(game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
                     this.stopGameLoop();
@@ -112,7 +110,7 @@ public class GameLoop extends Thread {
                 //draw view
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
-                view.updateTimer((double) timerSec / GAME_TIME);
+                view.updateTimer((double) game.getTime() / GameLogicImpl.STARTING_GAME_TIME);
                 view.updateLives(game.getFrog().getLives());
                 view.updateScore(game.getScoreManager().getScore());
                 //update observers

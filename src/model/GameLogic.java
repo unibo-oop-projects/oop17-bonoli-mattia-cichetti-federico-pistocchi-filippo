@@ -38,6 +38,15 @@ public interface GameLogic {
      */
     void advanceLevel();
     /**
+     * decrease time of 1 sec.
+     */
+    void advanceTime();
+    /**
+     * getter for remaining time.
+     * @return time left
+     */
+    int getTime();
+    /**
      * set difficult for world building.
      * @param d difficult
      */

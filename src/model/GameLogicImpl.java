@@ -23,9 +23,13 @@ public class GameLogicImpl implements GameLogic {
     private static final int STARTING_LANE = 0;
     private static final int STARTING_LIVES = 3;
     /**
-     * starting width, standard is half lane.
+     * starting width, default is half lane.
      */
     public static final double STARTING_WIDTH = 50.0;
+    /**
+     * starting time.
+     */
+    public static final int STARTING_GAME_TIME = 120;
 
     private final Set<GameObserver> observers;
     private World world;
@@ -34,6 +38,7 @@ public class GameLogicImpl implements GameLogic {
     private GameDifficult diff;
     private WorldCreator worldCreator;
     private Move inputHandler;
+    private int gameTime;
     /**
      * 
      */
@@ -52,6 +57,7 @@ public class GameLogicImpl implements GameLogic {
         world = worldCreator.createWorld();
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         frog.setLives(STARTING_LIVES);
+        gameTime = STARTING_GAME_TIME;
     }
 
     /**/
@@ -66,7 +72,7 @@ public class GameLogicImpl implements GameLogic {
 
     @Override
     public boolean gameOver() {
-        if (frog.getLives() == 0) {
+        if (frog.getLives() == 0 || gameTime == 0) {
             return true;
         }
         return false;
@@ -82,9 +88,6 @@ public class GameLogicImpl implements GameLogic {
             //decrease score
             score.frogDies();
             //if frog life == 0
-            if (frog.getLives() == 0) {
-            //end game
-            }
         }
         if (collisions.denReached()) {
             //reset frog
@@ -113,6 +116,17 @@ public class GameLogicImpl implements GameLogic {
             worldCreator.setDifficult(GameDifficult.HARD);
         }
         this.world = worldCreator.createWorld();
+        gameTime = STARTING_GAME_TIME;
+    }
+
+    @Override
+    public void advanceTime() {
+       gameTime--;
+    }
+
+    @Override
+    public int getTime() {
+        return gameTime;
     }
 
     /**/
@@ -178,5 +192,4 @@ public class GameLogicImpl implements GameLogic {
     public void registerObserver(final GameObserver g) {
         this.observers.add(g);
     }
-
 }
