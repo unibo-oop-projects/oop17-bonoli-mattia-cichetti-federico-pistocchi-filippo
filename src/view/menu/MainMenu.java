@@ -1,7 +1,6 @@
 package view.menu;
 
 import java.util.stream.Collectors;
-import java.util.stream.DoubleStream;
 
 import javafx.application.Platform;
 import javafx.geometry.Pos;
@@ -11,7 +10,6 @@ import javafx.scene.control.Button;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
-import utilities.Pair;
 import view.AbstractScene;
 import view.View;
 import view.ViewImpl;

@@ -5,7 +5,6 @@ import java.util.Optional;
 
 import controller.Controller;
 import javafx.scene.input.KeyCode;
-import utilities.Pair;
 import view.game.ViewableEntity;
 
 /**

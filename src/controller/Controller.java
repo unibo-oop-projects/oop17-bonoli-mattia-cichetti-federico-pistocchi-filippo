@@ -1,9 +1,6 @@
 package controller;
 
-import java.util.List;
-
 import model.GameLogic;
-import utilities.Pair;
 
 /**
  * public interface for controller.
