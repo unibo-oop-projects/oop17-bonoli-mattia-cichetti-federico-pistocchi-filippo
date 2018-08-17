@@ -1,7 +1,6 @@
 package model.lane;
 
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.LinkedList;
 import java.util.List;
 
@@ -22,12 +21,11 @@ public class EndLane extends AbstractLane {
      */
     public EndLane() {
         super(LaneType.END_LANE);
-        final List<GameObject> dens = new LinkedList<>();
+        this.dens = new LinkedList<>();
         DEN_CENTERS.forEach(c -> {
-            dens.add(GameObjectType.FILLED_DEN.create(c));
-            dens.add(GameObjectType.EMPTY_DEN.create(c));
+            this.dens.add(GameObjectType.FILLED_DEN.create(c));
+            this.dens.add(GameObjectType.EMPTY_DEN.create(c));
         });
-        this.dens = Collections.unmodifiableList(dens);
     }
 
     /**

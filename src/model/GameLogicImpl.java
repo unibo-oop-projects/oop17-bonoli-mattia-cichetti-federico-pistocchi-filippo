@@ -9,6 +9,7 @@ import controller.movement.FrogCollision;
 import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
+import model.gameobject.GameObject;
 import model.gameobject.GameObjectImpl.GameObjectType;
 import model.mod.ModObstacle;
 import model.score.ScoreManager;
@@ -85,7 +86,10 @@ public class GameLogicImpl implements GameLogic {
             score.frogDies();
             //if frog life == 0
         }
-        if (collisions.denReached()) {
+        Optional<GameObject> denHit = collisions.denReached();
+        if (denHit.isPresent()) {
+            world.getDen().remove(denHit.get());
+            System.out.println("Hit free den");
             //reset frog
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
             //add score
