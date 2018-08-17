@@ -21,7 +21,8 @@ public class WorldCreatorImpl implements WorldCreator {
     private static final int MIN_SPEED = 5;
     private static final int MAX_SPEED = 15;
     private static final int MIN_OBST = 2;
-    private static final int MAX_OBST = 4;
+    private static final int MAX_OBST = 5;
+    private static final int MAX_TURTLE = 4;
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
@@ -51,13 +52,13 @@ public class WorldCreatorImpl implements WorldCreator {
         WorldImpl.Builder builder = new WorldImpl.Builder();
         builder.addSafeLane();
         Collections.shuffle(roadObst);
-        roadObst.stream().limit(Constants.WORLD_NUMBER_OF_ROADS).forEach(o -> builder.addStreet(getRandomSpeed(), o, (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier())));
+        roadObst.stream().limit(Constants.WORLD_NUMBER_OF_ROADS).forEach(o -> builder.addStreet(getRandomSpeed(), o, (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRoadObstacleMultiplier())));
         builder.addSafeLane();
-        builder.addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
-        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
-        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_OBST))
-        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getMultiplier()))
+        builder.addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRiverObstacleMultiplier()))
+        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_TURTLE))
+        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRiverObstacleMultiplier()))
+        .addRiverWithTurtle(getRandomSpeed(), getRandomInRange(MIN_OBST, MAX_TURTLE))
+        .addRiver(getRandomSpeed(),  riverObst.get(rand.nextInt(riverObst.size())), (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRiverObstacleMultiplier()))
         .addEndLane();
         return builder.build();
     }
@@ -93,7 +94,7 @@ public class WorldCreatorImpl implements WorldCreator {
      * @return random double
      */
     private double getRandomSpeed() {
-        return ((MIN_SPEED + rand.nextInt(MAX_SPEED - MIN_SPEED + 1)) * (rand.nextBoolean() ? -1 : 1)) * (1d / fps);
+        return ((MIN_SPEED + rand.nextInt(MAX_SPEED - MIN_SPEED + 1)) * (rand.nextBoolean() ? -1 : 1)) * (1d / fps) * diff.getSpeedMultiplier();
     }
 
 }
