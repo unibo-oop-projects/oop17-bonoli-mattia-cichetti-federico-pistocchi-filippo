@@ -78,6 +78,12 @@ public class ScoreManagerImpl implements ScoreManager {
             }
         }
     }
+    /**
+     * 
+     */
+    public void resetScore() {
+        this.score = 0;
+    }
 
     /**
      * 

@@ -55,6 +55,7 @@ public class GameLogicImpl implements GameLogic {
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         frog.setLives(STARTING_LIVES);
         gameTime = Constants.STARTING_GAME_TIME;
+        score.resetScore();
     }
 
     /**/

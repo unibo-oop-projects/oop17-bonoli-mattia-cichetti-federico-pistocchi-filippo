@@ -35,4 +35,9 @@ public interface ScoreManager {
      */
     void frogDies();
 
+    /**
+     * reset the current score.
+     */
+    void resetScore();
+
 }
