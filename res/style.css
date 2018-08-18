@@ -3,6 +3,10 @@
 	-fx-font: 22px "Helvetica";
 	-fx-text-fill: white;
 }
+#menuImage{
+	-fx-image: url("/frogger_title.gif"); 
+	-fx-effect: dropshadow(three-pass-box, rgb(100, 100, 150), 30, 0.5, 0, 0);
+}
 .button{
 	-fx-background-color: gray;
 	-fx-background-radius: 15;
