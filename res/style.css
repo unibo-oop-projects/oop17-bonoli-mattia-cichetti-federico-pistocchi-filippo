@@ -55,4 +55,11 @@
 }
 #end-menu-topbox{
 	-fx-spacing: 150;
+	-fx-padding: 50 0 0 0;
+}
+#end-menu-bottombox{
+	-fx-padding: 0 0 50 0;
+}
+#main-menu-box{
+	-fx-spacing: 70;
 }

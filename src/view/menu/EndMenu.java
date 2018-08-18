@@ -46,6 +46,7 @@ public class EndMenu extends AbstractScene {
         gameOver.setId("gameOverImage");
         pointsLabel.setId("points-label");
         topBox.setId("end-menu-topbox");
+        bottomBox.setId("end-menu-bottombox");
         pane.setTop(topBox);
         topBox.setAlignment(Pos.BASELINE_CENTER);
         pane.setCenter(inputBox);

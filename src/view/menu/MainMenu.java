@@ -42,7 +42,7 @@ public class MainMenu extends AbstractScene {
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
         image.setId("menuImage");
         box.setAlignment(Pos.CENTER);
-        box.setSpacing(30);
+        box.setId("main-menu-box");
         pane.setTop(image);
         BorderPane.setAlignment(image, Pos.CENTER);
         pane.setCenter(box);
