@@ -38,7 +38,7 @@ public class LeaderboardMenu extends AbstractScene {
         final Button reset = new Button("RESET");
         scoreBox = new VBox();
         final HBox btnBox = new HBox(back, reset);
-        title.setId("leaderboard-title");
+        title.setId("title-label");
         scoreBox.getChildren().addAll(labels);
         scoreBox.setId("leaderboard-scorebox");
         scoreBox.setAlignment(Pos.CENTER);

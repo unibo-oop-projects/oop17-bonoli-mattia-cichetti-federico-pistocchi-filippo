@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import utilities.Constants;
 import view.AbstractScene;
@@ -25,9 +26,11 @@ public class OptionMenu extends AbstractScene {
      * @param v view reference
      */
     public OptionMenu(final double width, final double height, final View v) {
-        super(new GridPane(), width, height);
-        final GridPane pane = (GridPane) getRoot();
+        super(new BorderPane(), width, height);
+        final BorderPane mainPane = (BorderPane) getRoot();
         final View view = v;
+        final GridPane pane = new GridPane();
+        final Label title = new Label("OPTIONS");
         final Button back = new Button("MENU");
         final Label resLabel = new Label("Resizable Window (glitches may happen!)");
         final CheckBox resOpt = new CheckBox();
@@ -39,6 +42,10 @@ public class OptionMenu extends AbstractScene {
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll(60, 30);
         final Button save = new Button("SAVE");
+        mainPane.setTop(title);
+        mainPane.setCenter(pane);
+        BorderPane.setAlignment(title, Pos.CENTER);
+        title.setId("title-label");
         pane.setId("optionPane");
         difOpt.getSelectionModel().select(Constants.DIFF_DEFAULT);
         fpsOpt.getSelectionModel().select(fpsOpt.getItems().get(fpsOpt.getItems().indexOf(Constants.FPS_DEFAULT)));
