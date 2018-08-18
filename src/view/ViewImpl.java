@@ -36,7 +36,7 @@ public class ViewImpl implements View {
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
-    private static final double MINIMUM_MULTIPLIER = 0.95;
+    private static final double MINIMUM_MULTIPLIER = 0.90;
 
     /**
      * This constant boolean is the default value for the option that
@@ -83,7 +83,7 @@ public class ViewImpl implements View {
         inputs = new LinkedList<>();
 
         /***** FONTS INITIALIZATION *****/
-        final Font arcade = Font.loadFont(ViewImpl.class.getResource("/fonts/ARCADECLASSIC.TTF").toExternalForm(), 10);
+        Font.loadFont(ViewImpl.class.getResource("/fonts/ARCADECLASSIC.TTF").toExternalForm(), 10);
     }
     /**
      * start the view and showing main menu.
@@ -95,8 +95,8 @@ public class ViewImpl implements View {
         mainStage.setResizable(resizable);
         //mainStage.initStyle(StageStyle.UNDECORATED);
         mainStage.setOnCloseRequest(e -> Platform.exit());
-        mainStage.setMinHeight(getExecutionHeight() / MINIMUM_MULTIPLIER);
-        mainStage.setMinWidth(getExecutionWidth() / MINIMUM_MULTIPLIER);
+        mainStage.setMinHeight(getExecutionHeight());
+        mainStage.setMinWidth(getExecutionWidth());
         mainStage.show();
     }
     /**
@@ -166,7 +166,7 @@ public class ViewImpl implements View {
      * @return The height of the game.
      */
     private double getExecutionHeight() {
-        return screenBounds.getHeight() / HEIGHT_MULTIPLIER;
+        return screenBounds.getHeight() / HEIGHT_MULTIPLIER / MINIMUM_MULTIPLIER;
     }
 
     /**
@@ -175,7 +175,7 @@ public class ViewImpl implements View {
      * @return The width of the game.
      */
     private double getExecutionWidth() {
-        return screenBounds.getWidth() / WIDTH_MULTIPLIER;
+        return screenBounds.getWidth() / WIDTH_MULTIPLIER / MINIMUM_MULTIPLIER;
     }
 
     /**/
