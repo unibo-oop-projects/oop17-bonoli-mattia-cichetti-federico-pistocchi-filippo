@@ -44,9 +44,10 @@ public class EndMenu extends AbstractScene {
         bottomBox = new HBox(leaderboardMenu, mainMenu);
         final VBox topBox = new VBox(gameOver, pointsLabel);
         gameOver.setId("gameOverImage");
-        //todo: set label point label with value from controller
+        pointsLabel.setId("points-label");
+        topBox.setId("end-menu-topbox");
         pane.setTop(topBox);
-        topBox.setAlignment(Pos.CENTER);
+        topBox.setAlignment(Pos.BASELINE_CENTER);
         pane.setCenter(inputBox);
         inputBox.setAlignment(Pos.CENTER);
         inputBox.setSpacing(40);

@@ -50,3 +50,9 @@
 	-fx-hgap: 10;
 	-fx-vgap: 20;
 }
+#points-label{
+	-fx-font-size: 60pt;
+}
+#end-menu-topbox{
+	-fx-spacing: 150;
+}
