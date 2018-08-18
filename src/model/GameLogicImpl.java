@@ -4,6 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import controller.GameDifficult;
+import controller.movement.Dispatcher;
 import controller.movement.FrogCollision;
 import controller.movement.Move;
 import javafx.scene.input.KeyCode;
@@ -34,13 +35,13 @@ public class GameLogicImpl implements GameLogic {
     private ScoreManager score;
     private GameDifficult diff;
     private WorldCreator worldCreator;
-    private Move inputHandler;
+    private Dispatcher inputHandler;
     private int gameTime;
     /**
      * 
      */
     public GameLogicImpl() {
-        inputHandler = new Move();
+        inputHandler = new Dispatcher();
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
         observers = new HashSet<>();
@@ -115,7 +116,7 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
-            inputHandler.execute(frog, input);
+            inputHandler.dispatch(frog, input);
         }
     }
 
@@ -189,7 +190,7 @@ public class GameLogicImpl implements GameLogic {
      * Default getter for the InputHandler.
      * @return InputHandler
      */
-    public Move getInputHandler() {
+    public Dispatcher getInputHandler() {
         return inputHandler;
     }
 
