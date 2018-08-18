@@ -2,7 +2,6 @@ package view.menu;
 
 import java.util.ArrayList;
 import java.util.List;
-
 import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
@@ -35,16 +34,20 @@ public class LeaderboardMenu extends AbstractScene {
         final BorderPane pane = (BorderPane) getRoot();
         labels = new ArrayList<>();
         final Button back = new Button("MENU");
+        final Label title = new Label("LEADERBOARD");
         final Button reset = new Button("RESET");
         scoreBox = new VBox();
         final HBox btnBox = new HBox(back, reset);
+        title.setId("leaderboard-title");
         scoreBox.getChildren().addAll(labels);
-        scoreBox.setSpacing(40);
+        scoreBox.setId("leaderboard-scorebox");
         scoreBox.setAlignment(Pos.CENTER);
+        BorderPane.setAlignment(title, Pos.CENTER);
+        pane.setTop(title);
         pane.setCenter(scoreBox);
         pane.setBottom(btnBox);
         btnBox.setAlignment(Pos.CENTER);
-        btnBox.setSpacing(50);
+        btnBox.setId("leaderboard-btnbox");
         HBox.setMargin(back, new Insets(50));
         BorderPane.setAlignment(btnBox, Pos.BOTTOM_CENTER);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));

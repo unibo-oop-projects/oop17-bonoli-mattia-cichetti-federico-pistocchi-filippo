@@ -64,3 +64,14 @@
 #main-menu-box{
 	-fx-spacing: 70;
 }
+#leaderboard-scorebox{
+	-fx-font-size: 35;
+	-fx-spacing: 40;
+}
+#leaderboard-btnbox{
+	-fx-spacing: 50;
+}
+#leaderboard-title{
+	-fx-padding: 25 0 0 0;
+	-fx-font-size: 100;
+}
