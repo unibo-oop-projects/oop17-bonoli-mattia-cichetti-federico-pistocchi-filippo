@@ -36,7 +36,7 @@ public class ViewImpl implements View {
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
-    private static final double MINIMUM_MULTIPLIER = 1.0;
+    private static final double MINIMUM_MULTIPLIER = 0.95;
 
     /**
      * This constant boolean is the default value for the option that

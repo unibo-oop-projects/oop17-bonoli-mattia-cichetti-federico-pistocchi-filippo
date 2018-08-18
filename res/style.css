@@ -7,6 +7,7 @@
 	-fx-image: url("/frogger_title.gif"); 
 	-fx-effect: dropshadow(three-pass-box, rgb(100, 100, 150), 30, 0.5, 0, 0);
 	-fx-translate-y: 110.0;
+	-fx-translate-x: 10.0;
 }
 #gameText{
 	-fx-fill: white;
