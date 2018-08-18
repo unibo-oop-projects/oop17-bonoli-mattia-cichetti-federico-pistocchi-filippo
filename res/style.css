@@ -9,6 +9,16 @@
 	-fx-text-fill: white;
 	-fx-pref-width: 200;
 }
+.dialog-pane > .content.label {
+   -fx-font-size:30px;
+}
+.dialog-pane:header .header-panel {
+    -fx-background-color: black;
+    -fx-text-size: 30px;
+}
+.dialog-pane{
+	-fx-text-size: 30px;
+}
 .button:hover{
 	-fx-text-fill: linear-gradient(to bottom right, rgb(30, 20, 110), blue);
 }
