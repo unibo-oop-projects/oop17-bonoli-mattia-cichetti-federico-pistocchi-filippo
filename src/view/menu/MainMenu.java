@@ -1,7 +1,6 @@
 package view.menu;
 
 import java.util.stream.Collectors;
-
 import javafx.application.Platform;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
@@ -51,8 +50,6 @@ public class MainMenu extends AbstractScene {
         options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
         leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         start.setOnAction(e -> {
-            view.changeScene(ViewImpl.GameScreen.GAME);
-            //to be implemented
             GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
             Platform.runLater(() -> s.initialize(v.getController().getGameLogic().getWorld()
                                         .getLane().stream()

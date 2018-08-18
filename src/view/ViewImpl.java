@@ -89,7 +89,6 @@ public class ViewImpl implements View {
         mainStage.centerOnScreen();
         mainStage.setTitle("JavaFX - Frogger");
         mainStage.setResizable(resizable);
-        //mainStage.initStyle(StageStyle.UNDECORATED);
         mainStage.setOnCloseRequest(e -> Platform.exit());
         mainStage.setMinHeight(getExecutionHeight() / MINIMUM_MULTIPLIER);
         mainStage.setMinWidth(getExecutionWidth() / MINIMUM_MULTIPLIER);
