@@ -14,6 +14,9 @@
 .label{
 	-fx-text-fill: white;
 }
+#new-mod-alert{
+	-fx-text-fill: yellow;
+}
 .choice-box{
 	-fx-background-color: gray;
 	-fx-background-radius: 15;

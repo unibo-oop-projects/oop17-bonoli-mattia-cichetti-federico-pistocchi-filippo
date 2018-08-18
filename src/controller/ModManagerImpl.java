@@ -98,7 +98,6 @@ public class ModManagerImpl implements ModManager {
                 try {
                     game.getWorld().getLane().get(chosenLane).addMod(
                             new ModEntity(GameObjectType.MOD.create(center), chosenType));
-                    System.out.println("Mod Added!" + " " + chosenLane + " " + chosenType + " " + center);
                     this.modsOnStage++;
                 } catch (ModAlreadyPresentException e) {
                 }

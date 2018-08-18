@@ -118,6 +118,7 @@ public class GameScene extends AbstractGameScene {
         newModActivated = new Label();
         this.textPane = new BorderPane();
         textPane.setCenter(newModActivated);
+        newModActivated.setId("new-mod-alert");
 
         /*MID*/
 
