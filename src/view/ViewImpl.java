@@ -103,7 +103,10 @@ public class ViewImpl implements View {
     public AbstractScene changeScene(final GameScreen s) {
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
-            Platform.runLater(() -> mainStage.setScene(currentScene));
+            Platform.runLater(() -> {
+                mainStage.setScene(currentScene);
+                mainStage.setMaximized(false);
+            });
             mainStage.setResizable(resizable);
         } else {
             throw new IllegalArgumentException();
