@@ -62,7 +62,6 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void update() {
         world.getLane().forEach(l -> l.update());
-        score.frogMovedSuccesfully(frog.getOccupiedLane());
         frog.updateSpeed();
         frog.udpatePosition();
         checkCollision();
@@ -90,15 +89,16 @@ public class GameLogicImpl implements GameLogic {
             System.out.println("Collision! Frog lives:" + frog.getLives()); 
             //decrease score
             score.frogDies();
-            //if frog life == 0
+        } else {
+            score.frogMovedSuccesfully(frog.getOccupiedLane());
         }
         Optional<GameObject> denHit = collisions.denReached();
         if (denHit.isPresent()) {
             world.getDen().remove(denHit.get());
             System.out.println("Hit free den");
             //reset frog
+            score.addScore(frog.getOccupiedLane());
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            //add score
         } else { 
             if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE) {
                 frog.setLives(frog.getLives() - 1);
