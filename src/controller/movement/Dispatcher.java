@@ -7,17 +7,17 @@ import model.frog.Frog;
 
 public class Dispatcher {
     private Move move;
-    private Pause pause;
+    private Cheat cheat;
     
     public Dispatcher() {
         move = new Move();
-        pause = new Pause();        
+        cheat = new Cheat();        
     }
     
     public void dispatch(Frog frog, Optional<KeyCode> inputs) {
         if (inputs.isPresent()) {
-            switch(inputs.get()) {
-                case ESCAPE: pause.execute(frog, inputs);
+            switch (inputs.get()) {
+                case F1: cheat.execute(frog, inputs);
                              break;
                              
                 case W: move.execute(frog, inputs);

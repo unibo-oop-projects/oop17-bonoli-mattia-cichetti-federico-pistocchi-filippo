@@ -3,14 +3,15 @@ package controller.movement;
 import java.util.Optional;
 
 import javafx.scene.input.KeyCode;
+import model.GameLogicImpl;
 import model.frog.Frog;
 
-public class Pause implements Command{
-
+public class Cheat implements Command{
+    
     @Override
     public void execute(Frog frog, Optional<KeyCode> inputs) {
-        System.out.println("Pause command recieved");
-        
+        System.out.println("Cheat command recieved");
+        GameLogicImpl.toggleCheatMode();;
     }
 
 }

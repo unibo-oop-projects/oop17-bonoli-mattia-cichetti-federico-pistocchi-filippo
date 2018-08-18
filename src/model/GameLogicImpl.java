@@ -37,9 +37,16 @@ public class GameLogicImpl implements GameLogic {
     private WorldCreator worldCreator;
     private Dispatcher inputHandler;
     private int gameTime;
+    static boolean cheatMode = false;
     /**
      * 
      */
+    
+    public static void toggleCheatMode() {
+        GameLogicImpl.cheatMode = !GameLogicImpl.cheatMode;
+    }
+    
+    
     public GameLogicImpl() {
         inputHandler = new Dispatcher();
         score = new ScoreManagerImpl();
@@ -83,7 +90,7 @@ public class GameLogicImpl implements GameLogic {
 
     private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
         FrogCollision collisions = new FrogCollision(frog, world);
-        if (collisions.checkCollision()) {
+        if (collisions.checkCollision() && !cheatMode) {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
@@ -100,7 +107,7 @@ public class GameLogicImpl implements GameLogic {
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
             //add score
         } else { 
-            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE) {
+            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE  && !cheatMode) {
                 frog.setLives(frog.getLives() - 1);
                 frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
                 System.out.println("Collision! Frog lives:" + frog.getLives()); 
@@ -114,6 +121,7 @@ public class GameLogicImpl implements GameLogic {
     }
     /**/
     @Override
+    
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
             inputHandler.dispatch(frog, input);
@@ -192,6 +200,10 @@ public class GameLogicImpl implements GameLogic {
      */
     public Dispatcher getInputHandler() {
         return inputHandler;
+    }
+
+    public boolean isCheatMode() {
+        return cheatMode;
     }
 
     /**************** REGISTER OBSERVERS ****************/
