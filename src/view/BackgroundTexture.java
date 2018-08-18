@@ -8,28 +8,28 @@ public enum BackgroundTexture {
     /**
      * Request for the last lane image.
      */
-    LANE_END("res/img/textures/endlane.png"),
+    LANE_END("/img/textures/endlane.png"),
     /**
      * Request for the starting safe lane image.
      */
-    LANE_FIRST("res/img/textures/firstlane.png"),
+    LANE_FIRST("/img/textures/firstlane.png"),
     /**
      * Request for the middle safe image.
      */
-    LANE_MID("res/img/textures/safemidlane.png"),
+    LANE_MID("/img/textures/safemidlane.png"),
     /**
      * Request for the street image.
      */
-    STREET("res/img/textures/streetlane.png"),
+    STREET("/img/textures/streetlane.png"),
     /**
      * Request for the water image.
      */
-    WATER("res/img/textures/waterlane.png"),
+    WATER("/img/textures/waterlane.png"),
 
     /**
      * request for the background image.
      */
-    BACKGROUND("res/img/textures/background.png");
+    BACKGROUND("/img/textures/background.png");
 
     private final String path;
 

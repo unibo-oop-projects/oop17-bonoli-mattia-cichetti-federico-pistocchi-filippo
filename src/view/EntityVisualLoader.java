@@ -50,8 +50,7 @@ public final class EntityVisualLoader {
             return cache.get(s);
         }
         /*      Otherwise: Image is loaded from file.        */
-        BufferedInputStream str = new BufferedInputStream(new FileInputStream(s));
-        final Image img = new Image(str);
+        final Image img = new Image(this.getClass().getResource(s).toExternalForm());
         cache.put(s, img);
         return img;
     }

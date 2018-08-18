@@ -63,7 +63,7 @@ public class ViewImpl implements View {
         scenes.put(GameScreen.ENDMENU, new EndMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
 
         /*****INITIALIZATION OF TEXTURE MAP******/
-        final String base = "res/img/";
+        final String base = "/img/";
         Constants.TEXTURES.put(GameObjectType.FROG, base + "frog/frog.png");
         Constants.TEXTURES.put(GameObjectType.PURPLE_CAR, base + "obstacles/car/car_purple.png");
         Constants.TEXTURES.put(GameObjectType.RACE_CAR, base + "obstacles/car/car_race.png");

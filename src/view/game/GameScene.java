@@ -89,8 +89,8 @@ public class GameScene extends AbstractGameScene {
         ToggleButton pause = new ToggleButton();
         ToggleButton run = new ToggleButton();
         try {
-            final ImageView pauseImg = getImageView(getImage("res/ico/pause.png"));
-            final ImageView startImg = getImageView(getImage("res/ico/start.png"));
+            final ImageView pauseImg = getImageView(getImage("/ico/pause.png"));
+            final ImageView startImg = getImageView(getImage("/ico/start.png"));
             pauseImg.setFitHeight(BUTTONS_DIMENSION);
             pauseImg.setFitWidth(BUTTONS_DIMENSION);
             startImg.setFitHeight(BUTTONS_DIMENSION);
