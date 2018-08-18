@@ -22,8 +22,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import model.gameobject.GameObjectImpl.GameObjectType;
-import model.gameobject.ObstacleBaseType;
 import model.lane.LaneType;
 import utilities.Constants;
 import view.AbstractGameScene;
@@ -212,6 +210,11 @@ public class GameScene extends AbstractGameScene {
         OUTER.getChildren().add(lives);
         OUTER.getChildren().add(bckgImg);
         OUTER.getChildren().add(viewStack);
+
+        //Setting CSS properties to text
+        timerText.setId("gameText");
+        livesText.setId("gameText");
+        scoreText.setId("gameText");
 
         //Adding an event handler for each pressed key
         this.addEventHandler(KeyEvent.KEY_PRESSED, (key) -> v.addInput(key.getCode()));

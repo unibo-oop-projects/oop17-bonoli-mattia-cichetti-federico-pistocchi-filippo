@@ -3,6 +3,7 @@ package view;
 import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.input.KeyCode;
+import javafx.scene.text.Font;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import model.gameobject.GameObjectImpl.GameObjectType;
@@ -78,8 +79,11 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.EMPTY_DEN, base + "textures/den.png");
         Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
 
-        /*****INPUTS INITIALIZATION*****/
+        /***** INPUTS INITIALIZATION *****/
         inputs = new LinkedList<>();
+
+        /***** FONTS INITIALIZATION *****/
+        final Font arcade = Font.loadFont(ViewImpl.class.getResource("/fonts/ARCADECLASSIC.ttf").toExternalForm(), 10);
     }
     /**
      * start the view and showing main menu.
