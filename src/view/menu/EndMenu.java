@@ -5,6 +5,7 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
@@ -33,7 +34,7 @@ public class EndMenu extends AbstractScene {
         view = v;
         final BorderPane pane = (BorderPane) getRoot();
         pointsLabel = new Label();
-        final Label infoLogo = new Label("GAME OVER");
+        final ImageView gameOver = new ImageView();
         final TextField username = new TextField();
         save = new Button("SAVE");
         final Button leaderboardMenu = new Button("LEADERBOARD");
@@ -41,7 +42,8 @@ public class EndMenu extends AbstractScene {
         final Button exit = new Button("EXIT");
         inputBox = new HBox(username, save);
         bottomBox = new HBox(leaderboardMenu, mainMenu);
-        final VBox topBox = new VBox(infoLogo, pointsLabel);
+        final VBox topBox = new VBox(gameOver, pointsLabel);
+        gameOver.setId("gameOverImage");
         //todo: set label point label with value from controller
         pane.setTop(topBox);
         topBox.setAlignment(Pos.CENTER);
