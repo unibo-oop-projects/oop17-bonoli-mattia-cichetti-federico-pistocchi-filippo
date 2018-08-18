@@ -34,7 +34,7 @@ public class LeaderboardMenu extends AbstractScene {
         view = v;
         final BorderPane pane = (BorderPane) getRoot();
         labels = new ArrayList<>();
-        final Button back = new Button("BACK");
+        final Button back = new Button("MENU");
         final Button reset = new Button("RESET");
         scoreBox = new VBox();
         final HBox btnBox = new HBox(back, reset);

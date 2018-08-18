@@ -26,7 +26,7 @@ public class OptionMenu extends AbstractScene {
         super(new GridPane(), width, height);
         final GridPane pane = (GridPane) getRoot();
         final View view = v;
-        final Button back = new Button("Back");
+        final Button back = new Button("MENU");
         final Label resLabel = new Label("Resizable Window (glitches may happen!)");
         final CheckBox resOpt = new CheckBox();
         resOpt.setSelected(false);
@@ -36,7 +36,7 @@ public class OptionMenu extends AbstractScene {
         final Label fpsLabel = new Label("FPS");
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll(60, 30);
-        final Button save = new Button("Save");
+        final Button save = new Button("SAVE");
         pane.setAlignment(Pos.CENTER); 
         pane.add(resLabel, 0, 0);
         pane.add(resOpt, 2, 0);
