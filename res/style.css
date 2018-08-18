@@ -16,6 +16,8 @@
 }
 .choice-box{
 	-fx-background-color: gray;
+	-fx-background-radius: 15;
+	-fx-pref-width: 150;
 }
 .choice-box .context-menu {
 	-fx-background-color: transparent;
@@ -40,4 +42,8 @@
 }
 #gameText{
 	-fx-fill: white;
+}
+#optionPane{
+	-fx-hgap: 10;
+	-fx-vgap: 20;
 }

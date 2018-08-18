@@ -1,12 +1,14 @@
 package view.menu;
 
 import controller.GameDifficult;
+import javafx.geometry.HPos;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import utilities.Constants;
 import view.AbstractScene;
 import view.View;
 import view.ViewImpl;
@@ -37,6 +39,9 @@ public class OptionMenu extends AbstractScene {
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll(60, 30);
         final Button save = new Button("SAVE");
+        pane.setId("optionPane");
+        difOpt.getSelectionModel().select(Constants.DIFF_DEFAULT);
+        fpsOpt.getSelectionModel().select(fpsOpt.getItems().get(fpsOpt.getItems().indexOf(Constants.FPS_DEFAULT)));
         pane.setAlignment(Pos.CENTER); 
         pane.add(resLabel, 0, 0);
         pane.add(resOpt, 2, 0);
@@ -46,9 +51,12 @@ public class OptionMenu extends AbstractScene {
         pane.add(fpsOpt, 2, 2);
         pane.add(back, 0, 4);
         pane.add(save, 2, 4);
+        GridPane.setHalignment(resOpt, HPos.RIGHT);
+        GridPane.setHalignment(difOpt, HPos.RIGHT);
+        GridPane.setHalignment(fpsOpt, HPos.RIGHT);
         resOpt.setSelected(resizable);
-        pane.setHgap(50);
-        pane.setVgap(20);
+       // pane.setHgap(10);
+        //pane.setVgap(20);
         back.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> {
             if (difOpt.getSelectionModel().getSelectedItem() != null) {
