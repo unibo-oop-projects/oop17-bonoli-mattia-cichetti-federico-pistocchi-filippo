@@ -83,7 +83,7 @@ public class ViewImpl implements View {
         inputs = new LinkedList<>();
 
         /***** FONTS INITIALIZATION *****/
-        final Font arcade = Font.loadFont(ViewImpl.class.getResource("/fonts/ARCADECLASSIC.ttf").toExternalForm(), 10);
+        final Font arcade = Font.loadFont(ViewImpl.class.getResource("/fonts/ARCADECLASSIC.TTF").toExternalForm(), 10);
     }
     /**
      * start the view and showing main menu.
