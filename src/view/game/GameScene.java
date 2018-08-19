@@ -63,10 +63,6 @@ public class GameScene extends AbstractGameScene {
 //Default constants
     private static final int LANE_NUM = 13;
 
-            /************************************************************************************* 
-             *  static-access warning is suppressed because we wouldn't be able to call          *
-             *          "setXAnchor" methods without otherwise raising a warning.                *
-             *************************************************************************************/
     /**
      * Constructor for the GameView.
      * @throws Exception when building the lanes and textures are not found.
@@ -74,7 +70,7 @@ public class GameScene extends AbstractGameScene {
      * @param width width of the scene
      * @param v The view this GameScene is connected to.
      */
-    @SuppressWarnings("static-access")
+    //@SuppressWarnings("static-access")
     public GameScene(final double width, final double height, final View v) {
 /*      The AnchorPane which controls the outer components 
  *      of the window is referred to as "OUTER"
@@ -180,17 +176,17 @@ public class GameScene extends AbstractGameScene {
         //Defining the properties of the outer AnchorPane
         OUTER.setPadding(new Insets(INSETS_TOP, BASE_INSET, BASE_INSET, BASE_INSET));
         //The stateGrid is anchored on the top left with a static offset
-        OUTER.setTopAnchor(stateGrid, CORNER_OFFSET);
-        OUTER.setLeftAnchor(stateGrid, CORNER_OFFSET);
+        AnchorPane.setTopAnchor(stateGrid, CORNER_OFFSET);
+        AnchorPane.setLeftAnchor(stateGrid, CORNER_OFFSET);
         //The timeGrid is anchored on the top right with a static offset
-        OUTER.setTopAnchor(timeGrid, CORNER_OFFSET);
-        OUTER.setRightAnchor(timeGrid, CORNER_OFFSET);
+        AnchorPane.setTopAnchor(timeGrid, CORNER_OFFSET);
+        AnchorPane.setRightAnchor(timeGrid, CORNER_OFFSET);
         //The score Grid is anchored on the bottom-left corner with the same static offset
-        OUTER.setBottomAnchor(scoreGrid, CORNER_OFFSET);
-        OUTER.setLeftAnchor(scoreGrid, CORNER_OFFSET);
+        AnchorPane.setBottomAnchor(scoreGrid, CORNER_OFFSET);
+        AnchorPane.setLeftAnchor(scoreGrid, CORNER_OFFSET);
         //The lives Grid is anchored on the bottom-right corner with the same static offset
-        OUTER.setBottomAnchor(lives, CORNER_OFFSET);
-        OUTER.setRightAnchor(lives, CORNER_OFFSET);
+        AnchorPane.setBottomAnchor(lives, CORNER_OFFSET);
+        AnchorPane.setRightAnchor(lives, CORNER_OFFSET);
 
 /*      The ListView that contains the lanes in the game is anchored 
  *      to both the left and the right of the window, but also to the top 
@@ -198,21 +194,21 @@ public class GameScene extends AbstractGameScene {
  *      1/10 of the window for each "border" is a fair proportion, 
  *      but it might be changed easily
  */
-        OUTER.setLeftAnchor(viewStack, CORNER_OFFSET);
-        OUTER.setRightAnchor(viewStack, CORNER_OFFSET);
-        OUTER.setTopAnchor(viewStack, height / RATIO);
-        OUTER.setBottomAnchor(viewStack, height / RATIO);
-        OUTER.setLeftAnchor(bckgImg, CORNER_OFFSET);
-        OUTER.setRightAnchor(bckgImg, CORNER_OFFSET);
-        OUTER.setTopAnchor(bckgImg, height / RATIO);
-        OUTER.setBottomAnchor(bckgImg, height / RATIO);
+        AnchorPane.setLeftAnchor(viewStack, CORNER_OFFSET);
+        AnchorPane.setRightAnchor(viewStack, CORNER_OFFSET);
+        AnchorPane.setTopAnchor(viewStack, height / RATIO);
+        AnchorPane.setBottomAnchor(viewStack, height / RATIO);
+        AnchorPane.setLeftAnchor(bckgImg, CORNER_OFFSET);
+        AnchorPane.setRightAnchor(bckgImg, CORNER_OFFSET);
+        AnchorPane.setTopAnchor(bckgImg, height / RATIO);
+        AnchorPane.setBottomAnchor(bckgImg, height / RATIO);
 
 /*      Same goes for the textPane which uses slightly different constants
  *      and no bottom anchors.
  */
-        OUTER.setLeftAnchor(textPane, CORNER_OFFSET);
-        OUTER.setRightAnchor(textPane, CORNER_OFFSET);
-        OUTER.setTopAnchor(textPane, height / (RATIO * 2));
+        AnchorPane.setLeftAnchor(textPane, CORNER_OFFSET);
+        AnchorPane.setRightAnchor(textPane, CORNER_OFFSET);
+        AnchorPane.setTopAnchor(textPane, height / (RATIO * 2));
 
         //All corner elements are added to the outer AnchorPane
         OUTER.getChildren().add(stateGrid);
