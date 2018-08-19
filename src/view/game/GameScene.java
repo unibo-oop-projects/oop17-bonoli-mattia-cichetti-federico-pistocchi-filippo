@@ -20,6 +20,7 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
 import model.lane.LaneType;
@@ -58,6 +59,7 @@ public class GameScene extends AbstractGameScene {
     private final Label scoreLabel;
     private final HBox livingRepr;
     private final Label newModActivated;
+    private final Label godMode;
 //Default constants
     private static final int LANE_NUM = 13;
 
@@ -115,10 +117,19 @@ public class GameScene extends AbstractGameScene {
         timeGrid.add(timer, 1, 0);
 
         //A label that must be shown on the center-top of the view in a BorderPane
-        newModActivated = new Label();
         this.textPane = new BorderPane();
-        textPane.setCenter(newModActivated);
+        final VBox labels = new VBox();
+        newModActivated = new Label();
+        labels.getChildren().add(newModActivated);
         newModActivated.setId("new-mod-alert");
+
+        //Another label similar to the latter
+        godMode = new Label();
+        labels.getChildren().add(godMode);
+        godMode.setId("god-mod-alert");
+
+        labels.setAlignment(Pos.CENTER);
+        textPane.setCenter(labels);
 
         /*MID*/
 
@@ -298,6 +309,20 @@ public class GameScene extends AbstractGameScene {
      */
     public void clearModView() {
         this.newModActivated.setText("");
+    }
+
+    /**
+     * Sets the text for the GodMode label that shows whether GodMode is activated.
+     */
+    public void updateGodModeView() {
+        this.godMode.setText("God Mode Activated");
+    }
+
+    /**
+     * Removes the text for the GodMode label.
+     */
+    public void clearGodModeView() {
+        this.godMode.setText("");
     }
 
     /********************************** INIT METHODS *********************************/

@@ -14,6 +14,8 @@ import view.menu.EndMenu;
 import view.menu.LeaderboardMenu;
 import view.menu.MainMenu;
 import view.menu.OptionMenu;
+import view.sound.SoundManager;
+
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -50,6 +52,7 @@ public class ViewImpl implements View {
     private Controller controller;
     private final List<KeyCode> inputs;
     private boolean resizable = RES_DEFAULT;
+    private SoundManager sounds;
     /**
      * constructor.
      * @param s main stage
@@ -79,6 +82,9 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.EMPTY_DEN, base + "textures/den.png");
         Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
 
+        /***** SOUND MANAGER INITIALIZATION *****/
+        this.sounds = new SoundManager(this);
+
         /***** INPUTS INITIALIZATION *****/
         inputs = new LinkedList<>();
 
@@ -89,13 +95,15 @@ public class ViewImpl implements View {
      * start the view and showing main menu.
      */
     public void startMenu() {
-        mainStage.setScene(scenes.get(GameScreen.MAINMENU));
+        currentScene = scenes.get(GameScreen.MAINMENU);
+        mainStage.setScene(currentScene);
         mainStage.centerOnScreen();
         mainStage.setTitle("JavaFX - Frogger");
         mainStage.setResizable(resizable);
         mainStage.setOnCloseRequest(e -> Platform.exit());
         mainStage.setMinHeight(getExecutionHeight());
         mainStage.setMinWidth(getExecutionWidth());
+        sounds.play(GameScreen.MAINMENU);
         mainStage.show();
     }
     /**
@@ -104,11 +112,19 @@ public class ViewImpl implements View {
      * @return currentScene displayed scene
      */
     public AbstractScene changeScene(final GameScreen s) {
+        final double height = mainStage.getHeight();
+        final double width = mainStage.getWidth();
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
+            if (s.equals(GameScreen.ENDMENU)) {
+                sounds.end();
+                sounds = new SoundManager(this);
+            }
+            sounds.play(s);
             Platform.runLater(() -> {
                 mainStage.setScene(currentScene);
-                mainStage.setMaximized(false);
+                mainStage.setHeight(height);
+                mainStage.setWidth(width);
             });
             mainStage.setResizable(resizable);
         } else {
@@ -222,5 +238,17 @@ public class ViewImpl implements View {
     @Override
     public void setResizable(final boolean resizable) {
         this.resizable = resizable;
+    }
+
+    /**/
+    @Override
+    public void setGodMode() {
+        this.getGameScene().updateGodModeView();
+    }
+
+    /**/
+    @Override
+    public void unsetGodMode() {
+        this.getGameScene().clearGodModeView();
     }
 }

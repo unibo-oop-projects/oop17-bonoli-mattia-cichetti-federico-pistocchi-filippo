@@ -81,6 +81,9 @@
 #new-mod-alert{
 	-fx-text-fill: yellow;
 }
+#god-mod-alert{
+	-fx-text-fill: red;
+}
 #title-label{
 	-fx-padding: 35 0 0 0;
 	-fx-font-size: 100;
