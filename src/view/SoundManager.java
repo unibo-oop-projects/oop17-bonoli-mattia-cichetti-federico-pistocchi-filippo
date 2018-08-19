@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
 
+import javafx.application.Platform;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import view.ViewImpl.GameScreen;
@@ -19,14 +20,16 @@ public class SoundManager {
 
     /**
      * Default constructor.
+     * @param v The view this SoundManager is attached to.
      */
-    public SoundManager() {
+    public SoundManager(final View v) {
         this.links = new HashMap<>();
         links.put(GameScreen.GAME, new MediaPlayer(new Media(this.getClass().getResource("/sound/fronett.mp3").toExternalForm())));
         links.put(GameScreen.ENDMENU, new MediaPlayer(new Media(this.getClass().getResource("/sound/you_have_died.mp3").toExternalForm())));
         links.put(GameScreen.MAINMENU, new MediaPlayer(new Media(this.getClass().getResource("/sound/menu.mp3").toExternalForm())));
         currentlyPlaying = Optional.empty();
         this.winFanfare = new MediaPlayer(new Media(this.getClass().getResource("/sound/win.mp3").toExternalForm()));
+        Platform.runLater(() -> v.getController().getGameLogic().registerAdvancedObserver(i -> playWin()));
     }
 
     /**
@@ -66,5 +69,12 @@ public class SoundManager {
             }
         });
         winPlayer.start();
+    }
+
+    /**
+     * Stops all sounds.
+     */
+    public void end() {
+        links.entrySet().forEach(m -> m.getValue().stop());
     }
 }
