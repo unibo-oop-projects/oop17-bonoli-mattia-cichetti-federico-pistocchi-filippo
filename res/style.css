@@ -1,0 +1,87 @@
+.root {
+	-fx-background-color: black;
+	-fx-font: 22px ArcadeClassic;
+	-fx-text-fill: white;
+}
+.button{
+	-fx-background-color: gray;
+	-fx-background-radius: 15;
+	-fx-text-fill: white;
+	-fx-pref-width: 200;
+}
+.dialog-pane > .content.label {
+   -fx-font-size:30px;
+}
+.dialog-pane:header .header-panel {
+    -fx-background-color: black;
+    -fx-text-size: 30px;
+}
+.dialog-pane{
+	-fx-text-size: 30px;
+}
+.button:hover{
+	-fx-effect: innershadow(gaussian, black, 20, 0.5, 0, 0);
+}
+.label{
+	-fx-text-fill: white;
+}
+.choice-box{
+	-fx-background-color: gray;
+	-fx-background-radius: 15;
+	-fx-pref-width: 150;
+}
+.choice-box .context-menu {
+	-fx-background-color: transparent;
+	-fx-text-fill: black;
+}
+.check-box .box{
+	-fx-background-color: gray;	
+}
+.check-box:selected .box > .mark{
+	-fx-background-color: white;
+}
+#gameOverImage{
+	-fx-image: url("/game_over.gif");
+	-fx-effect: dropshadow(three-pass-box, rgb(90, 80, 100), 30, 0.5, 0, 0);
+	-fx-translate-x: 10.0;
+}
+#menuImage{
+	-fx-image: url("/frogger_title.gif"); 
+	-fx-effect: dropshadow(three-pass-box, rgb(100, 100, 150), 30, 0.5, 0, 0);
+	-fx-translate-y: 110.0;
+	-fx-translate-x: 10.0;
+}
+#gameText{
+	-fx-fill: white;
+}
+#optionPane{
+	-fx-hgap: 10;
+	-fx-vgap: 20;
+}
+#points-label{
+	-fx-font-size: 60pt;
+}
+#end-menu-topbox{
+	-fx-spacing: 150;
+	-fx-padding: 50 0 0 0;
+}
+#end-menu-bottombox{
+	-fx-padding: 0 0 50 0;
+}
+#main-menu-box{
+	-fx-spacing: 70;
+}
+#leaderboard-scorebox{
+	-fx-font-size: 35;
+	-fx-spacing: 40;
+}
+#leaderboard-btnbox{
+	-fx-spacing: 50;
+}
+#new-mod-alert{
+	-fx-text-fill: yellow;
+}
+#title-label{
+	-fx-padding: 35 0 0 0;
+	-fx-font-size: 100;
+}

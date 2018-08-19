@@ -9,6 +9,7 @@ public abstract class AbstractScene extends Scene {
 
     public AbstractScene(Parent root, double width, double height) {
         super(root, width, height);
+        this.getStylesheets().add((getClass().getResource("/style.css").toExternalForm()));
     }
 
     /**

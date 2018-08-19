@@ -3,6 +3,7 @@ package view;
 import javafx.application.Platform;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.input.KeyCode;
+import javafx.scene.text.Font;
 import javafx.stage.Screen;
 import javafx.stage.Stage;
 import model.gameobject.GameObjectImpl.GameObjectType;
@@ -35,7 +36,7 @@ public class ViewImpl implements View {
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
     private static final double HEIGHT_MULTIPLIER = 1.2;
     private static final double WIDTH_MULTIPLIER = 3;
-    private static final double MINIMUM_MULTIPLIER = 1.0;
+    private static final double MINIMUM_MULTIPLIER = 0.90;
 
     /**
      * This constant boolean is the default value for the option that
@@ -63,7 +64,7 @@ public class ViewImpl implements View {
         scenes.put(GameScreen.ENDMENU, new EndMenu(this.getExecutionWidth(), this.getExecutionHeight(), this));
 
         /*****INITIALIZATION OF TEXTURE MAP******/
-        final String base = "res/img/";
+        final String base = "/img/";
         Constants.TEXTURES.put(GameObjectType.FROG, base + "frog/frog.png");
         Constants.TEXTURES.put(GameObjectType.PURPLE_CAR, base + "obstacles/car/car_purple.png");
         Constants.TEXTURES.put(GameObjectType.RACE_CAR, base + "obstacles/car/car_race.png");
@@ -78,8 +79,11 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.EMPTY_DEN, base + "textures/den.png");
         Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
 
-        /*****INPUTS INITIALIZATION*****/
+        /***** INPUTS INITIALIZATION *****/
         inputs = new LinkedList<>();
+
+        /***** FONTS INITIALIZATION *****/
+        Font.loadFont(ViewImpl.class.getResource("/fonts/ARCADECLASSIC.TTF").toExternalForm(), 10);
     }
     /**
      * start the view and showing main menu.
@@ -90,8 +94,8 @@ public class ViewImpl implements View {
         mainStage.setTitle("JavaFX - Frogger");
         mainStage.setResizable(resizable);
         mainStage.setOnCloseRequest(e -> Platform.exit());
-        mainStage.setMinHeight(getExecutionHeight() / MINIMUM_MULTIPLIER);
-        mainStage.setMinWidth(getExecutionWidth() / MINIMUM_MULTIPLIER);
+        mainStage.setMinHeight(getExecutionHeight());
+        mainStage.setMinWidth(getExecutionWidth());
         mainStage.show();
     }
     /**
@@ -164,7 +168,7 @@ public class ViewImpl implements View {
      * @return The height of the game.
      */
     private double getExecutionHeight() {
-        return screenBounds.getHeight() / HEIGHT_MULTIPLIER;
+        return screenBounds.getHeight() / HEIGHT_MULTIPLIER / MINIMUM_MULTIPLIER;
     }
 
     /**
@@ -173,7 +177,7 @@ public class ViewImpl implements View {
      * @return The width of the game.
      */
     private double getExecutionWidth() {
-        return screenBounds.getWidth() / WIDTH_MULTIPLIER;
+        return screenBounds.getWidth() / WIDTH_MULTIPLIER / MINIMUM_MULTIPLIER;
     }
 
     /**/

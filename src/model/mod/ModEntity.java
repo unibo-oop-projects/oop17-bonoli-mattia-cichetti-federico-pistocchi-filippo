@@ -1,8 +1,8 @@
 package model.mod;
 
 import model.gameobject.GameObject;
-import model.gameobject.ObstacleBaseType;
 import model.gameobject.GameObjectImpl.GameObjectType;
+import model.gameobject.ObstacleBaseType;
 
 /**
  *

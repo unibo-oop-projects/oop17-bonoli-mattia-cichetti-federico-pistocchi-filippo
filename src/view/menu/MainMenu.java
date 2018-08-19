@@ -6,7 +6,12 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
+import javafx.scene.control.DialogPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Text;
 import view.AbstractScene;
@@ -28,8 +33,8 @@ public class MainMenu extends AbstractScene {
     public MainMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
         final View view = v;
+        final ImageView image = new ImageView();
         final BorderPane pane = (BorderPane) getRoot();
-        final Text logo = new Text("FROGGER");
         final Button start = new Button("START GAME");
         final Button options = new Button("OPTIONS");
         final Button leaderboard = new Button("LEADERBOARD");
@@ -37,11 +42,11 @@ public class MainMenu extends AbstractScene {
         final Button credits = new Button("CREDITS");
         final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
+        image.setId("menuImage");
         box.setAlignment(Pos.CENTER);
-        box.setSpacing(30);
-
-        pane.setTop(logo);
-        BorderPane.setAlignment(logo, Pos.BASELINE_CENTER);
+        box.setId("main-menu-box");
+        pane.setTop(image);
+        BorderPane.setAlignment(image, Pos.CENTER);
         pane.setCenter(box);
         pane.setBottom(credits);
         BorderPane.setAlignment(credits, Pos.BOTTOM_RIGHT);
@@ -58,22 +63,32 @@ public class MainMenu extends AbstractScene {
             view.getController().startGame();
         });
         credits.setOnAction(e -> {
-            final Alert creditsAlert = new Alert(AlertType.INFORMATION);
+            final Alert creditsAlert = new Alert(AlertType.NONE);
+            DialogPane dialPane = creditsAlert.getDialogPane();
+            dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+            dialPane.setMinHeight(Region.USE_PREF_SIZE);
+            dialPane.setMinWidth(Region.USE_COMPUTED_SIZE);
+            dialPane.getButtonTypes().add(ButtonType.CLOSE);
             creditsAlert.setTitle("CREDITS");
             creditsAlert.setHeaderText("AUTHORS");
-            creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolò");
+            creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolo");
             creditsAlert.showAndWait();
         });
         rules.setOnAction(e -> {
-            Alert creditsAlert = new Alert(AlertType.INFORMATION);
-            creditsAlert.setTitle("Instructions");
-            creditsAlert.setHeaderText("Rules");
-            creditsAlert.setContentText("\nCommands: use WASD to move the frog\n\n\n"
-                    + "Try to avoid cars and get to the safe\n"
-                    + "and warm home! Along the path you may find\n"
-                    + "some strange \"things\", it's up to you to\n"
+            Alert rulesAlert = new Alert(AlertType.NONE);
+            DialogPane dialPane = rulesAlert.getDialogPane();
+            dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
+            dialPane.setMinHeight(Region.USE_PREF_SIZE);
+            dialPane.setMinWidth(650);
+            dialPane.getButtonTypes().add(ButtonType.CLOSE);
+            rulesAlert.setTitle("INSTRUCTION");
+            rulesAlert.setHeaderText("Commands:\nuse WASD to move the frog");
+            rulesAlert.setContentText("Try to avoid cars and get to the safe "
+                    + "and warm home! Along the path you may find "
+                    + "some strange \"things\", it's up to you to "
                     + "decide if it's worth taking them!");
-            creditsAlert.showAndWait();
+            dialPane.autosize();
+            rulesAlert.showAndWait();
         });
     }
 

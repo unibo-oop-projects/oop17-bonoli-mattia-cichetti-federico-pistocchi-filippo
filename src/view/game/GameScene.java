@@ -22,8 +22,6 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Text;
-import model.gameobject.GameObjectImpl.GameObjectType;
-import model.gameobject.ObstacleBaseType;
 import model.lane.LaneType;
 import utilities.Constants;
 import view.AbstractGameScene;
@@ -89,8 +87,8 @@ public class GameScene extends AbstractGameScene {
         ToggleButton pause = new ToggleButton();
         ToggleButton run = new ToggleButton();
         try {
-            final ImageView pauseImg = getImageView(getImage("res/ico/pause.png"));
-            final ImageView startImg = getImageView(getImage("res/ico/start.png"));
+            final ImageView pauseImg = getImageView(getImage("/ico/pause.png"));
+            final ImageView startImg = getImageView(getImage("/ico/start.png"));
             pauseImg.setFitHeight(BUTTONS_DIMENSION);
             pauseImg.setFitWidth(BUTTONS_DIMENSION);
             startImg.setFitHeight(BUTTONS_DIMENSION);
@@ -120,6 +118,7 @@ public class GameScene extends AbstractGameScene {
         newModActivated = new Label();
         this.textPane = new BorderPane();
         textPane.setCenter(newModActivated);
+        newModActivated.setId("new-mod-alert");
 
         /*MID*/
 
@@ -212,6 +211,11 @@ public class GameScene extends AbstractGameScene {
         OUTER.getChildren().add(lives);
         OUTER.getChildren().add(bckgImg);
         OUTER.getChildren().add(viewStack);
+
+        //Setting CSS properties to text
+        timerText.setId("gameText");
+        livesText.setId("gameText");
+        scoreText.setId("gameText");
 
         //Adding an event handler for each pressed key
         this.addEventHandler(KeyEvent.KEY_PRESSED, (key) -> v.addInput(key.getCode()));
