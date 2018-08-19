@@ -5,36 +5,53 @@ import java.util.Optional;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 
+/**
+ * Receives the user inputs and calls the relative commands.
+ */
 public class Dispatcher {
-    private Move move;
+    private MoveUp moveUp;
+    private MoveDown moveDown;
+    private MoveLeft moveLeft;
+    private MoveRight moveRight;
     private Cheat cheat;
-    
+
+    /**
+     * 
+     */
     public Dispatcher() {
-        move = new Move();
-        cheat = new Cheat();        
+        moveUp = new MoveUp();
+        moveDown = new MoveDown();
+        moveLeft = new MoveLeft();
+        moveRight = new MoveRight();
+        cheat = new Cheat();
     }
-    
-    public void dispatch(Frog frog, Optional<KeyCode> inputs) {
+
+    /**
+     * Executes commands according to user input.
+     * @param frog the frog to execute the commands on
+     * @param inputs the user inputs
+     */
+    public void dispatch(final Frog frog, final Optional<KeyCode> inputs) {
         if (inputs.isPresent()) {
             switch (inputs.get()) {
-                case F1: cheat.execute(frog, inputs);
+                case F1: cheat.execute(frog);
                              break;
-                             
-                case W: move.execute(frog, inputs);
+
+                case W: moveUp.execute(frog);
                         break;
-                        
-                case A: move.execute(frog, inputs);
+
+                case A: moveLeft.execute(frog);
                         break;
-                
-                case S: move.execute(frog, inputs);
+
+                case S: moveDown.execute(frog);
                         break;
-                
-                case D: move.execute(frog, inputs);
+
+                case D: moveRight.execute(frog);
                         break;
-                        
+
                 default: break;
-            }           
+            }
         }
-    }   
+    }
 
 }

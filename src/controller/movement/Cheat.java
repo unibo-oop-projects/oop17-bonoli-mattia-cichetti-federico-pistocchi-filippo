@@ -1,8 +1,5 @@
 package controller.movement;
 
-import java.util.Optional;
-
-import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 
 /**
@@ -12,10 +9,9 @@ public class Cheat implements Command {
 
     /**
      * Toggles a mode which ignores obstacles collisions.
-     * @param frog the frog to set
-     * @param inputs the inputs received 
+     * @param frog the frog to set 
      */
-    public void execute(final Frog frog, final Optional<KeyCode> inputs) {
+    public void execute(final Frog frog) {
         System.out.println("Cheat command recieved!");
         frog.toggleCheating();
     }
