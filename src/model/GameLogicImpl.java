@@ -1,5 +1,5 @@
 package model;
-
+ 
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
@@ -27,7 +27,7 @@ public class GameLogicImpl implements GameLogic {
      * starting width, default is half lane.
      */
     public static final double STARTING_WIDTH = 50.0;
-
+ 
     private final Set<GameObserver> observers;
     private World world;
     private Frog frog;
@@ -37,7 +37,7 @@ public class GameLogicImpl implements GameLogic {
     private Move inputHandler;
     private int gameTime;
     /**
-     * 
+     *
      */
     public GameLogicImpl() {
         inputHandler = new Move();
@@ -45,7 +45,7 @@ public class GameLogicImpl implements GameLogic {
         worldCreator = new WorldCreatorImpl();
         observers = new HashSet<>();
     }
-
+ 
     /**/
     @Override
     public void initializeGame(final int fps) {
@@ -57,7 +57,7 @@ public class GameLogicImpl implements GameLogic {
         gameTime = Constants.STARTING_GAME_TIME;
         score.resetScore();
     }
-
+ 
     /**/
     @Override
     public void update() {
@@ -79,38 +79,46 @@ public class GameLogicImpl implements GameLogic {
         }
         return false;
     }
-
+ 
     private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
-        FrogCollision collisions = new FrogCollision(frog, world);
-        if (collisions.checkCollision()) {
-            //remove life
-            frog.setLives(frog.getLives() - 1);
-            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            System.out.println("Collision! Frog lives:" + frog.getLives()); 
-            //decrease score
-            score.frogDies();
-        } else {
-            score.frogMovedSuccesfully(frog.getOccupiedLane());
-        }
-        Optional<GameObject> denHit = collisions.denReached();
+        final FrogCollision collisions = new FrogCollision(frog, world);
+
+        boolean endLaneHit = false;
+
+        final Optional<GameObject> denHit = collisions.denReached();
         if (denHit.isPresent()) {
             world.getDen().remove(denHit.get());
             System.out.println("Hit free den");
             //reset frog
-            score.addScore(frog.getOccupiedLane());
+            score.frogMovedSuccesfully(frog.getOccupiedLane());
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-        } else { 
+        } else {
             if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE) {
                 frog.setLives(frog.getLives() - 1);
                 frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-                System.out.println("Collision! Frog lives:" + frog.getLives()); 
+                System.out.println("Collision! Frog lives:" + frog.getLives());
                 score.frogDies();
+                endLaneHit = true;
             }
         }
-        Optional<ModObstacle> mod = collisions.modCollision();
+
+        if (collisions.checkCollision()) {
+            //remove life
+            frog.setLives(frog.getLives() - 1);
+            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+            System.out.println("Collision! Frog lives:" + frog.getLives());
+            //decrease score
+            score.frogDies();
+        } else if (!endLaneHit) {
+            score.frogMovedSuccesfully(frog.getOccupiedLane());
+        }
+
+        final Optional<ModObstacle> mod = collisions.modCollision();
         if (mod.isPresent()) {
             observers.forEach(o -> o.update(mod.get()));
         }
+ 
+ 
     }
     /**/
     @Override
@@ -119,7 +127,7 @@ public class GameLogicImpl implements GameLogic {
             inputHandler.execute(frog, input);
         }
     }
-
+ 
     /**
     *
     */
@@ -146,16 +154,16 @@ public class GameLogicImpl implements GameLogic {
     public int getTime() {
         return gameTime;
     }
-
+ 
     /**/
     @Override
     public void setDifficult(final GameDifficult d) {
         this.diff = d;
         score.setDifficult(diff);
     }
-
+ 
     /********************* GENERAL PURPOSE GETTERS ************************/
-
+ 
     /**
      * Default getter for the World.
      * @return world
@@ -163,7 +171,7 @@ public class GameLogicImpl implements GameLogic {
     public World getWorld() {
         return world;
     }
-
+ 
     /**
      * Default getter for the Frog.
      * @return frog
@@ -171,7 +179,7 @@ public class GameLogicImpl implements GameLogic {
     public Frog getFrog() {
         return frog;
     }
-
+ 
     /**
      * Default getter for the ScoreManager.
      * @return scoreManager
@@ -179,7 +187,7 @@ public class GameLogicImpl implements GameLogic {
     public ScoreManager getScoreManager() {
         return score;
     }
-
+ 
     /**
      * Default getter for the difficulty.
      * @return difficult
@@ -187,7 +195,7 @@ public class GameLogicImpl implements GameLogic {
     public GameDifficult getDifficult() {
         return diff;
     }
-
+ 
     /**
      * Default getter for the InputHandler.
      * @return InputHandler
@@ -195,14 +203,14 @@ public class GameLogicImpl implements GameLogic {
     public Move getInputHandler() {
         return inputHandler;
     }
-
+ 
     /**************** REGISTER OBSERVERS ****************/
     /**/
     @Override
     public void registerObserver(final GameObserver g) {
         this.observers.add(g);
     }
-
+ 
     /**/
     @Override
     public void detachObserver() {
