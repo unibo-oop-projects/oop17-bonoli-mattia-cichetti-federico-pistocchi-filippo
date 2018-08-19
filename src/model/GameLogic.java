@@ -3,6 +3,7 @@ package model;
 import java.util.Optional;
 
 import controller.GameDifficult;
+import controller.movement.Dispatcher;
 import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
@@ -76,7 +77,7 @@ public interface GameLogic {
      * Default getter for the InputHandler.
      * @return InputHandler
      */
-    Move getInputHandler();
+    Dispatcher getInputHandler();
 
     /**
      * Adds an Observer to the GameLogic (may be used for collisions).
@@ -85,7 +86,13 @@ public interface GameLogic {
     void registerObserver(GameObserver g);
 
     /**
+     * Adds an Observer for the advanceLevel method only.
+     * @param g GameObserver 
+     */
+    void registerAdvancedObserver(GameObserver g);
+
+    /**
      * Detaches all registered observers in this GameLogic.
      */
-    void detachObserver();
+    void detachObservers();
 }

@@ -76,7 +76,7 @@ public class GameLoop extends Thread {
                 }
                 if (game.gameOver()) {
                     modManager.clean();
-                    game.detachObserver();
+                    game.detachObservers();
                     observers.clear();
                     leaderboardManager.setPartialScore(game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
@@ -107,7 +107,7 @@ public class GameLoop extends Thread {
 
                 entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
                         game.getFrog().getCenter(), 
-                        game.getFrog().getOccupiedLane(), game.getInputHandler().getFacing()));
+                        game.getFrog().getOccupiedLane(), game.getFrog().getFacing()));
 
                 //draw view
                 view.draw(entityToDraw);

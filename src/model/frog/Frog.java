@@ -4,6 +4,7 @@ import model.gameobject.GameObject;
 import model.gameobject.ObstacleBaseType;
 import model.lane.LaneType;
 import model.world.World;
+import utilities.Direction;
 
 /**
  * 
@@ -11,6 +12,49 @@ import model.world.World;
 public class Frog extends GameObjDecorator {
 
     private final World world;
+    private Direction facing = Direction.FACING_UP;
+
+    
+    /**
+     * The amount the frog will move horizontally every input.
+     */
+    private double lateralMovementValue = 7.0;
+    /**
+     * The amount the frog will move vertically every input.
+     */
+    private int verticalMovementValue = 1;
+
+    /**
+     * Set the amount the frog will move horizontally every input.
+     * @param lateralMovementValue the value the frog will move horizontally every input
+     */
+    public void setLateralMovementValue(final double lateralMovementValue) {
+        this.lateralMovementValue = lateralMovementValue;
+    }
+
+    /**
+     * Set the amount the frog will move vertically every input, corresponds to the number of lane moved.
+     * @param verticalMovementValue the value the frog will move vertically every input
+     */
+    public void setVerticalMovementValue(final int verticalMovementValue) {
+        this.verticalMovementValue = verticalMovementValue;
+    }
+
+    /**
+     * Gets the value of field lateralMovementValue.
+     * @return lateralMovementValue
+     */
+    public double getLateralMovementValue() {
+        return lateralMovementValue;
+    }
+
+    /**
+     * Gets the value of field verticalMovementValue.
+     * @return verticalMovementValue
+     */
+    public int getVerticalMovementValue() {
+        return verticalMovementValue;
+    }
 
     /**
      * @param world The world the frog is in
@@ -52,5 +96,19 @@ public class Frog extends GameObjDecorator {
      */
     public final boolean denReached() {
         return (world.getLane().size() <= super.getOccupiedLane());
+    }
+    
+    /**
+     * Getter for the direction the frog is facing towards.
+     * @return 
+     * @return Direction
+     */
+    
+    public void setFacing(Direction facing) {
+        this.facing = facing;
+    }
+    
+    public Direction getFacing() {
+        return facing;
     }
 }
