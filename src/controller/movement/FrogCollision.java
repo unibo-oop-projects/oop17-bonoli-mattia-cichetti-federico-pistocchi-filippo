@@ -28,8 +28,8 @@ public class FrogCollision {
      * @param frog the frog the checks are made on.
      * @param world the world the frog is in.
      */
-    public FrogCollision(final Frog frog, final World world) {                                                                   //World used in the constructor instead of currentlane due to ease of use
-        this.frog = frog;
+    public FrogCollision(final Frog frog, final World world) {                                  //World used in the constructor instead of currentlane 
+        this.frog = frog;                                                                       //due to ease of use
         this.currentLane = world.getLane().get(frog.getOccupiedLane());
     }
 
@@ -38,39 +38,38 @@ public class FrogCollision {
      * @return true if the frog is hitting an obstacle or is in the river, false otherwise. 
      */
     public boolean checkCollision() {
+
         boolean onLog = false;
+
         if (currentLane.getLaneType() == LaneType.STREET) {
-            for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.isColliding(frog)) {                                             //If the frog IS colliding on the STREET, meaning that it hit a car 
-                    return true;                                                                //return TRUE
-                }
+            if (currentLane.getObstacle().stream().anyMatch((obs) -> obs.isColliding(frog))) {  //If the frog IS colliding on the STREET, it hit a car
+                return true;                                                                    //return TRUE
             }
         }
 
         if (currentLane.getLaneType() == LaneType.RIVER) {
-            for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.isColliding(frog)) {                                             //If the frog IS colliding on the RIVER, meaning that it is on a log
-                    onLog = true;                                                               //set onLog TRUE
-                }
+            if (currentLane.getObstacle().stream().anyMatch((obs) -> obs.isColliding(frog))) {  //If the frog IS colliding on the RIVER,it is on a log
+                onLog = true;                                                                   //set onLog TRUE
             }
-            return (!onLog);                                                                     //return false if frog in on the log, true otherwise
+            return (!onLog);                                                                    //return false if frog in on the log, true otherwise
         }
-        return false;                                                                            //default to false for lane with no obstacles
+
+        return false;                                                                           //default to false for lanes with no obstacles
     }
 
     /**
      * Checks if the frog has safely reached a den.
-     * @return true if the frog is in a den, false otherwise.
+     * @return optional containing the den the frog is in, empty otherwise.
      */
     public Optional<GameObject> denReached() {
+
         if (currentLane.getLaneType() == LaneType.END_LANE) {
-            for (GameObject gameObject : currentLane.getObstacle()) {
-                if (gameObject.isColliding(frog) && gameObject.getGameObjectType() == GameObjectType.EMPTY_DEN) {              //If the frog IS colliding on the END_LANE, meaning it reached a den
-                    return Optional.of(gameObject);                                                                                                //return TRUE
-                }
-            }
+            return currentLane.getObstacle().stream()                                           //get stream containing empty den hit
+                    .filter((obs) -> obs.isColliding(frog) && obs.getGameObjectType() == GameObjectType.EMPTY_DEN)
+                    .findAny();                                                                 //return optional of it, empty if none hit
         }
-        return Optional.empty();
+
+        return Optional.empty();                                                                //defaults to empty optional on all lanes but end lane
     }
 
     /**
@@ -78,11 +77,11 @@ public class FrogCollision {
      * @return true if the frog hit a mod, NULL otherwise.
      */
     public Optional<ModObstacle> modCollision() {
-        for (ModObstacle modObject : currentLane.getMods()) {                                                                   //If the frog IS colliding a mod on any lane
-            if (modObject.isColliding(frog)) {
-                currentLane.removeMod(modObject);                                                                               //remove mod from field
-                return Optional.of(modObject);                                                                                  //return optional of said mod
-            }
+
+        final Optional<ModObstacle> modHit = currentLane.getMods().stream().filter((obs) -> obs.isColliding(frog)).findAny();
+        if (modHit.isPresent()) {                                                               //If the frog IS colliding a mod on any lane
+            currentLane.removeMod(modHit.get());                                                //remove mod from field
+            return modHit;                                                                      //return optional of said mod
         }
         return Optional.empty();
     }
