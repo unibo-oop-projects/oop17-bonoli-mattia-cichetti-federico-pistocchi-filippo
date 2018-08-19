@@ -125,11 +125,13 @@ public class GameLogicImpl implements GameLogic {
     */
     private void advanceLevel() {
         if (diff.equals(GameDifficult.EASY)) {
-            worldCreator.setDifficult(GameDifficult.NORMAL);
+            diff = GameDifficult.NORMAL;
         } else if (diff.equals(GameDifficult.NORMAL)) {
-            worldCreator.setDifficult(GameDifficult.HARD);
+            diff = GameDifficult.HARD;
         }
+        worldCreator.setDifficult(diff);
         this.world = worldCreator.createWorld();
+        System.out.println(diff);
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         gameTime = Constants.STARTING_GAME_TIME;
         frog.setLives(STARTING_LIVES);
