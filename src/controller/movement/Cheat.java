@@ -12,7 +12,6 @@ public class Cheat implements Command {
      * @param frog the frog to set 
      */
     public void execute(final Frog frog) {
-        System.out.println("Cheat command recieved!");
         frog.toggleCheating();
     }
 

@@ -94,14 +94,12 @@ public class GameLogicImpl implements GameLogic {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            System.out.println("Collision! Frog lives:" + frog.getLives()); 
             //decrease score
             score.frogDies();
             //if frog life == 0
         }
         if (denHit.isPresent()) {
             world.getDen().remove(denHit.get());
-            System.out.println("Hit free den");
             //reset frog
             score.frogMovedSuccesfully(frog.getOccupiedLane());
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
@@ -109,7 +107,6 @@ public class GameLogicImpl implements GameLogic {
             if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE  && !frog.isCheating()) {
                 frog.setLives(frog.getLives() - 1);
                 frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-                System.out.println("Collision! Frog lives:" + frog.getLives());
                 score.frogDies();
                 endLaneHit = true;
             }
@@ -119,7 +116,6 @@ public class GameLogicImpl implements GameLogic {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            System.out.println("Collision! Frog lives:" + frog.getLives());
             //decrease score
             score.frogDies();
         } else if (!endLaneHit) {

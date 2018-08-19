@@ -4,6 +4,7 @@ import model.gameobject.GameObject;
 import model.gameobject.ObstacleBaseType;
 import model.lane.LaneType;
 import model.world.World;
+import utilities.Constants;
 import utilities.Direction;
 
 /**
@@ -64,6 +65,10 @@ public class Frog extends GameObjDecorator {
      */
     public Frog(final World world, final int occupiedLane, final double speed, final GameObject gameObject) {
         super(occupiedLane, speed, gameObject);
+        if (occupiedLane < 0 || occupiedLane > Constants.WORLD_NUMBER_OF_LANE) {
+            throw new IllegalArgumentException("Frog cannot be created on a non-exixting lane");
+        }
+
         if (gameObject.getBaseType() != ObstacleBaseType.FROG) {
             throw new IllegalArgumentException("Frog cannot be created with a type different from FROG");
         }
