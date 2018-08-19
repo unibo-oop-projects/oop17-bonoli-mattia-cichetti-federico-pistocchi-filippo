@@ -42,8 +42,13 @@ public class ModManagerImpl implements ModManager {
         this.activeMods = new HashMap<>();
         g.registerObserver(i -> this.tick());
         g.getGame().registerObserver(m ->  this.activateMod((ModObstacle) m));
+        g.getGame().registerAdvancedObserver(i -> this.levelUP());
         this.game = g.getGame();
         this.modDelay = defaultModDelay;
+        levelUP();
+    }
+
+    private void levelUP() {
         this.counter = 0;
         this.modsOnStage = 0;
         this.textUpdateFrame = 0;

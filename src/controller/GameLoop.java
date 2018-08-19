@@ -76,7 +76,7 @@ public class GameLoop extends Thread {
                 }
                 if (game.gameOver()) {
                     modManager.clean();
-                    game.detachObserver();
+                    game.detachObservers();
                     observers.clear();
                     leaderboardManager.setPartialScore(game.getScoreManager().getScore());
                     view.changeScene(GameScreen.ENDMENU).initialize();
