@@ -68,7 +68,7 @@ public class MainMenu extends AbstractScene {
             dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.setMinWidth(Region.USE_COMPUTED_SIZE);
-            dialPane.getButtonTypes().add(ButtonType.CLOSE);
+            dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
             creditsAlert.setTitle("CREDITS");
             creditsAlert.setHeaderText("AUTHORS");
             creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolo");
@@ -80,14 +80,13 @@ public class MainMenu extends AbstractScene {
             dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.setMinWidth(650);
-            dialPane.getButtonTypes().add(ButtonType.CLOSE);
+            dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
             rulesAlert.setTitle("INSTRUCTION");
             rulesAlert.setHeaderText("Commands:\nuse WASD to move the frog");
             rulesAlert.setContentText("Try to avoid cars and get to the safe "
                     + "and warm home! Along the path you may find "
                     + "some strange \"things\", it's up to you to "
                     + "decide if it's worth taking them!");
-            dialPane.autosize();
             rulesAlert.showAndWait();
         });
     }
