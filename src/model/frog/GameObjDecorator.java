@@ -38,8 +38,11 @@ public abstract class GameObjDecorator implements GameObject {
     *@param newCenter the center to be set
     */
     public void setCenter(final double newCenter) {
+        if (newCenter < 0 || newCenter > Constants.WORLD_RIGHT_LIMIT) {
+            throw new IllegalArgumentException("Object cannot be moved out of bounds");
+        } else {
         gameObject.setCenter(newCenter);
-
+        }
     }
 
     /**
@@ -74,7 +77,11 @@ public abstract class GameObjDecorator implements GameObject {
     *@param occupiedLane sets the lane the object is in
     */
     public void setOccupiedLane(final int occupiedLane) {
-        this.occupiedLane = occupiedLane;
+        if (occupiedLane < 0 || occupiedLane > Constants.WORLD_NUMBER_OF_LANE) {
+            throw new IllegalArgumentException("Object cannot be moved on a non-exixting lane");
+        } else {
+            this.occupiedLane = occupiedLane;
+        }
     }
 
     /**

@@ -23,7 +23,9 @@ public class GameLoop extends Thread {
     }
 
     private static final Integer PLACEHOLDER = 0;
-    private static final int MS_PER_SECOND = 1000;
+    private static final int NS_PER_SECOND = 1000000000;
+    private static final int NS_PER_MS = 1000000;
+    private static final int UPDATES_PER_SECOND = 25;
  
     private int fps;
     private final View view;
@@ -59,30 +61,44 @@ public class GameLoop extends Thread {
     public void run() {
         System.out.println("game loop started");
         int counter = 0;
-        long timePerFrame = MS_PER_SECOND / fps;
- 
+        //maximum time between two renderings
+        long timePerFrame = NS_PER_SECOND / fps;
+        //maximum time between two logic updates
+        long timePerUpdate = NS_PER_SECOND / UPDATES_PER_SECOND;
+        //game time behind real time
+        double lag = 0.0;
+        long startingTime = System.nanoTime();
+
         while (!(state.equals(State.STOPPED))) {
             if (!state.equals(State.PAUSED)) {
                 //game is active
-                long start = System.currentTimeMillis();
+                long current = System.nanoTime();
+                //time passed between two loop
+                long timeElapsed = current - startingTime;
+                lag += timeElapsed;
+                startingTime = current;
                 //input handling
                 game.registerInput(view.getInput());
                 //update model
-                game.update();
-                counter++;
-                if (counter == fps) {
-                    game.advanceTime(1);
-                    counter = 0;
+                while (lag >= timePerUpdate) {
+                    game.update();
+                    counter++;
+                    if (counter == UPDATES_PER_SECOND) {
+                        game.advanceTime(1);
+                        counter = 0;
+                    }
+                    if (game.gameOver()) {
+                        modManager.clean();
+                        game.detachObservers();
+                        observers.clear();
+                        leaderboardManager.setPartialScore(game.getScoreManager().getScore());
+                        view.changeScene(GameScreen.ENDMENU).initialize();
+                        this.stopGameLoop();
+                    }
+                    lag -= timePerUpdate;
                 }
-                if (game.gameOver()) {
-                    modManager.clean();
-                    game.detachObserver();
-                    observers.clear();
-                    leaderboardManager.setPartialScore(game.getScoreManager().getScore());
-                    view.changeScene(GameScreen.ENDMENU).initialize();
-                    this.stopGameLoop();
-                }
-                //drawing
+                double lagToBeRendered = lag / timePerUpdate;
+                //building entities to be drawn
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 List<ViewableEntity> densToDraw = new ArrayList<>();
                 for (int l = 0; l < game.getWorld().getLane().size(); l++) {
@@ -90,8 +106,8 @@ public class GameLoop extends Thread {
                     if (game.getWorld().getLane().get(lane) instanceof LaneWithObstacles) {
                         game.getWorld().getLane().get(lane).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter(), lane,
-                                                game.getWorld().getLane().get(lane)
+                                                o.getCenter() + (game.getWorld().getLane().get(lane).getSpeed() * lagToBeRendered),
+                                                lane, game.getWorld().getLane().get(lane)
                                                 .getSpeed() > 0 ? Direction.FACING_RIGHT : Direction.FACING_LEFT));
                         });
                     }
@@ -107,9 +123,9 @@ public class GameLoop extends Thread {
 
                 entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
                         game.getFrog().getCenter(), 
-                        game.getFrog().getOccupiedLane(), game.getInputHandler().getFacing()));
+                        game.getFrog().getOccupiedLane(), game.getFrog().getFacing()));
 
-                //draw view
+                //drawing entities
                 view.draw(entityToDraw);
                 view.drawDens(densToDraw);
                 view.updateTimer((double) game.getTime() / Constants.STARTING_GAME_TIME);
@@ -117,19 +133,19 @@ public class GameLoop extends Thread {
                 view.updateScore(game.getScoreManager().getScore());
                 //update observers
                 observers.forEach(o -> o.update(PLACEHOLDER));
-                //keeping up
-                long current = System.currentTimeMillis();
+                current = System.nanoTime();
                 try {
-                    if (current - start < timePerFrame) {
-                        sleep(timePerFrame - (current - start));
+                    if (current - startingTime < timePerFrame) {
+                        sleep((timePerFrame - (current - startingTime)) / NS_PER_MS);
                     }
                 } catch (InterruptedException e) { }
             } else {
                 //game is paused
                 try {
-                    sleep(timePerFrame);
-                    //nullify input if caught when paused
+                  //nullify input if caught when paused
                     view.getInput();
+                    sleep(timePerFrame / NS_PER_MS);
+                    startingTime = System.nanoTime();
                 } catch (InterruptedException e) { }
             }
         }
@@ -154,8 +170,7 @@ public class GameLoop extends Thread {
      */
 
     public synchronized void startGameLoop() {
-        // todo: gameloop should not contain world anymore
-        game.initializeGame(fps);
+        game.initializeGame(UPDATES_PER_SECOND);
         state = State.RUNNING;
         this.start();
     }

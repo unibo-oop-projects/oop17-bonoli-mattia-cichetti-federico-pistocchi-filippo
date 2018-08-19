@@ -42,7 +42,7 @@ public class OptionMenu extends AbstractScene {
         difOpt.getItems().addAll(GameDifficult.values());
         final Label fpsLabel = new Label("FPS");
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
-        fpsOpt.getItems().addAll(60, 30);
+        fpsOpt.getItems().addAll(60, 30, 15);
         final Button save = new Button("SAVE");
         mainPane.setTop(title);
         mainPane.setCenter(pane);
