@@ -4,7 +4,6 @@ import java.util.Optional;
 
 import controller.GameDifficult;
 import controller.movement.Dispatcher;
-import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.score.ScoreManager;

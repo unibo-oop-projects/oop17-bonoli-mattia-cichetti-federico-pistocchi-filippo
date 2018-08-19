@@ -13,7 +13,7 @@ public class Frog extends GameObjDecorator {
 
     private final World world;
     private Direction facing = Direction.FACING_UP;
-    private boolean Cheating = false;
+    private boolean cheating = false;
 
     /**
      * The amount the frog will move horizontally every input.
@@ -97,27 +97,36 @@ public class Frog extends GameObjDecorator {
     public final boolean denReached() {
         return (world.getLane().size() <= super.getOccupiedLane());
     }
-    
+
     /**
-     * Getter for the direction the frog is facing towards.
-     * @return 
-     * @return Direction
+     * Setter for the direction the frog is facing towards.
+     * @param facing the direction the frog is facing.
      */
-    
-    public void setFacing(Direction facing) {
+    public void setFacing(final Direction facing) {
         this.facing = facing;
     }
-    
+
+    /**
+     * Getter for the direction the frog is facing towards.
+     * @return The direction the frog is facing towards.
+     */
     public Direction getFacing() {
         return facing;
     }
 
+    /**
+     * Get current status of cheating mode.
+     * @return true if the frog is cheating, false otherwise. 
+     */
     public boolean isCheating() {
-        return this.Cheating;
+        return this.cheating;
     }
-    
+
+    /**
+     *  Toggles the cheating of the frog.
+     */
     public void toggleCheating() {
-        this.Cheating = !this.Cheating;
+        this.cheating = !this.cheating;
     }
 
 }
