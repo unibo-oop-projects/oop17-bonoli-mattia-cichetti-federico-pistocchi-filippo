@@ -1,0 +1,70 @@
+package view;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Optional;
+
+import javafx.scene.media.Media;
+import javafx.scene.media.MediaPlayer;
+import view.ViewImpl.GameScreen;
+
+/**
+ * A class that manages the reproduction of sounds.
+ */
+public class SoundManager {
+
+    private final Map<GameScreen, MediaPlayer> links;
+    private Optional<MediaPlayer> currentlyPlaying;
+    private final MediaPlayer winFanfare;
+
+    /**
+     * Default constructor.
+     */
+    public SoundManager() {
+        this.links = new HashMap<>();
+        links.put(GameScreen.GAME, new MediaPlayer(new Media(this.getClass().getResource("/sound/fronett.mp3").toExternalForm())));
+        links.put(GameScreen.ENDMENU, new MediaPlayer(new Media(this.getClass().getResource("/sound/you_have_died.mp3").toExternalForm())));
+        links.put(GameScreen.MAINMENU, new MediaPlayer(new Media(this.getClass().getResource("/sound/menu.mp3").toExternalForm())));
+        currentlyPlaying = Optional.empty();
+        this.winFanfare = new MediaPlayer(new Media(this.getClass().getResource("/sound/win.mp3").toExternalForm()));
+    }
+
+    /**
+     * Plays the background sound of this particular GameScreen in a Thread.
+     * @param s the GameScreen
+     */
+    public void play(final GameScreen s) {
+        Thread player = new Thread(() -> {
+            if (links.containsKey(s)) {
+                if (currentlyPlaying.isPresent()) {
+                    if (!currentlyPlaying.get().equals(links.get(s))) {
+                        currentlyPlaying.get().stop();
+                    }
+                }
+                currentlyPlaying = Optional.of(links.get(s));
+                currentlyPlaying.get().setCycleCount(Integer.MAX_VALUE);
+                currentlyPlaying.get().play();
+            }
+        });
+        player.start();
+    }
+
+    /**
+     * Plays a winning fanfare.
+     */
+    public void playWin() {
+        Thread winPlayer = new Thread(() -> {
+            if (currentlyPlaying.isPresent()) {
+                currentlyPlaying.get().stop();
+                currentlyPlaying = Optional.of(winFanfare);
+                currentlyPlaying.get().play();
+                try {
+                    Thread.sleep((long) winFanfare.getTotalDuration().toMillis());
+                } catch (Exception e) {
+                }
+                play(GameScreen.GAME);
+            }
+        });
+        winPlayer.start();
+    }
+}

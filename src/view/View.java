@@ -90,4 +90,9 @@ public interface View {
      * Clears the mod text.
      */
     void clearModText();
+
+    /**
+     * Informs the view that the game has been won.
+     */
+    void win();
 }

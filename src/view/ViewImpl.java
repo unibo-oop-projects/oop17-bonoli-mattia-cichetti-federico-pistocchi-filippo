@@ -50,6 +50,7 @@ public class ViewImpl implements View {
     private Controller controller;
     private final List<KeyCode> inputs;
     private boolean resizable = RES_DEFAULT;
+    private final SoundManager sounds;
     /**
      * constructor.
      * @param s main stage
@@ -79,6 +80,9 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.EMPTY_DEN, base + "textures/den.png");
         Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
 
+        /***** SOUND MANAGER INITIALIZATION *****/
+        this.sounds = new SoundManager();
+
         /***** INPUTS INITIALIZATION *****/
         inputs = new LinkedList<>();
 
@@ -96,6 +100,7 @@ public class ViewImpl implements View {
         mainStage.setOnCloseRequest(e -> Platform.exit());
         mainStage.setMinHeight(getExecutionHeight());
         mainStage.setMinWidth(getExecutionWidth());
+        sounds.play(GameScreen.MAINMENU);
         mainStage.show();
     }
     /**
@@ -106,6 +111,7 @@ public class ViewImpl implements View {
     public AbstractScene changeScene(final GameScreen s) {
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
+            sounds.play(s);
             Platform.runLater(() -> {
                 mainStage.setScene(currentScene);
                 mainStage.setMaximized(false);
@@ -222,5 +228,11 @@ public class ViewImpl implements View {
     @Override
     public void setResizable(final boolean resizable) {
         this.resizable = resizable;
+    }
+
+    /**/
+    @Override
+    public void win() {
+        this.sounds.playWin();
     }
 }
