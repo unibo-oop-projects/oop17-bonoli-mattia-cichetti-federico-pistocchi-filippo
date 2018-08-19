@@ -93,7 +93,8 @@ public class ViewImpl implements View {
      * start the view and showing main menu.
      */
     public void startMenu() {
-        mainStage.setScene(scenes.get(GameScreen.MAINMENU));
+        currentScene = scenes.get(GameScreen.MAINMENU);
+        mainStage.setScene(currentScene);
         mainStage.centerOnScreen();
         mainStage.setTitle("JavaFX - Frogger");
         mainStage.setResizable(resizable);
@@ -109,6 +110,8 @@ public class ViewImpl implements View {
      * @return currentScene displayed scene
      */
     public AbstractScene changeScene(final GameScreen s) {
+        final double height = mainStage.getHeight();
+        final double width = mainStage.getWidth();
         if (scenes.containsKey(s)) {
             currentScene = scenes.get(s);
             if (s.equals(GameScreen.ENDMENU)) {
@@ -118,7 +121,8 @@ public class ViewImpl implements View {
             sounds.play(s);
             Platform.runLater(() -> {
                 mainStage.setScene(currentScene);
-                mainStage.setMaximized(false);
+                mainStage.setHeight(height);
+                mainStage.setWidth(width);
             });
             mainStage.setResizable(resizable);
         } else {

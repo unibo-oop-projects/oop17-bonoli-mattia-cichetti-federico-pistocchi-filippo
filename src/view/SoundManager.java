@@ -24,12 +24,18 @@ public class SoundManager {
      */
     public SoundManager(final View v) {
         this.links = new HashMap<>();
+        /****** DEFAULT INITIALIZATION ******/
         links.put(GameScreen.GAME, new MediaPlayer(new Media(this.getClass().getResource("/sound/fronett.mp3").toExternalForm())));
         links.put(GameScreen.ENDMENU, new MediaPlayer(new Media(this.getClass().getResource("/sound/you_have_died.mp3").toExternalForm())));
         links.put(GameScreen.MAINMENU, new MediaPlayer(new Media(this.getClass().getResource("/sound/menu.mp3").toExternalForm())));
-        currentlyPlaying = Optional.empty();
+        links.entrySet().forEach(e -> e.getValue().setCycleCount(Integer.MAX_VALUE));
+
+        /****** PERSONAL SETTINGS ******/
+        links.get(GameScreen.ENDMENU).setCycleCount(1);
         this.winFanfare = new MediaPlayer(new Media(this.getClass().getResource("/sound/win.mp3").toExternalForm()));
         Platform.runLater(() -> v.getController().getGameLogic().registerAdvancedObserver(i -> playWin()));
+
+        currentlyPlaying = Optional.empty();
     }
 
     /**
@@ -45,7 +51,6 @@ public class SoundManager {
                     }
                 }
                 currentlyPlaying = Optional.of(links.get(s));
-                currentlyPlaying.get().setCycleCount(Integer.MAX_VALUE);
                 currentlyPlaying.get().play();
             }
         });
