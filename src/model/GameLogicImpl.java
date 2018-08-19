@@ -36,13 +36,7 @@ public class GameLogicImpl implements GameLogic {
     private WorldCreator worldCreator;
     private Dispatcher inputHandler;
     private int gameTime;
-    static boolean cheatMode = false;
-    /**
-     *
-     */
-    public static void toggleCheatMode() {
-        GameLogicImpl.cheatMode = !GameLogicImpl.cheatMode;
-    }
+
 
     public GameLogicImpl() {
         inputHandler = new Dispatcher();
@@ -94,7 +88,7 @@ public class GameLogicImpl implements GameLogic {
         final Optional<GameObject> denHit = collisions.denReached();
         FrogCollision collision = new FrogCollision(frog, world);
 
-        if (collision.checkCollision() && !cheatMode) {
+        if (collision.checkCollision() && !frog.isCheating()) {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
@@ -110,7 +104,7 @@ public class GameLogicImpl implements GameLogic {
             score.frogMovedSuccesfully(frog.getOccupiedLane());
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
         } else { 
-            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE  && !cheatMode) {
+            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE  && !frog.isCheating()) {
                 frog.setLives(frog.getLives() - 1);
                 frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
                 System.out.println("Collision! Frog lives:" + frog.getLives());
@@ -119,7 +113,7 @@ public class GameLogicImpl implements GameLogic {
             }
         }
 
-        if (collision.checkCollision() && !cheatMode) {
+        if (collision.checkCollision() && !frog.isCheating()) {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
@@ -219,14 +213,6 @@ public class GameLogicImpl implements GameLogic {
      */
     public Dispatcher getInputHandler() {
         return inputHandler;
-    }
-
-    /**
-     * Default getter for the Cheat Mode status.
-     * @return boolean
-     */
-    public boolean isCheatMode() {
-        return cheatMode;
     }
 
     /**************** REGISTER OBSERVERS ****************/

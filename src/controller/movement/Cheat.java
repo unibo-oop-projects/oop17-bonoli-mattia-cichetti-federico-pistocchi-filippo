@@ -7,11 +7,14 @@ import model.GameLogicImpl;
 import model.frog.Frog;
 
 public class Cheat implements Command{
-    
-    @Override
-    public void execute(Frog frog, Optional<KeyCode> inputs) {
-        System.out.println("Cheat command recieved");
-        GameLogicImpl.toggleCheatMode();;
+
+    /**
+     * Allows the user to toggle a mode which ignores obstacles collisions, basically cheating
+     * @param frog the frog to set 
+     */
+    public void execute(final Frog frog, final Optional<KeyCode> inputs) {
+        System.out.println("Cheat command recieved!");
+        frog.toggleCheating();
     }
 
 }
