@@ -133,7 +133,7 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
-            inputHandler.dispatch(frog, input);
+            inputHandler.invoke(frog, input);
         }
     }
  

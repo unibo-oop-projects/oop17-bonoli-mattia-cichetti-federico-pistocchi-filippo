@@ -8,6 +8,7 @@ import model.frog.Frog;
 /**
  * Receives the user inputs and calls the relative commands.
  */
+
 public class Invoker {
     private MoveUp moveUp;
     private MoveDown moveDown;
@@ -19,6 +20,7 @@ public class Invoker {
      * 
      */
     public Invoker() {
+ 
         moveUp = new MoveUp();
         moveDown = new MoveDown();
         moveLeft = new MoveLeft();
@@ -31,7 +33,7 @@ public class Invoker {
      * @param frog the frog to execute the commands on
      * @param inputs the user inputs
      */
-    public void dispatch(final Frog frog, final Optional<KeyCode> inputs) {
+    public void invoke(final Frog frog, final Optional<KeyCode> inputs) {
         if (inputs.isPresent()) {
             switch (inputs.get()) {
                 case F1: cheat.execute(frog);
