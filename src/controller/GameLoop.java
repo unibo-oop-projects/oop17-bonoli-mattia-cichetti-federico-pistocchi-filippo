@@ -122,7 +122,7 @@ public class GameLoop extends Thread {
                                 Direction.FACING_RIGHT)));
 
                 entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
-                        game.getFrog().getCenter(), 
+                        game.getFrog().getCenter() + (game.getFrog().getSpeed() * lagToBeRendered), 
                         game.getFrog().getOccupiedLane(), game.getFrog().getFacing()));
 
                 //drawing entities
