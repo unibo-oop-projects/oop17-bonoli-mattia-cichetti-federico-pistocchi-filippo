@@ -82,7 +82,7 @@ public class MainMenu extends AbstractScene {
             dialPane.setMinWidth(650);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
             rulesAlert.setTitle("INSTRUCTION");
-            rulesAlert.setHeaderText("Commands:\nuse WASD to move the frog");
+            rulesAlert.setHeaderText("Commands:\nWASD to move the frog\nF1 to enter GOD MODE (no collisions)");
             rulesAlert.setContentText("Try to avoid cars and get to the safe "
                     + "and warm home! Along the path you may find "
                     + "some strange \"things\", it's up to you to "
@@ -90,7 +90,6 @@ public class MainMenu extends AbstractScene {
             rulesAlert.showAndWait();
         });
     }
-
     @Override
     public void initialize() {   }
 }
