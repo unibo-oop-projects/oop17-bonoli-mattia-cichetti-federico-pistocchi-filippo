@@ -14,6 +14,8 @@ import view.menu.EndMenu;
 import view.menu.LeaderboardMenu;
 import view.menu.MainMenu;
 import view.menu.OptionMenu;
+import view.sound.SoundManager;
+
 import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
@@ -236,5 +238,17 @@ public class ViewImpl implements View {
     @Override
     public void setResizable(final boolean resizable) {
         this.resizable = resizable;
+    }
+
+    /**/
+    @Override
+    public void setGodMode() {
+        this.getGameScene().updateGodModeView();
+    }
+
+    /**/
+    @Override
+    public void unsetGodMode() {
+        this.getGameScene().clearGodModeView();
     }
 }

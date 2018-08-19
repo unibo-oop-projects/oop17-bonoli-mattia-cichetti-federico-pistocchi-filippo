@@ -1,4 +1,4 @@
-package view;
+package view.sound;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -7,6 +7,8 @@ import java.util.Optional;
 import javafx.application.Platform;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
+import view.View;
+import view.ViewImpl;
 import view.ViewImpl.GameScreen;
 
 /**
