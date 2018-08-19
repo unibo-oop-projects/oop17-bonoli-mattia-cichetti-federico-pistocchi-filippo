@@ -12,11 +12,11 @@ import model.world.WorldImpl;
 import utilities.Constants;
 
 /**
- * JUnit test for Frog creation and movements
+ * JUnit test for Frog creation and movements.
  */
 public class TestFrog {
 
-    final World world = new WorldImpl.Builder().addSafeLane()
+    private final World world = new WorldImpl.Builder().addSafeLane()
             .addStreet(2, GameObjectType.PURPLE_CAR, 4)
             .addStreet(4, GameObjectType.RACE_CAR, 2)
             .addStreet(2, GameObjectType.WHITE_CAR, 3)
@@ -30,11 +30,15 @@ public class TestFrog {
             .addRiver(4, GameObjectType.SMALL_LOG, 4)
             .addEndLane()
             .build();
-    
+
+    /**
+     * Test if frog creation criteria are met.
+     */
     @Test
     public void testFrogCreation() {
 
         try {
+            @SuppressWarnings("unused")
             final Frog frog = new Frog(world, 0, 0, GameObjectType.TURTLE.create(0));
             fail("Can create frog with objType different than FROG");
         } catch (IllegalArgumentException e) {
@@ -42,16 +46,20 @@ public class TestFrog {
         }
 
         try {
+            @SuppressWarnings("unused")
             final Frog frog = new Frog(world, -1, 0, GameObjectType.FROG.create(0));
             fail("Object can be moved on a non-exixting lane");
         } catch (Exception e) {
             System.out.println("Object cannot be moved on a non-exixting lane");
         }
     }
-    
+
+    /**
+     * Test if frog movements respect world bounds.
+     */
     @Test
     public void testFrogMovements() {
-        
+
         final Frog frog = new Frog(world, 0, 0, GameObjectType.FROG.create(0));
 
         //Check successful in bound movement.
