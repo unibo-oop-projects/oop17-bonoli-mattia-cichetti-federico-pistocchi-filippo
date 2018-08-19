@@ -93,6 +93,7 @@ public class GameLogicImpl implements GameLogic {
 
         final Optional<GameObject> denHit = collisions.denReached();
         FrogCollision collision = new FrogCollision(frog, world);
+
         if (collision.checkCollision() && !cheatMode) {
             //remove life
             frog.setLives(frog.getLives() - 1);
@@ -118,7 +119,7 @@ public class GameLogicImpl implements GameLogic {
             }
         }
 
-        if (collision.checkCollision()) {
+        if (collision.checkCollision() && !cheatMode) {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
