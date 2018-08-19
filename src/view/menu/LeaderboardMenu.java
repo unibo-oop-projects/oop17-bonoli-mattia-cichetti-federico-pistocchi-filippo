@@ -63,7 +63,7 @@ public class LeaderboardMenu extends AbstractScene {
     public void initialize() {
         labels.clear();
         scoreBox.getChildren().clear();
-        view.getController().getLeaderboardManager().getScoreList().forEach(s -> labels.add(new Label(s.getX() + " - " + s.getY())));
+        view.getController().getLeaderboardManager().getScoreList().forEach(s -> labels.add(new Label(s.getX() + " - " + s.getY() + "  PTS")));
         if (labels.isEmpty()) {
             labels.add(new Label("NO SCORE YET"));
         }
