@@ -11,6 +11,7 @@ import model.mod.ModType;
  * This is an utility class containing public constants.
  */
 public final class Constants {
+
     /**
      * default difficult setting.
      */
@@ -35,6 +36,7 @@ public final class Constants {
      * The number of lanes in the world.
      */
     public static final int WORLD_NUMBER_OF_LANE = 13;
+
     /**
      * number of roads in the world.
      */
