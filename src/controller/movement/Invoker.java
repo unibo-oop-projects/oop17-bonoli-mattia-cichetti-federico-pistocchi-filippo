@@ -8,7 +8,7 @@ import model.frog.Frog;
 /**
  * Receives the user inputs and calls the relative commands.
  */
-public class Dispatcher {
+public class Invoker {
     private MoveUp moveUp;
     private MoveDown moveDown;
     private MoveLeft moveLeft;
@@ -18,7 +18,7 @@ public class Dispatcher {
     /**
      * 
      */
-    public Dispatcher() {
+    public Invoker() {
         moveUp = new MoveUp();
         moveDown = new MoveDown();
         moveLeft = new MoveLeft();

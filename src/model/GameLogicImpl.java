@@ -4,7 +4,7 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import controller.GameDifficult;
-import controller.movement.Dispatcher;
+import controller.movement.Invoker;
 import controller.movement.FrogCollision;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
@@ -35,12 +35,12 @@ public class GameLogicImpl implements GameLogic {
     private ScoreManager score;
     private GameDifficult diff;
     private WorldCreator worldCreator;
-    private Dispatcher inputHandler;
+    private Invoker inputHandler;
     private int gameTime;
 
 
     public GameLogicImpl() {
-        inputHandler = new Dispatcher();
+        inputHandler = new Invoker();
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
         observers = new HashSet<>();
@@ -211,7 +211,7 @@ public class GameLogicImpl implements GameLogic {
      * Default getter for the InputHandler.
      * @return InputHandler
      */
-    public Dispatcher getInputHandler() {
+    public Invoker getInputHandler() {
         return inputHandler;
     }
 
