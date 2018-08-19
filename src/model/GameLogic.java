@@ -86,7 +86,13 @@ public interface GameLogic {
     void registerObserver(GameObserver g);
 
     /**
+     * Adds an Observer for the advanceLevel method only.
+     * @param g GameObserver 
+     */
+    void registerAdvancedObserver(GameObserver g);
+
+    /**
      * Detaches all registered observers in this GameLogic.
      */
-    void detachObserver();
+    void detachObservers();
 }

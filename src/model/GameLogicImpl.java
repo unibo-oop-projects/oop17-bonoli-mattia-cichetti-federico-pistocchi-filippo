@@ -29,6 +29,7 @@ public class GameLogicImpl implements GameLogic {
     public static final double STARTING_WIDTH = 50.0;
  
     private final Set<GameObserver> observers;
+    private final Set<GameObserver> advanceObservers;
     private World world;
     private Frog frog;
     private ScoreManager score;
@@ -49,6 +50,7 @@ public class GameLogicImpl implements GameLogic {
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
         observers = new HashSet<>();
+        advanceObservers = new HashSet<>();
     }
  
     /**/
@@ -160,6 +162,7 @@ public class GameLogicImpl implements GameLogic {
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));
         gameTime = Constants.STARTING_GAME_TIME;
         frog.setLives(STARTING_LIVES);
+        advanceObservers.forEach(o -> o.update(null));
     }
     /**/
     @Override
@@ -238,7 +241,14 @@ public class GameLogicImpl implements GameLogic {
  
     /**/
     @Override
-    public void detachObserver() {
+    public void detachObservers() {
         this.observers.clear();
+        this.advanceObservers.clear();
+    }
+
+    /**/
+    @Override
+    public void registerAdvancedObserver(final GameObserver g) {
+        this.advanceObservers.add(g);
     }
 }
