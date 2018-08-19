@@ -4,8 +4,8 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import controller.GameDifficult;
+import controller.movement.Dispatcher;
 import controller.movement.FrogCollision;
-import controller.movement.Move;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;
 import model.gameobject.GameObject;
@@ -34,13 +34,18 @@ public class GameLogicImpl implements GameLogic {
     private ScoreManager score;
     private GameDifficult diff;
     private WorldCreator worldCreator;
-    private Move inputHandler;
+    private Dispatcher inputHandler;
     private int gameTime;
+    static boolean cheatMode = false;
     /**
      *
      */
+    public static void toggleCheatMode() {
+        GameLogicImpl.cheatMode = !GameLogicImpl.cheatMode;
+    }
+
     public GameLogicImpl() {
-        inputHandler = new Move();
+        inputHandler = new Dispatcher();
         score = new ScoreManagerImpl();
         worldCreator = new WorldCreatorImpl();
         observers = new HashSet<>();
@@ -81,19 +86,30 @@ public class GameLogicImpl implements GameLogic {
     }
  
     private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
+
         final FrogCollision collisions = new FrogCollision(frog, world);
 
         boolean endLaneHit = false;
 
         final Optional<GameObject> denHit = collisions.denReached();
+        FrogCollision collision = new FrogCollision(frog, world);
+        if (collision.checkCollision() && !cheatMode) {
+            //remove life
+            frog.setLives(frog.getLives() - 1);
+            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
+            System.out.println("Collision! Frog lives:" + frog.getLives()); 
+            //decrease score
+            score.frogDies();
+            //if frog life == 0
+        }
         if (denHit.isPresent()) {
             world.getDen().remove(denHit.get());
             System.out.println("Hit free den");
             //reset frog
             score.frogMovedSuccesfully(frog.getOccupiedLane());
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-        } else {
-            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE) {
+        } else { 
+            if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE  && !cheatMode) {
                 frog.setLives(frog.getLives() - 1);
                 frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
                 System.out.println("Collision! Frog lives:" + frog.getLives());
@@ -102,7 +118,7 @@ public class GameLogicImpl implements GameLogic {
             }
         }
 
-        if (collisions.checkCollision()) {
+        if (collision.checkCollision()) {
             //remove life
             frog.setLives(frog.getLives() - 1);
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
@@ -113,7 +129,7 @@ public class GameLogicImpl implements GameLogic {
             score.frogMovedSuccesfully(frog.getOccupiedLane());
         }
 
-        final Optional<ModObstacle> mod = collisions.modCollision();
+        final Optional<ModObstacle> mod = collision.modCollision();
         if (mod.isPresent()) {
             observers.forEach(o -> o.update(mod.get()));
         }
@@ -124,7 +140,7 @@ public class GameLogicImpl implements GameLogic {
     @Override
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
-            inputHandler.execute(frog, input);
+            inputHandler.dispatch(frog, input);
         }
     }
  
@@ -200,10 +216,18 @@ public class GameLogicImpl implements GameLogic {
      * Default getter for the InputHandler.
      * @return InputHandler
      */
-    public Move getInputHandler() {
+    public Dispatcher getInputHandler() {
         return inputHandler;
     }
- 
+
+    /**
+     * Default getter for the Cheat Mode status.
+     * @return boolean
+     */
+    public boolean isCheatMode() {
+        return cheatMode;
+    }
+
     /**************** REGISTER OBSERVERS ****************/
     /**/
     @Override

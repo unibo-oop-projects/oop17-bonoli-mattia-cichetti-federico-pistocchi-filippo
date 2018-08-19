@@ -107,7 +107,7 @@ public class GameLoop extends Thread {
 
                 entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
                         game.getFrog().getCenter(), 
-                        game.getFrog().getOccupiedLane(), game.getInputHandler().getFacing()));
+                        game.getFrog().getOccupiedLane(), game.getFrog().getFacing()));
 
                 //draw view
                 view.draw(entityToDraw);

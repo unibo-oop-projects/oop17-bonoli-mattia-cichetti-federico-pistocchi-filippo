@@ -28,12 +28,12 @@ public enum ModType {
     */
    INVERTEDCONTROLS(
     g -> {
-      g.getInputHandler().setLateralMovementValue((-1) * g.getInputHandler().getLateralMovementValue());
-      g.getInputHandler().setVerticalMovementValue((-1) * g.getInputHandler().getVerticalMovementValue());
+      g.getFrog().setLateralMovementValue((-1) * g.getFrog().getLateralMovementValue());
+      g.getFrog().setVerticalMovementValue((-1) * g.getFrog().getVerticalMovementValue());
    }, 
     g -> { 
-      g.getInputHandler().setLateralMovementValue((-1) * g.getInputHandler().getLateralMovementValue());
-      g.getInputHandler().setVerticalMovementValue((-1) * g.getInputHandler().getVerticalMovementValue());
+      g.getFrog().setLateralMovementValue((-1) * g.getFrog().getLateralMovementValue());
+      g.getFrog().setVerticalMovementValue((-1) * g.getFrog().getVerticalMovementValue());
     }, 600, 0.25),
 
    /**
@@ -51,12 +51,12 @@ public enum ModType {
     * bonus) doubles each of the frog's movement by two.
     */
    DOUBLEJUMP(g -> {
-      g.getInputHandler().setLateralMovementValue(2 * g.getInputHandler().getLateralMovementValue());
-      g.getInputHandler().setVerticalMovementValue(2 * g.getInputHandler().getVerticalMovementValue());
+      g.getFrog().setLateralMovementValue(2 * g.getFrog().getLateralMovementValue());
+      g.getFrog().setVerticalMovementValue(2 * g.getFrog().getVerticalMovementValue());
    }, 
     g -> { 
-      g.getInputHandler().setLateralMovementValue(g.getInputHandler().getLateralMovementValue() / 2);
-      g.getInputHandler().setVerticalMovementValue(g.getInputHandler().getVerticalMovementValue() / 2);
+      g.getFrog().setLateralMovementValue(g.getFrog().getLateralMovementValue() / 2);
+      g.getFrog().setVerticalMovementValue(g.getFrog().getVerticalMovementValue() / 2);
     }, 600, 0.10),
 
    /**
