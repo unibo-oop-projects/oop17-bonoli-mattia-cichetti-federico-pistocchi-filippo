@@ -67,7 +67,7 @@ public class MainMenu extends AbstractScene {
             DialogPane dialPane = creditsAlert.getDialogPane();
             dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
-            dialPane.setMinWidth(Region.USE_COMPUTED_SIZE);
+            dialPane.setMinWidth(Region.USE_PREF_SIZE);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
             creditsAlert.setTitle("CREDITS");
             creditsAlert.setHeaderText("AUTHORS");
