@@ -52,6 +52,7 @@ public class ModManagerImpl implements ModManager {
         this.counter = 0;
         this.modsOnStage = 0;
         this.textUpdateFrame = 0;
+        clean();
     }
 
     /**/
@@ -113,7 +114,8 @@ public class ModManagerImpl implements ModManager {
     /**/
     @Override
     public void clean() {
-        activeMods.entrySet().forEach(m -> m.getKey().getModType().getFixer().execute(game));
+        activeMods.entrySet().stream()
+                    .forEach(m -> m.getKey().getModType().getFixer().execute(game));
         activeMods.clear();
         clearView();
     }
