@@ -9,7 +9,6 @@ import view.View;
  */
 public class ControllerImpl implements Controller {
 
-    private final LeaderboardManager lm;
     private View view;
     private GameLoop gameLoop;
     private int fps = Constants.FPS_DEFAULT;
@@ -23,14 +22,13 @@ public class ControllerImpl implements Controller {
     public ControllerImpl(final View v, final GameLogic g) {
         view = v;
         game = g;
-        lm = new LeaderboardManagerImpl();
     }
 
     /**
      * start the game loop.
      */
     public void startGame() {
-        gameLoop = new GameLoop(fps, view, diff, game, lm);
+        gameLoop = new GameLoop(fps, view, diff, game);
         gameLoop.startGameLoop();
     }
 
@@ -56,15 +54,6 @@ public class ControllerImpl implements Controller {
     public void resumeGame() {
         gameLoop.resumeGameLoop();
     }
-
-    /**
-     * retrieve the score.
-     * @return score list
-     */
-    public LeaderboardManager getLeaderboardManager() {
-        return lm;
-    }
-
     /**
      * set the difficult.
      * @param d difficult

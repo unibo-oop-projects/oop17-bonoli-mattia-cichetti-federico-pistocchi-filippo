@@ -39,6 +39,6 @@ public class ApplicationLauncher extends Application {
     @Override
     public void stop() {
         controller.stopGame();
-        controller.getLeaderboardManager().updateFile();
+        LeaderboardManagerImpl.get().updateFile();
     }
 }

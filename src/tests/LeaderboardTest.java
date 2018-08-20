@@ -21,7 +21,8 @@ public class LeaderboardTest {
      */
     @Test
     public void testAddScore() {
-        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final LeaderboardManager lm = LeaderboardManagerImpl.get();
+        lm.resetAllScore();
         assertTrue(lm.getScoreList().isEmpty());
         //add a score
         Pair<String, Integer> newScore = new Pair<>("Test", 100);
@@ -35,7 +36,8 @@ public class LeaderboardTest {
      */
     @Test
     public void testResetScore() {
-        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final LeaderboardManager lm = LeaderboardManagerImpl.get();
+        lm.resetAllScore();
         lm.addScore(new Pair<String, Integer>("Test", 100));
         assertFalse(lm.getScoreList().isEmpty());
         lm.resetAllScore();
@@ -46,7 +48,8 @@ public class LeaderboardTest {
      */
     @Test
     public void testLeaderboardOrder() {
-        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final LeaderboardManager lm = LeaderboardManagerImpl.get();
+        lm.resetAllScore();
         final Pair<String, Integer> score1 = new Pair<>("S1", 100);
         final Pair<String, Integer> score2 = new Pair<>("S2", 75);
         final Pair<String, Integer> score3 = new Pair<>("S3", 50);
@@ -69,7 +72,8 @@ public class LeaderboardTest {
 
     @Test
     public void testWriteFile() {
-        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final LeaderboardManager lm = LeaderboardManagerImpl.get();
+        lm.resetAllScore();
         final Pair<String, Integer> score1 = new Pair<>("S1", 100);
         final Pair<String, Integer> score2 = new Pair<>("S2", 75);
         final Pair<String, Integer> score3 = new Pair<>("S3", 50);
@@ -86,7 +90,8 @@ public class LeaderboardTest {
 
     @Test
     public void testReadFile() { 
-        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final LeaderboardManager lm = LeaderboardManagerImpl.get();
+        lm.resetAllScore();
         final Pair<String, Integer> score1 = new Pair<>("S1", 100);
         final Pair<String, Integer> score2 = new Pair<>("S2", 75);
         final Pair<String, Integer> score3 = new Pair<>("S3", 50);
@@ -96,7 +101,7 @@ public class LeaderboardTest {
         lm.updateFile();
         File file = new File("leaderboard.dat");
         assertTrue(file.exists());
-        final LeaderboardManager lm2 = new LeaderboardManagerImpl();
+        final LeaderboardManager lm2 = LeaderboardManagerImpl.get();
         assertEquals(lm.getScoreList().get(0).getX(), lm2.getScoreList().get(0).getX());
         assertEquals(lm.getScoreList().get(0).getY(), lm2.getScoreList().get(0).getY());
         assertEquals(lm.getScoreList().get(1).getX(), lm2.getScoreList().get(1).getX());

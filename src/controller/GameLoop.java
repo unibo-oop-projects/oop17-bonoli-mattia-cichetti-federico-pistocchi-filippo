@@ -32,7 +32,6 @@ public class GameLoop extends Thread {
     private final GameLogic game;
     private GameDifficult diff;
     private final Set<GameObserver> observers;
-    private final LeaderboardManager leaderboardManager;
     private final ModManager modManager;
 
     /**
@@ -40,15 +39,13 @@ public class GameLoop extends Thread {
      * @param v view
      * @param d difficult
      * @param g gamelogic
-     * @param lm leaderboard manager
      */
-    public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g, final LeaderboardManager lm) {
+    public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g) {
         this.fps = fps;
         view = v;
         state = State.READY;
         game = g;
         diff = d;
-        leaderboardManager = lm;
         game.setDifficult(diff);
         observers = new HashSet<>();
         this.modManager = new ModManagerImpl(this, 100);
@@ -90,7 +87,7 @@ public class GameLoop extends Thread {
                         modManager.clean();
                         game.detachObservers();
                         observers.clear();
-                        leaderboardManager.setPartialScore(game.getScoreManager().getScore());
+                        LeaderboardManagerImpl.get().setPartialScore(game.getScoreManager().getScore());
                         view.changeScene(GameScreen.ENDMENU).initialize();
                         this.stopGameLoop();
                     }
