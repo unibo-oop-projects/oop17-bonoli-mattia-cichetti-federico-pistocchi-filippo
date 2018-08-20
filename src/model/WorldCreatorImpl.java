@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-
 import controller.GameDifficult;
 import model.gameobject.ObstacleBaseType;
 import model.gameobject.GameObjectImpl.GameObjectType;

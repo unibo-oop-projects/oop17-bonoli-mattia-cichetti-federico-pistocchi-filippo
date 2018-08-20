@@ -33,7 +33,26 @@ public class ViewImpl implements View {
      * screens of the app.
      */
     public enum GameScreen {
-        GAME, MAINMENU, OPTIONS, LEADERBOARD, ENDMENU
+        /**
+         * game scene.
+         */
+        GAME,
+        /**
+         * main menu scene.
+         */
+        MAINMENU,
+        /**
+         * options scene.
+         */
+        OPTIONS,
+        /**
+         * leaderboard scene.
+         */
+        LEADERBOARD,
+        /**
+         * end menu scene.
+         */
+        ENDMENU
     }
 
     private static Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();

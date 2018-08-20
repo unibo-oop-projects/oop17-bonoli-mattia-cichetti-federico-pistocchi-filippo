@@ -120,11 +120,12 @@ public class GameLogicImpl implements GameLogic {
         if (mod.isPresent()) {
             observers.forEach(o -> o.update(mod.get()));
         }
- 
- 
     }
 
-    /**/
+    /**
+     * invoke the received input.
+     * @param input input received
+     */
     @Override
     public void registerInput(final Optional<KeyCode> input) {
         if (input.isPresent()) {                                                //Check duplicated in move class, this can be made nullable but will result in more useless calls
@@ -133,8 +134,8 @@ public class GameLogicImpl implements GameLogic {
     }
 
     /**
-    *
-    */
+     * create a new world with increasing difficult.
+     */
     private void advanceLevel() {
         advanceObservers.forEach(o -> o.update(null));
         if (diff.equals(GameDifficult.EASY)) {
