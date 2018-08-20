@@ -43,6 +43,10 @@ public class MainMenu extends AbstractScene {
         final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
         image.setId("menuImage");
+        image.setFitHeight(height / 10);
+        image.setFitWidth(width);
+        image.setTranslateY(height / 10);
+        box.setSpacing(height / 15);
         box.setAlignment(Pos.CENTER);
         box.setId("main-menu-box");
         pane.setTop(image);

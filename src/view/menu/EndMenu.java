@@ -44,6 +44,8 @@ public class EndMenu extends AbstractScene {
         bottomBox = new HBox(leaderboardMenu, mainMenu);
         final VBox topBox = new VBox(gameOver, pointsLabel);
         gameOver.setId("gameOverImage");
+        gameOver.setFitHeight(height / 10);
+        gameOver.setFitWidth(width);
         pointsLabel.setId("points-label");
         topBox.setId("end-menu-topbox");
         bottomBox.setId("end-menu-bottombox");
