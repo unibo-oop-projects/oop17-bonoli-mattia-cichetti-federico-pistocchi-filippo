@@ -1,6 +1,6 @@
 .root {
 	-fx-background-color: black;
-	-fx-font: 22px ArcadeClassic;
+	-fx-font-family: ArcadeClassic;
 	-fx-text-fill: white;
 }
 .button{
@@ -13,10 +13,6 @@
 }
 .dialog-pane:header .header-panel {
     -fx-background-color: black;
-    -fx-text-size: 30px;
-}
-.dialog-pane{
-	-fx-text-size: 30px;
 }
 .button:hover{
 	-fx-effect: innershadow(gaussian, black, 20, 0.5, 0, 0);
@@ -49,31 +45,6 @@
 #gameText{
 	-fx-fill: white;
 }
-#optionPane{
-	-fx-hgap: 10;
-	-fx-vgap: 20;
-}
-#points-label{
-	-fx-font-size: 60pt;
-}
-#end-menu-topbox{
-	-fx-spacing: 150;
-	-fx-padding: 50 0 0 0;
-}
-#end-menu-bottombox{
-	-fx-padding: 0 0 50 0;
-}
-#leaderboard-scorebox{
-	-fx-font-size: 35;
-	-fx-spacing: 40;
-}
-#leaderboard-btnbox{
-	-fx-spacing: 50;
-}
 #new-mod-alert{
 	-fx-text-fill: yellow;
-}
-#title-label{
-	-fx-padding: 35 0 0 0;
-	-fx-font-size: 100;
 }

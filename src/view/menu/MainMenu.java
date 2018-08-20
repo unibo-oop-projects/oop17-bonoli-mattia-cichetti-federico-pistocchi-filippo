@@ -2,6 +2,9 @@ package view.menu;
 
 import java.util.stream.Collectors;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.Pos;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
@@ -42,6 +45,14 @@ public class MainMenu extends AbstractScene {
         final Button credits = new Button("CREDITS");
         final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
+        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(31.0).get());
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+        start.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        options.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        leaderboard.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        exit.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        credits.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        rules.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         image.setId("menuImage");
         image.setFitHeight(height / 10);
         image.setFitWidth(width);

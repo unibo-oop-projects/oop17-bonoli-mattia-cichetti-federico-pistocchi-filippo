@@ -1,6 +1,10 @@
 package view.menu;
 
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -46,18 +50,22 @@ public class EndMenu extends AbstractScene {
         gameOver.setId("gameOverImage");
         gameOver.setFitHeight(height / 10);
         gameOver.setFitWidth(width);
-        pointsLabel.setId("points-label");
-        topBox.setId("end-menu-topbox");
-        bottomBox.setId("end-menu-bottombox");
+        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+        pointsLabel.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(8)));
+        pointsLabel.setPadding(new Insets(height/10, 0, 0, 0));
+        mainMenu.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        leaderboardMenu.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        bottomBox.spacingProperty().bind(this.widthProperty().divide(10));
+        inputBox.spacingProperty().bind(this.widthProperty().divide(10));
+        bottomBox.setPadding(new Insets(0, 0, height/15, 0));
         pane.setTop(topBox);
         topBox.setAlignment(Pos.BASELINE_CENTER);
         pane.setCenter(inputBox);
         inputBox.setAlignment(Pos.CENTER);
-        inputBox.setSpacing(40);
         BorderPane.setAlignment(inputBox, Pos.CENTER);
         pane.setBottom(bottomBox);
         bottomBox.setAlignment(Pos.CENTER);
-        bottomBox.setSpacing(50);
         bottomBox.setVisible(false);
         leaderboardMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         mainMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));

@@ -1,7 +1,11 @@
 package view.menu;
 
 import controller.GameDifficult;
+import javafx.beans.binding.Bindings;
+import javafx.beans.property.DoubleProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.HPos;
+import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -44,6 +48,19 @@ public class OptionMenu extends AbstractScene {
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll(60, 30, 15);
         final Button save = new Button("SAVE");
+        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+        back.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        save.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        resLabel.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        resOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
+        difLabel.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        difOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
+        fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
+        pane.hgapProperty().bind(this.widthProperty().divide(3));
+        pane.vgapProperty().bind(this.heightProperty().divide(20));
+        title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(6)));
         mainPane.setTop(title);
         mainPane.setCenter(pane);
         BorderPane.setAlignment(title, Pos.CENTER);
