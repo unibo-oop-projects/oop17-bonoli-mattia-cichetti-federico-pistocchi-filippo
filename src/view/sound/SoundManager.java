@@ -72,10 +72,12 @@ public class SoundManager {
                     Thread.sleep((long) winFanfare.getTotalDuration().toMillis());
                 } catch (Exception e) {
                 }
-                play(GameScreen.GAME);
             }
         });
         winPlayer.start();
+        if (currentlyPlaying.get().equals(winFanfare)) {
+            play(GameScreen.GAME);
+        }
     }
 
     /**

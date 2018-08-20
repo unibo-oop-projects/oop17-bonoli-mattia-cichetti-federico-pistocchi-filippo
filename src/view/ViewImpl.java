@@ -239,16 +239,4 @@ public class ViewImpl implements View {
     public void setResizable(final boolean resizable) {
         this.resizable = resizable;
     }
-
-    /**/
-    @Override
-    public void setGodMode() {
-        this.getGameScene().updateGodModeView();
-    }
-
-    /**/
-    @Override
-    public void unsetGodMode() {
-        this.getGameScene().clearGodModeView();
-    }
 }

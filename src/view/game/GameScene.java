@@ -43,6 +43,7 @@ public class GameScene extends AbstractGameScene {
     private static final double BUTTONS_DIMENSION = 10.0;
     private static final double INSETS_TOP = 15;
     private static final double BASE_INSET = 25;
+    private static final double TIMER_LENGTH = 200;
     private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
 //Global variables
@@ -59,7 +60,6 @@ public class GameScene extends AbstractGameScene {
     private final Label scoreLabel;
     private final HBox livingRepr;
     private final Label newModActivated;
-    private final Label godMode;
 //Default constants
     private static final int LANE_NUM = 13;
 
@@ -108,6 +108,7 @@ public class GameScene extends AbstractGameScene {
         timeGrid.setHgap(10);
         //ProgressBar will show the correct remaining time
         timer = new ProgressBar();
+        timer.setPrefWidth(TIMER_LENGTH);
         Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
@@ -118,11 +119,6 @@ public class GameScene extends AbstractGameScene {
         newModActivated = new Label();
         labels.getChildren().add(newModActivated);
         newModActivated.setId("new-mod-alert");
-
-        //Another label similar to the latter
-        godMode = new Label();
-        labels.getChildren().add(godMode);
-        godMode.setId("god-mod-alert");
 
         labels.setAlignment(Pos.CENTER);
         textPane.setCenter(labels);
@@ -307,45 +303,7 @@ public class GameScene extends AbstractGameScene {
         this.newModActivated.setText("");
     }
 
-    /**
-     * Sets the text for the GodMode label that shows whether GodMode is activated.
-     */
-    public void updateGodModeView() {
-        this.godMode.setText("God Mode Activated");
-    }
-
-    /**
-     * Removes the text for the GodMode label.
-     */
-    public void clearGodModeView() {
-        this.godMode.setText("");
-    }
-
     /********************************** INIT METHODS *********************************/
-
-    /**
-     * Builds the game world grid and gets score, lives and other elements. 
-     * It needs to be called after the creation of the GameScene
-     * and before drawing any Entity on the Game world.
-     */
-    public void initialize() {
-        defaultInitialization();
-
-        /********* INITIALIZING LANES *********/
-        for (int i = 0; i < LANE_NUM; i++) {
-            if (i == 0) {
-                addLane(BackgroundTexture.LANE_END, viewStack, i);
-            } else if (i > 0 && i < LANE_NUM / 2) {
-                addLane(BackgroundTexture.WATER, viewStack, i);
-            } else if (i == LANE_NUM / 2) {
-                addLane(BackgroundTexture.LANE_MID, viewStack, i);
-            } else if (i > LANE_NUM / 2 && i < LANE_NUM - 1) {
-                addLane(BackgroundTexture.STREET, viewStack, i);
-            } else if (i == LANE_NUM - 1) {
-                addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
-            }
-        }
-    }
 
     /**/
     @Override
@@ -432,4 +390,3 @@ public class GameScene extends AbstractGameScene {
         System.err.print(LOADING_ERROR + texture);
     }
 }
-

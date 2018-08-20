@@ -90,14 +90,4 @@ public interface View {
      * Clears the mod text.
      */
     void clearModText();
-
-    /**
-     * Updates the GodMode text.
-     */
-    void setGodMode();
-
-    /**
-     * Resets the GodMode text.
-     */
-    void unsetGodMode();
 }
