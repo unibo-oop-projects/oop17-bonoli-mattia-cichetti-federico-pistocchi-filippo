@@ -36,14 +36,14 @@ public class OptionMenu extends AbstractScene {
         final Button back = new Button("MENU");
         final Label resLabel = new Label("Resizable Window");
         final CheckBox resOpt = new CheckBox();
-        resOpt.setSelected(false);
         final Label difLabel = new Label("Difficulty Level");
         final ChoiceBox<GameDifficult> difOpt = new ChoiceBox<>();
-        difOpt.getItems().addAll(GameDifficult.values());
         final Label fpsLabel = new Label("FPS");
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
-        fpsOpt.getItems().addAll(60, 30, 15);
         final Button save = new Button("SAVE");
+        resOpt.setSelected(false);
+        fpsOpt.getItems().addAll(60, 30);
+        difOpt.getItems().addAll(GameDifficult.values());
         pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
         back.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         save.prefWidthProperty().bind(this.widthProperty().divide(4.0));
@@ -72,10 +72,11 @@ public class OptionMenu extends AbstractScene {
         pane.add(fpsOpt, 1, 2);
         pane.add(back, 0, 4);
         pane.add(save, 1, 4);
-        pane.add(saved, 1, 6);
+        pane.add(saved, 1, 5);
         GridPane.setHalignment(resOpt, HPos.RIGHT);
         GridPane.setHalignment(difOpt, HPos.RIGHT);
         GridPane.setHalignment(fpsOpt, HPos.RIGHT);
+        GridPane.setHalignment(saved, HPos.CENTER);
         resOpt.setSelected(resizable);
         saved.setVisible(false);
         back.setOnAction(e -> {

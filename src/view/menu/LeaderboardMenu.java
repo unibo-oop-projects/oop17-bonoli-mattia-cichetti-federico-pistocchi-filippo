@@ -23,7 +23,6 @@ public class LeaderboardMenu extends AbstractScene {
     private final List<Label> labels;
     private final VBox scoreBox;
     private View view;
-
     /**
      * @param width of the scene
      * @param height of the scene
