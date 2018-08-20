@@ -12,7 +12,7 @@ import view.ViewImpl;
  */
 public class ApplicationLauncher extends Application {
 
-    private Controller c;
+    private Controller controller;
 
     /**
      * Starts the application.
@@ -29,8 +29,7 @@ public class ApplicationLauncher extends Application {
     public void start(final Stage primaryStage) throws Exception {
         final View view = new ViewImpl(primaryStage);
         final GameLogic game = new GameLogicImpl();
-        final Controller controller = new ControllerImpl(view, game);
-        c = controller;
+        controller = new ControllerImpl(view, game);
         view.setController(controller);
         view.startMenu();
     }
@@ -39,7 +38,7 @@ public class ApplicationLauncher extends Application {
      */
     @Override
     public void stop() {
-        c.stopGame();
-        c.getLeaderboardManager().updateFile();
+        controller.stopGame();
+        controller.getLeaderboardManager().updateFile();
     }
 }

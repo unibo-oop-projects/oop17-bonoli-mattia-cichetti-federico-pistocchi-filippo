@@ -4,8 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -41,8 +39,6 @@ public class LeaderboardMenu extends AbstractScene {
         final Button reset = new Button("RESET");
         scoreBox = new VBox();
         final HBox btnBox = new HBox(back, reset);
-       // DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
-       // pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
         back.prefWidthProperty().bind(this.widthProperty().divide(3.0));
         reset.prefWidthProperty().bind(this.widthProperty().divide(3.0));
         title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(7)));

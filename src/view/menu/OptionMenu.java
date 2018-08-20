@@ -1,14 +1,8 @@
 package view.menu;
 
-import java.util.Timer;
-import java.util.TimerTask;
-
 import controller.GameDifficult;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.HPos;
-import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -16,7 +10,6 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
-import javafx.scene.text.Text;
 import utilities.Constants;
 import view.AbstractScene;
 import view.View;
@@ -51,16 +44,15 @@ public class OptionMenu extends AbstractScene {
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
         fpsOpt.getItems().addAll(60, 30, 15);
         final Button save = new Button("SAVE");
-        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
-        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
         back.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         save.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         resLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
-        resOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
+        resOpt.prefWidthProperty().bind(this.widthProperty().divide(5.0));
         difLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
-        difOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
+        difOpt.prefWidthProperty().bind(this.widthProperty().divide(5.0));
         fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
-        fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
+        fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(5.0));
         pane.hgapProperty().bind(this.widthProperty().divide(10));
         pane.vgapProperty().bind(this.heightProperty().divide(20));
         title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(6)));

@@ -2,8 +2,6 @@ package view.menu;
 
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
-import javafx.beans.property.DoubleProperty;
-import javafx.beans.property.SimpleDoubleProperty;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.control.Button;
@@ -50,8 +48,8 @@ public class EndMenu extends AbstractScene {
         gameOver.setId("gameOverImage");
         gameOver.setFitHeight(height / 10);
         gameOver.setFitWidth(width);
-        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
-        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+        //DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
         pointsLabel.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(8)));
         pointsLabel.setPadding(new Insets(height/10, 0, 0, 0));
         mainMenu.prefWidthProperty().bind(this.widthProperty().divide(3.0));
