@@ -27,6 +27,11 @@ public interface Controller {
     void resumeGame();
 
     /**
+     * get leaderboard manager object.
+     * @return leaderboard manager
+     */
+    LeaderboardManager getLeaderboardManager();
+    /**
      * set the difficult.
      * @param diff 
      */

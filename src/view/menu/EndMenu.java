@@ -1,6 +1,5 @@
 package view.menu;
 
-import controller.LeaderboardManagerImpl;
 import javafx.application.Platform;
 import javafx.beans.binding.Bindings;
 import javafx.geometry.Insets;
@@ -72,7 +71,7 @@ public class EndMenu extends AbstractScene {
         save.setOnAction(e -> {
             if (!username.getText().isEmpty()) {
                 bottomBox.setVisible(true);
-                LeaderboardManagerImpl.get().addScore(new Pair<>(username.getText(), points));
+                view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
                 save.setDisable(true);
                 username.clear();
             }
@@ -85,9 +84,9 @@ public class EndMenu extends AbstractScene {
     public void initialize() { 
         save.setDisable(false);
         bottomBox.setVisible(false);
-        points = LeaderboardManagerImpl.get().getPartialScore();
+        points = view.getController().getLeaderboardManager().getPartialScore();
         pointsLabel.setText(String.valueOf(points));
-        if (LeaderboardManagerImpl.get().checkScore(points)) {
+        if (view.getController().getLeaderboardManager().checkScore(points)) {
             inputBox.setVisible(true);
         } else {
             inputBox.setVisible(false);

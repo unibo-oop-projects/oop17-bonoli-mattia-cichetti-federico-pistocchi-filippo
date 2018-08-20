@@ -13,9 +13,9 @@ import java.util.List;
 import utilities.Pair;
 
 /**
- * Class to manage the leaderboard. Implements pattern singleton.
+ * Class to manage the leaderboard.
  */
-public final class LeaderboardManagerImpl implements LeaderboardManager {
+public class LeaderboardManagerImpl implements LeaderboardManager {
 
     /**
      * Max number of score to manage.
@@ -25,28 +25,17 @@ public final class LeaderboardManagerImpl implements LeaderboardManager {
      * leaderboard file path.
      */
     public static final String FILE_PATH = System.getProperty("user.dir") + System.getProperty("file.separator") + "leaderboard.dat";
-    private static LeaderboardManager instance;
+
     private List<Pair<String, Integer>> scoreList;
     private boolean isModified;
     private int partialScore;
-    static {
-        if (instance == null) {
-            instance = new LeaderboardManagerImpl();
-        }
-    }
     /**
      * public constructor that initialize the object.
      */
-    private LeaderboardManagerImpl() {
+    public LeaderboardManagerImpl() {
         scoreList = new LinkedList<>();
         isModified = false;
         readDataFromFile();
-    }
-    /**
-     * @return singleton instance.
-     */
-    public static LeaderboardManager get() {
-        return instance;
     }
     /**
      * @return the score list as UnmodifiableList.
