@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import javafx.application.Platform;
 import model.lane.LaneWithObstacles;
 import utilities.Constants;
 import model.GameLogic;
@@ -91,7 +93,7 @@ public class GameLoop extends Thread {
                         game.detachObservers();
                         observers.clear();
                         leaderboardManager.setPartialScore(game.getScoreManager().getScore());
-                        view.changeScene(GameScreen.ENDMENU).initialize();
+                        Platform.runLater(() -> view.changeScene(GameScreen.ENDMENU).initialize());
                         this.stopGameLoop();
                     }
                     lag -= timePerUpdate;
