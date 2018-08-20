@@ -40,10 +40,10 @@ public class GameScene extends AbstractGameScene {
     private static final double CORNER_OFFSET = 3.0;
     private static final double LIVES_OFFSET = 5.0;
     private static final double LIVES_DIMENSION = 20.0;
-    private static final double BUTTONS_DIMENSION = 10.0;
+    private static final double BUTTONS_WIDTH_MULTIPLIER = 50.0;
+    private static final double BUTTONS_HEIGHT_MULTIPLIER = 55.0;
     private static final double INSETS_TOP = 15;
     private static final double BASE_INSET = 25;
-    private static final double TIMER_LENGTH = 200;
     private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
 //Global variables
@@ -87,10 +87,10 @@ public class GameScene extends AbstractGameScene {
         try {
             final ImageView pauseImg = getImageView(getImage("/ico/pause.png"));
             final ImageView startImg = getImageView(getImage("/ico/start.png"));
-            pauseImg.setFitHeight(BUTTONS_DIMENSION);
-            pauseImg.setFitWidth(BUTTONS_DIMENSION);
-            startImg.setFitHeight(BUTTONS_DIMENSION);
-            startImg.setFitWidth(BUTTONS_DIMENSION);
+            pauseImg.setFitHeight(height / BUTTONS_HEIGHT_MULTIPLIER);
+            pauseImg.setFitWidth(width / BUTTONS_WIDTH_MULTIPLIER);
+            startImg.setFitHeight(height / BUTTONS_HEIGHT_MULTIPLIER);
+            startImg.setFitWidth(width / BUTTONS_WIDTH_MULTIPLIER);
             pause.setGraphic(pauseImg);
             run.setGraphic(startImg);
         } catch (FileNotFoundException e) {
@@ -108,7 +108,7 @@ public class GameScene extends AbstractGameScene {
         timeGrid.setHgap(10);
         //ProgressBar will show the correct remaining time
         timer = new ProgressBar();
-        timer.setPrefWidth(TIMER_LENGTH);
+        timer.setPrefWidth(width / 4);
         Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
