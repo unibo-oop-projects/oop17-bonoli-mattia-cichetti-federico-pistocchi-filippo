@@ -40,6 +40,9 @@ public interface LeaderboardManager {
      * @return last score.
      */
     int getPartialScore();
-
+    /**
+     * set point obtained after gameover.
+     * @param points for new score
+     */
     void setPartialScore(int points);
 }

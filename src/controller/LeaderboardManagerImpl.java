@@ -21,7 +21,6 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
      * Max number of score to manage.
      */
     public static final int MAX_SCORE_NUMBER = 5;
-    private int partialScore;
     /**
      * leaderboard file path.
      */
@@ -29,7 +28,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
 
     private List<Pair<String, Integer>> scoreList;
     private boolean isModified;
-
+    private int partialScore;
     /**
      * public constructor that initialize the object.
      */
@@ -39,15 +38,15 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         readDataFromFile();
     }
     /**
-     * @return the list as Unmodifiable.
+     * @return the score list as UnmodifiableList.
      */
     public List<Pair<String, Integer>> getScoreList() {
         return Collections.unmodifiableList(scoreList);
     }
 
     /**
-     * add new score to the list.
-     * @param score to add.
+     * add new score to the list and remove the last score if are more than MAX_SCORE_NUMBER.
+     * @param score to be added.
      */
     public void addScore(final Pair<String, Integer> score) {
         if (scoreList.size() < MAX_SCORE_NUMBER) {
@@ -69,7 +68,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         scoreList.clear();
     }
     /**
-     * write the leaderboard to file.
+     * write the leaderboard state to file.
      */
     public void updateFile() {
         if (isModified) {
@@ -84,9 +83,9 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
             isModified = false;
         }
     }
-    @Override
+
     /**
-     * check if the new score is in the top N score.
+     * check if the new score is in the top MAX_SCORE_NUMBER score.
      * @param s new score to check
      * @return true if could be added in list, false otherwise
      */
@@ -99,12 +98,17 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         }
         return false;
     }
-    @Override
+    /**
+     * @return the last score obtained after game over.
+     */
     public int getPartialScore() {
         return partialScore;
     }
 
-    @Override
+    /**
+     * save the points obtained, to be memorized in the list is must have an username.
+     * @param points obtained
+     */
     public void setPartialScore(final int points) {
         this.partialScore = points;
     }
@@ -114,9 +118,6 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
             while (d.available() > 0) {
                 scoreList.add(new Pair<String, Integer>(d.readUTF(), d.readInt()));
             }
-        } catch (FileNotFoundException e) {
-        } catch (IOException e) {
-        }
+        } catch (IOException e) { } 
     }
-    
 }
