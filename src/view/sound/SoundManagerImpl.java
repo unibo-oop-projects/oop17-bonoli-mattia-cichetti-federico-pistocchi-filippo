@@ -34,8 +34,9 @@ public class SoundManagerImpl implements SoundManager {
         /****** PERSONAL SETTINGS ******/
         links.get(GameScreen.ENDMENU).setCycleCount(1);
         this.winFanfare = new MediaPlayer(new Media(this.getClass().getResource("/sound/win.mp3").toExternalForm()));
+        this.winFanfare.setOnEndOfMedia(() -> winFanfare.stop());
         Platform.runLater(() -> v.getController().getGameLogic().registerAdvancedObserver(i -> playWin()));
-
+        
         currentlyPlaying = Optional.empty();
     }
 
@@ -62,10 +63,10 @@ public class SoundManagerImpl implements SoundManager {
         Thread winPlayer = new Thread(() -> {
             if (currentlyPlaying.isPresent()) {
                 currentlyPlaying.get().stop();
-                winFanfare.play();
-                if (!currentlyPlaying.get().equals(links.get(GameScreen.ENDMENU))) {
-                    play(GameScreen.GAME);
-                }
+            }
+            winFanfare.play();
+            if (!currentlyPlaying.get().equals(links.get(GameScreen.ENDMENU))) {
+                play(GameScreen.GAME);
             }
         });
         winPlayer.start();
