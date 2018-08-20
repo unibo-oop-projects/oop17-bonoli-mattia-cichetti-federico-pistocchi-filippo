@@ -26,11 +26,11 @@ public class GameLoop extends Thread {
     private static final int NS_PER_MS = 1000000;
     private static final int UPDATES_PER_SECOND = 25;
  
-    private int fps;
+    private final int fps;
     private final View view;
     private volatile State state;
     private final GameLogic game;
-    private GameDifficult diff;
+    private final GameDifficult diff;
     private final Set<GameObserver> observers;
     private final LeaderboardManager leaderboardManager;
     private final ModManager modManager;

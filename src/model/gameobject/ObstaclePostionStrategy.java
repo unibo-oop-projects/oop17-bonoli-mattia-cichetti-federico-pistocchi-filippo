@@ -13,8 +13,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
 
     private static final String ERROR_MESSAGE = "Must use TurtlePositionStrategy to manages turtle centers.";
     private static final double MIN_DISTANCE = 15.0;
-    private static final int RANDOM_DISTANCE = 5;
-
+    private static final int RANDOM_DISTANCE_RANGE = 5;
 
     private final GameObjectType obstacleType;
     private final double distance;
@@ -30,7 +29,7 @@ public class ObstaclePostionStrategy implements CentersIterator {
             throw new UnsupportedOperationException(ObstaclePostionStrategy.ERROR_MESSAGE);
         }
         this.obstacleType = obstacleType;
-        this.distance = new Random().nextInt(RANDOM_DISTANCE) + MIN_DISTANCE;
+        this.distance = new Random().nextInt(RANDOM_DISTANCE_RANGE) + MIN_DISTANCE;
         this.numberOfObstacleCreated = 0;
         this.calculateNext();
     }

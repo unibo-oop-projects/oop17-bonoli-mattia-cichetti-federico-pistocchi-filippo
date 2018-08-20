@@ -43,7 +43,7 @@ public final class WorldImpl implements World { //NOPMD
 
 
     /**
-     * This is a pattern builder for the class world.
+     * This is a pattern Builder for the class world.
      * The correct way to build world is:
      * 1 safe lane
      * 5 street
@@ -158,6 +158,11 @@ public final class WorldImpl implements World { //NOPMD
             return l;
         }
 
+        /**
+         * Create a turtle set with the following parameters.
+         * @param groupBy is the number of turtle in a group.
+         * @return the obstacle set.
+         */
         private List<GameObject> createTurtleSet(final int groupBy) {
             this.obstacleStrategy = new TurtlePositionStrategy(groupBy);
             final List<GameObject> l = new LinkedList<>();

@@ -40,7 +40,8 @@ public class TurtlePositionStrategy implements CentersIterator {
     @Override
     public boolean hasNext() {
         if (this.calculatedOfGroup == 0) {
-            return (GameObjectType.TURTLE.getWidth() / 2 * (multiplier + (2 * (groupBy - 1))) + distance * (numberOfGroup - 1)) + GameObjectType.TURTLE.getWidth() / 2 <= (Constants.WORLD_RIGHT_LIMIT - GameObjectType.TURTLE.getWidth());
+            return (GameObjectType.TURTLE.getWidth() / 2 * (multiplier + (2 * (groupBy - 1))) + distance * (numberOfGroup - 1)) + GameObjectType.TURTLE.getWidth() / 2 
+                    <= (Constants.WORLD_RIGHT_LIMIT - GameObjectType.TURTLE.getWidth());
         } else {
             return true;
         }

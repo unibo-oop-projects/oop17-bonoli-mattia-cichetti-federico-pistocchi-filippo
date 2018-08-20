@@ -10,11 +10,11 @@ import view.View;
 public class ControllerImpl implements Controller {
 
     private final LeaderboardManager lm;
-    private View view;
+    private final View view;
     private GameLoop gameLoop;
     private int fps = Constants.FPS_DEFAULT;
     private GameDifficult diff = Constants.DIFF_DEFAULT;
-    private GameLogic game;
+    private final GameLogic game;
 
     /**
      * @param v View

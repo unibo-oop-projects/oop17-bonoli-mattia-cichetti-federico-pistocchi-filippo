@@ -13,17 +13,17 @@ import model.mod.ModType;
 public final class Constants {
 
     /**
-     * default difficult setting.
+     * Default difficult setting.
      */
     public static final GameDifficult DIFF_DEFAULT = GameDifficult.EASY;
 
     /**
-     * default fps setting.
+     * Default fps setting.
      */
     public static final int FPS_DEFAULT = 60;
 
     /**
-     * The left border of the field.
+     * The left limit of the field.
      */
     public static final double WORLD_LEFT_LIMIT = 0.0;
 
@@ -38,12 +38,12 @@ public final class Constants {
     public static final int WORLD_NUMBER_OF_LANE = 13;
 
     /**
-     * number of roads in the world.
+     * Number of roads in the world.
      */
     public static final int WORLD_NUMBER_OF_ROADS = 5;
 
     /**
-     * starting time.
+     * Starting time.
      */
     public static final int STARTING_GAME_TIME = 120;
 
