@@ -41,12 +41,12 @@ public class LeaderboardMenu extends AbstractScene {
         final Button reset = new Button("RESET");
         scoreBox = new VBox();
         final HBox btnBox = new HBox(back, reset);
-        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
-        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+       // DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
+       // pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
         back.prefWidthProperty().bind(this.widthProperty().divide(3.0));
         reset.prefWidthProperty().bind(this.widthProperty().divide(3.0));
         title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(7)));
-        scoreBox.spacingProperty().bind(this.heightProperty().divide(10));
+        scoreBox.spacingProperty().bind(this.heightProperty().divide(11));
         btnBox.spacingProperty().bind(this.widthProperty().divide(10));
         btnBox.setPadding(new Insets(0, 0, height/15, 0));
         scoreBox.getChildren().addAll(labels);

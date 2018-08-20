@@ -45,18 +45,17 @@ public class MainMenu extends AbstractScene {
         final Button credits = new Button("CREDITS");
         final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
-        DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(31.0).get());
-        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
-        start.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        options.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        leaderboard.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        exit.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        credits.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        rules.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        start.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        options.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        leaderboard.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        exit.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        credits.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        rules.prefWidthProperty().bind(this.widthProperty().divide(3.0));
         image.setId("menuImage");
         image.setFitHeight(height / 10);
         image.setFitWidth(width);
         image.setTranslateY(height / 10);
+        image.setTranslateX(width / 35);
         box.setSpacing(height / 15);
         box.setAlignment(Pos.CENTER);
         box.setId("main-menu-box");
@@ -84,6 +83,7 @@ public class MainMenu extends AbstractScene {
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.setMinWidth(Region.USE_PREF_SIZE);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
+            dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
             creditsAlert.setTitle("CREDITS");
             creditsAlert.setHeaderText("AUTHORS");
             creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolo");
@@ -96,6 +96,7 @@ public class MainMenu extends AbstractScene {
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.setMinWidth(650);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
+            dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
             rulesAlert.setTitle("INSTRUCTION");
             rulesAlert.setHeaderText("Commands:\nWASD to move the frog\nF1 to enter GOD MODE (no collisions)");
             rulesAlert.setContentText("Try to avoid cars and get to the safe "

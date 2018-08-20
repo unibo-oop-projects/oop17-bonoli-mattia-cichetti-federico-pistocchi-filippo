@@ -1,5 +1,8 @@
 package view.menu;
 
+import java.util.Timer;
+import java.util.TimerTask;
+
 import controller.GameDifficult;
 import javafx.beans.binding.Bindings;
 import javafx.beans.property.DoubleProperty;
@@ -38,7 +41,7 @@ public class OptionMenu extends AbstractScene {
         final Label saved = new Label("SAVED");
         final Label title = new Label("OPTIONS");
         final Button back = new Button("MENU");
-        final Label resLabel = new Label("Resizable Window (glitches may happen!)");
+        final Label resLabel = new Label("Resizable Window");
         final CheckBox resOpt = new CheckBox();
         resOpt.setSelected(false);
         final Label difLabel = new Label("Difficulty Level");
@@ -52,13 +55,13 @@ public class OptionMenu extends AbstractScene {
         pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
         back.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         save.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        resLabel.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        resLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
         resOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
-        difLabel.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        difLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
         difOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
-        fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(4.0));
+        fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
         fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(6.5));
-        pane.hgapProperty().bind(this.widthProperty().divide(3));
+        pane.hgapProperty().bind(this.widthProperty().divide(10));
         pane.vgapProperty().bind(this.heightProperty().divide(20));
         title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(6)));
         mainPane.setTop(title);
