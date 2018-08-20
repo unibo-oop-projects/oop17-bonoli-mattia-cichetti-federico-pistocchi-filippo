@@ -8,7 +8,6 @@ import javafx.application.Platform;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import view.View;
-import view.ViewImpl;
 import view.ViewImpl.GameScreen;
 
 /**
@@ -66,18 +65,13 @@ public class SoundManager {
         Thread winPlayer = new Thread(() -> {
             if (currentlyPlaying.isPresent()) {
                 currentlyPlaying.get().stop();
-                currentlyPlaying = Optional.of(winFanfare);
-                currentlyPlaying.get().play();
-                try {
-                    Thread.sleep((long) winFanfare.getTotalDuration().toMillis());
-                } catch (Exception e) {
+                winFanfare.play();
+                if (!currentlyPlaying.get().equals(links.get(GameScreen.ENDMENU))) {
+                    play(GameScreen.GAME);
                 }
             }
         });
         winPlayer.start();
-        if (currentlyPlaying.get().equals(winFanfare)) {
-            play(GameScreen.GAME);
-        }
     }
 
     /**
