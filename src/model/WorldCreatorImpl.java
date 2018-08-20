@@ -17,17 +17,17 @@ import utilities.Constants;
  */
 public class WorldCreatorImpl implements WorldCreator {
 
-    private static final int MIN_SPEED = 5;
-    private static final int MAX_SPEED = 15;
+    private static final int MIN_SPEED = 10;
+    private static final int MAX_SPEED = 20;
     private static final int MIN_OBST = 2;
-    private static final int MAX_OBST = 5;
+    private static final int MAX_OBST = 6;
     private static final int MAX_TURTLE = 4;
     private Random rand;
     private List<GameObjectType> riverObst;
     private List<GameObjectType> roadObst;
-    private int fps;
+    private int ups;
     private GameDifficult diff = Constants.DIFF_DEFAULT;
-
+    private boolean direction;
     /**
      * constructor.
      */
@@ -35,6 +35,7 @@ public class WorldCreatorImpl implements WorldCreator {
         rand = new Random();
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
+        direction = false;
         for (GameObjectType t : GameObjectType.values()) {
             if (t.getBaseType() == ObstacleBaseType.LOG) {
                 riverObst.add(t);
@@ -62,7 +63,7 @@ public class WorldCreatorImpl implements WorldCreator {
         return builder.build();
     }
     /**
-     * set difficult, to calculate world creation.
+     * set difficult to calculate world creation.
      * @param d difficult
      */
     @Override
@@ -70,12 +71,12 @@ public class WorldCreatorImpl implements WorldCreator {
         this.diff = d;
     }
     /**
-     * set the game fsp to calculate appropriate obstacle speed.
-     * @param fps frequence of updates
+     * set the game updates per second to calculate appropriate obstacle speed.
+     * @param ups frequence of updates
      */
     @Override
-    public void setFPS(final int fps) {
-        this.fps = fps;
+    public void setUPS(final int ups) {
+        this.ups = ups;
     }
     /**
      * return a random number in range.
@@ -84,16 +85,17 @@ public class WorldCreatorImpl implements WorldCreator {
      * @return random in range
      */
     private int getRandomInRange(final int lower, final int upper) {
-        return rand.nextInt(upper - lower) + lower;
+        return rand.nextInt((upper - lower) + 1) + lower;
     }
     /**
      * generate a random speed: the sign determines the direction of movement.
-     * if the generated speed is 0, it adds the min speed value and choose a random direction (-1, 1).
-     * (1d /fps) ensure synchronization with gameloop ticks;
+     * every time the function is called it change direction.
+     * it uses ups to determine the amount of space to advance per tick.
      * @return random double
      */
     private double getRandomSpeed() {
-        return ((MIN_SPEED + rand.nextInt(MAX_SPEED - MIN_SPEED + 1)) * (rand.nextBoolean() ? -1 : 1)) * (1d / fps) * diff.getSpeedMultiplier();
+        direction = !direction;
+        return getRandomInRange(MIN_SPEED, MAX_SPEED) * (direction ? -1 : 1) * (1d / ups) * diff.getSpeedMultiplier();
     }
 
 }

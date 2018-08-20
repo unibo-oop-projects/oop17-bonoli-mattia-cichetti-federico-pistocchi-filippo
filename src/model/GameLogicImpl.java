@@ -49,8 +49,8 @@ public class GameLogicImpl implements GameLogic {
  
     /**/
     @Override
-    public void initializeGame(final int fps) {
-        worldCreator.setFPS(fps);
+    public void initializeGame(final int ups) {
+        worldCreator.setUPS(ups);
         worldCreator.setDifficult(diff);
         world = worldCreator.createWorld();
         frog = new Frog(world, STARTING_LANE, 1.0, GameObjectType.FROG.create(STARTING_WIDTH));

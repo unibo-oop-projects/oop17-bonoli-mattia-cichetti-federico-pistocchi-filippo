@@ -16,9 +16,9 @@ import utilities.GameObserver;
 public interface GameLogic {
     /**
      * initialize game: create the starting world, set the frog position and the timer.
-     * @param fps to be displayed
+     * @param ups to be displayed
      */
-    void initializeGame(int fps);
+    void initializeGame(int ups);
     /**
      * updates all game objects, to be called every frame in gameloop.
      */

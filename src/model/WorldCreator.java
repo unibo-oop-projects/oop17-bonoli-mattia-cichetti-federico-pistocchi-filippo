@@ -18,9 +18,9 @@ public interface WorldCreator {
      */
     void setDifficult(GameDifficult d);
     /**
-     * set the fps displayed.
-     * @param fps to be used in speed calculation.
+     * set the updates per second calculated.
+     * @param ups to be used in speed calculation.
      */
-    void setFPS(int fps);
+    void setUPS(int ups);
  
 }
