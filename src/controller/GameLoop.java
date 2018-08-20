@@ -22,7 +22,6 @@ public class GameLoop extends Thread {
         READY, RUNNING, PAUSED, STOPPED
     }
 
-    private static final Integer PLACEHOLDER = 0;
     private static final int NS_PER_SECOND = 1000000000;
     private static final int NS_PER_MS = 1000000;
     private static final int UPDATES_PER_SECOND = 25;
@@ -132,7 +131,7 @@ public class GameLoop extends Thread {
                 view.updateLives(game.getFrog().getLives());
                 view.updateScore(game.getScoreManager().getScore());
                 //update observers
-                observers.forEach(o -> o.update(PLACEHOLDER));
+                observers.forEach(o -> o.update(null));
                 current = System.nanoTime();
                 try {
                     if (current - startingTime < timePerFrame) {
