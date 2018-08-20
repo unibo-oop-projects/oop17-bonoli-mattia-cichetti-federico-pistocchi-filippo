@@ -14,35 +14,42 @@ import utilities.GameObserver;
  * public interface for game logic class.
  */
 public interface GameLogic {
+
     /**
      * initialize game: create the starting world, set the frog position and the timer.
      * @param ups to be displayed
      */
     void initializeGame(int ups);
+
     /**
      * updates all game objects, to be called every frame in gameloop.
      */
     void update();
+
     /**
      * check if game is over.
      * @return true if game is ended or false otherwise
      */
     boolean gameOver();
+
     /**
      * get the user input.
      * @param input received
      */
     void registerInput(Optional<KeyCode> input);
+
     /**
      * decrease time of toDec sec.
      * @param toDec seconds to remove to the timer
      */
     void advanceTime(int toDec);
+
     /**
      * getter for remaining time.
      * @return time left
      */
     int getTime();
+
     /**
      * set difficult for world building.
      * @param d difficult
@@ -60,6 +67,7 @@ public interface GameLogic {
      * @return frog
      */
     Frog getFrog();
+
     /**
      * Default getter for the ScoreManager.
      * @return scoreManager

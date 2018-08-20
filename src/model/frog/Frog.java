@@ -12,6 +12,8 @@ import utilities.Direction;
  */
 public class Frog extends GameObjDecorator {
 
+    private static final double LATERAL_MOVEMENT_VALUE = 7.0;
+
     private final World world;
     private Direction facing = Direction.FACING_UP;
     private boolean cheating = false;
@@ -19,7 +21,7 @@ public class Frog extends GameObjDecorator {
     /**
      * The amount the frog will move horizontally every input.
      */
-    private double lateralMovementValue = 7.0;
+    private double lateralMovementValue = LATERAL_MOVEMENT_VALUE;
     /**
      * The amount the frog will move vertically every input.
      */

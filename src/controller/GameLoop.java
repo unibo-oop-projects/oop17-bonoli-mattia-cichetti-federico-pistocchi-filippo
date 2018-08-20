@@ -32,7 +32,6 @@ public class GameLoop extends Thread {
     private final View view;
     private volatile State state;
     private final GameLogic game;
-    private final GameDifficult diff;
     private final Set<GameObserver> observers;
     private final LeaderboardManager leaderboardManager;
     private final ModManager modManager;
@@ -45,13 +44,13 @@ public class GameLoop extends Thread {
      * @param lm leaderboard manager
      */
     public GameLoop(final int fps, final View v, final GameDifficult d, final GameLogic g, final LeaderboardManager lm) {
+        super();
         this.fps = fps;
         view = v;
         state = State.READY;
         game = g;
-        diff = d;
         leaderboardManager = lm;
-        game.setDifficult(diff);
+        game.setDifficult(d);
         observers = new HashSet<>();
         this.modManager = new ModManagerImpl(this, 100);
     }
@@ -63,9 +62,9 @@ public class GameLoop extends Thread {
         System.out.println("game loop started");
         int counter = 0;
         //maximum time between two renderings
-        long timePerFrame = NS_PER_SECOND / fps;
+        final long timePerFrame = NS_PER_SECOND / fps;
         //maximum time between two logic updates
-        long timePerUpdate = NS_PER_SECOND / UPDATES_PER_SECOND;
+        final long timePerUpdate = NS_PER_SECOND / UPDATES_PER_SECOND;
         //game time behind real time
         double lag = 0.0;
         long startingTime = System.nanoTime();
@@ -75,7 +74,7 @@ public class GameLoop extends Thread {
                 //game is active
                 long current = System.nanoTime();
                 //time passed between two loop
-                long timeElapsed = current - startingTime;
+                final long timeElapsed = current - startingTime;
                 lag += timeElapsed;
                 startingTime = current;
                 //input handling
@@ -99,8 +98,8 @@ public class GameLoop extends Thread {
                     lag -= timePerUpdate;
                 }
                 //building entities to be drawn
-                List<ViewableEntity> entityToDraw = new ArrayList<>();
-                List<ViewableEntity> densToDraw = new ArrayList<>();
+                final List<ViewableEntity> entityToDraw = new ArrayList<>();
+                final List<ViewableEntity> densToDraw = new ArrayList<>();
                 for (int l = 0; l < game.getWorld().getLane().size(); l++) {
                     final int lane = l;
                     if (game.getWorld().getLane().get(lane) instanceof LaneWithObstacles) {

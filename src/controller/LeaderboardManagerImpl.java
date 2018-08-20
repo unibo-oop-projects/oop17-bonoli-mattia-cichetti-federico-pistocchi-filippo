@@ -75,7 +75,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
     public void updateFile() {
         if (isModified) {
             try (DataOutputStream d = new DataOutputStream(new FileOutputStream(FILE_PATH))) {
-                for (Pair<String, Integer> s : scoreList) {
+                for (final Pair<String, Integer> s : scoreList) {
                     d.writeUTF(s.getX());
                     d.writeInt(s.getY());
                 }

@@ -22,12 +22,13 @@ public class WorldCreatorImpl implements WorldCreator {
     private static final int MIN_OBST = 2;
     private static final int MAX_OBST = 6;
     private static final int MAX_TURTLE = 4;
-    private Random rand;
-    private List<GameObjectType> riverObst;
-    private List<GameObjectType> roadObst;
+    private final Random rand;
+    private final List<GameObjectType> riverObst;
+    private final List<GameObjectType> roadObst;
     private int ups;
     private GameDifficult diff = Constants.DIFF_DEFAULT;
     private boolean direction;
+
     /**
      * constructor.
      */
@@ -36,7 +37,7 @@ public class WorldCreatorImpl implements WorldCreator {
         riverObst = new ArrayList<>();
         roadObst = new ArrayList<>();
         direction = false;
-        for (GameObjectType t : GameObjectType.values()) {
+        for (final GameObjectType t : GameObjectType.values()) {
             if (t.getBaseType() == ObstacleBaseType.LOG) {
                 riverObst.add(t);
             } else if (t.getBaseType() == ObstacleBaseType.VEHICLE) {
@@ -44,12 +45,13 @@ public class WorldCreatorImpl implements WorldCreator {
             }
         }
     }
+
     /**
      * creates a new randomic world.
      * @return new world.
      */
     public World createWorld() {
-        WorldImpl.Builder builder = new WorldImpl.Builder();
+        final WorldImpl.Builder builder = new WorldImpl.Builder();
         builder.addSafeLane();
         Collections.shuffle(roadObst);
         roadObst.stream().limit(Constants.WORLD_NUMBER_OF_ROADS).forEach(o -> builder.addStreet(getRandomSpeed(), o, (int) (getRandomInRange(MIN_OBST, MAX_OBST) * diff.getRoadObstacleMultiplier())));
@@ -62,6 +64,7 @@ public class WorldCreatorImpl implements WorldCreator {
         .addEndLane();
         return builder.build();
     }
+
     /**
      * set difficult to calculate world creation.
      * @param d difficult
@@ -70,6 +73,7 @@ public class WorldCreatorImpl implements WorldCreator {
     public void setDifficult(final GameDifficult d) {
         this.diff = d;
     }
+
     /**
      * set the game updates per second to calculate appropriate obstacle speed.
      * @param ups frequence of updates
@@ -78,6 +82,7 @@ public class WorldCreatorImpl implements WorldCreator {
     public void setUPS(final int ups) {
         this.ups = ups;
     }
+
     /**
      * return a random number in range.
      * @param lower bound
@@ -87,6 +92,7 @@ public class WorldCreatorImpl implements WorldCreator {
     private int getRandomInRange(final int lower, final int upper) {
         return rand.nextInt((upper - lower) + 1) + lower;
     }
+
     /**
      * generate a random speed: the sign determines the direction of movement.
      * every time the function is called it change direction.

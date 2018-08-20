@@ -21,8 +21,10 @@ import utilities.GameObserver;
  *
  */
 public class GameLogicImpl implements GameLogic {
+
     private static final int STARTING_LANE = 0;
     private static final int STARTING_LIVES = 3;
+
     /**
      * starting width, default is half lane.
      */
@@ -75,13 +77,11 @@ public class GameLogicImpl implements GameLogic {
             advanceLevel();
         }
     }
+
     /**/
     @Override
     public boolean gameOver() {
-        if (frog.getLives() <= 0 || gameTime <= 0) {
-            return true;
-        }
-        return false;
+        return this.frog.getLives() <= 0 || this.gameTime <= 0;
     }
  
     private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
@@ -123,6 +123,7 @@ public class GameLogicImpl implements GameLogic {
  
  
     }
+
     /**/
     @Override
     public void registerInput(final Optional<KeyCode> input) {
@@ -130,7 +131,7 @@ public class GameLogicImpl implements GameLogic {
             inputHandler.invoke(frog, input);
         }
     }
- 
+
     /**
     *
     */
@@ -149,11 +150,13 @@ public class GameLogicImpl implements GameLogic {
         frog.setLives(STARTING_LIVES);
         score.setDifficult(diff);
     }
+
     /**/
     @Override
     public void advanceTime(final int toDec) {
        gameTime -= toDec;
     }
+
     /**/
     @Override
     public int getTime() {

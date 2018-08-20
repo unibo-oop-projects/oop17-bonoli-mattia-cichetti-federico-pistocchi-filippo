@@ -79,7 +79,7 @@ public class ModEntity implements ModObstacle {
         if (getClass() != obj.getClass()) {
             return false;
         }
-        ModEntity other = (ModEntity) obj;
+        final ModEntity other = (ModEntity) obj;
         if (base == null) {
             if (other.base != null) {
                 return false;
@@ -87,9 +87,6 @@ public class ModEntity implements ModObstacle {
         } else if (!base.equals(other.base)) {
             return false;
         }
-        if (modType != other.modType) {
-            return false;
-        }
-        return true;
+        return modType == other.modType;
     }
 }
