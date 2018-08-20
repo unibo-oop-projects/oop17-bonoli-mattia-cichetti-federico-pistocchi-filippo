@@ -83,21 +83,12 @@ public class GameLogicImpl implements GameLogic {
  
     private void checkCollision() {                                              //Same name as FrogCollision's method, could cause confusion
 
-        final FrogCollision collisions = new FrogCollision(frog, world);
+        final FrogCollision collision = new FrogCollision(frog, world);
 
         boolean endLaneHit = false;
 
-        final Optional<GameObject> denHit = collisions.denReached();
-        FrogCollision collision = new FrogCollision(frog, world);
+        final Optional<GameObject> denHit = collision.denReached();
 
-        if (collision.checkCollision() && !frog.isCheating()) {
-            //remove life
-            frog.setLives(frog.getLives() - 1);
-            frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
-            //decrease score
-            score.frogDies();
-            //if frog life == 0
-        }
         if (denHit.isPresent()) {
             world.getDen().remove(denHit.get());
             //reset frog
