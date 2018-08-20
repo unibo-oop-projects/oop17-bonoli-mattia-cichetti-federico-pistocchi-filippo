@@ -79,9 +79,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
                     d.writeUTF(s.getX());
                     d.writeInt(s.getY());
                 }
-            } catch (FileNotFoundException e) {
-            } catch (IOException e) {
-            }
+            } catch (IOException e) { } 
             isModified = false;
         }
     }
