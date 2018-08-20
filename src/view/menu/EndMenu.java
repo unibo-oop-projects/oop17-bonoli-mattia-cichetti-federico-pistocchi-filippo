@@ -33,22 +33,23 @@ public class EndMenu extends AbstractScene {
      */
     public EndMenu(final double width, final double height, final View v) {
         super(new BorderPane(), width, height);
-        view = v;
         final BorderPane pane = (BorderPane) getRoot();
-        pointsLabel = new Label();
         final ImageView gameOver = new ImageView();
         final TextField username = new TextField();
-        save = new Button("SAVE");
         final Button leaderboardMenu = new Button("LEADERBOARD");
         final Button mainMenu = new Button("MENU");
         final Button exit = new Button("EXIT");
+        view = v;
+        pointsLabel = new Label();
+        save = new Button("SAVE");
         inputBox = new HBox(username, save);
         bottomBox = new HBox(leaderboardMenu, mainMenu);
         final VBox topBox = new VBox(gameOver, pointsLabel);
         gameOver.setId("gameOverImage");
         gameOver.setFitHeight(height / 10);
         gameOver.setFitWidth(width);
-        //DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(28.0).get());
+        gameOver.setTranslateX(width/35);
+        gameOver.setTranslateY(height/12);
         pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
         pointsLabel.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(8)));
         pointsLabel.setPadding(new Insets(height/10, 0, 0, 0));
@@ -68,10 +69,7 @@ public class EndMenu extends AbstractScene {
         leaderboardMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         mainMenu.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.MAINMENU));
         save.setOnAction(e -> {
-            if (username.getText().isEmpty()) {
-                //add notification
-                System.out.println("not value");
-            } else {
+            if (!username.getText().isEmpty()) {
                 bottomBox.setVisible(true);
                 view.getController().getLeaderboardManager().addScore(new Pair<>(username.getText(), points));
                 save.setDisable(true);
@@ -81,6 +79,7 @@ public class EndMenu extends AbstractScene {
         exit.setOnAction(e -> Platform.exit());
     }
 
+    /***/
     @Override
     public void initialize() { 
         save.setDisable(false);

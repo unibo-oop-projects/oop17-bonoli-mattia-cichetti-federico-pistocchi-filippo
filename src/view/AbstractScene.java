@@ -13,8 +13,13 @@ public abstract class AbstractScene extends Scene {
      * font size property.
      */
     protected DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(25.0).get());
-
-    public AbstractScene(Parent root, double width, double height) {
+    /**
+     * contructor for scene.
+     * @param root node of the scene
+     * @param width of the scene
+     * @param height of the scene
+     */
+    public AbstractScene(final Parent root, final double width, final double height) {
         super(root, width, height);
         this.getStylesheets().add((getClass().getResource("/style.css").toExternalForm()));
         root.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
