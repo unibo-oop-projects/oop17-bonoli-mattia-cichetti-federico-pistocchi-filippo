@@ -98,7 +98,6 @@ public class GameLoop extends Thread {
                     }
                     lag -= timePerUpdate;
                 }
-                double lagToBeRendered = lag / timePerUpdate;
                 //building entities to be drawn
                 List<ViewableEntity> entityToDraw = new ArrayList<>();
                 List<ViewableEntity> densToDraw = new ArrayList<>();
@@ -107,7 +106,7 @@ public class GameLoop extends Thread {
                     if (game.getWorld().getLane().get(lane) instanceof LaneWithObstacles) {
                         game.getWorld().getLane().get(lane).getObstacle().forEach(o -> {
                             entityToDraw.add(new ViewableEntity(o.getGameObjectType(), 
-                                                o.getCenter() + (game.getWorld().getLane().get(lane).getSpeed() * lagToBeRendered),
+                                                o.getCenter(),
                                                 lane, game.getWorld().getLane().get(lane)
                                                 .getSpeed() > 0 ? Direction.FACING_RIGHT : Direction.FACING_LEFT));
                         });
@@ -123,7 +122,7 @@ public class GameLoop extends Thread {
                                 Direction.FACING_RIGHT)));
 
                 entityToDraw.add(new ViewableEntity(game.getFrog().getGameObjectType(), 
-                        game.getFrog().getCenter() + (game.getFrog().getSpeed() * lagToBeRendered), 
+                        game.getFrog().getCenter(), 
                         game.getFrog().getOccupiedLane(), game.getFrog().getFacing()));
 
                 //drawing entities
