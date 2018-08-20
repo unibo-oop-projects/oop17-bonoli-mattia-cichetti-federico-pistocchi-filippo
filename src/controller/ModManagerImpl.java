@@ -30,7 +30,8 @@ public class ModManagerImpl implements ModManager {
     private int modsOnStage;
     private final Map<ModObstacle, Integer> activeMods;
     private final GameLogic game;
-    private final GameLoop g;
+    private final RunnableWithArgument showText;
+    private final Runnable cleartText;
 
     /**
      * Constructor that adds two listeners to GameLoop and CollisionManager components.
@@ -38,7 +39,8 @@ public class ModManagerImpl implements ModManager {
      * @param defaultModDelay The delay between the spawning of two mods. It changes with difficulty.
      */
     public ModManagerImpl(final GameLoop g, final int defaultModDelay) {
-        this.g = g;
+        showText = m ->  g.getView().setModText(m);
+        cleartText = () -> g.getView().clearModText();
         this.activeMods = new HashMap<>();
         g.registerObserver(i -> this.tick());
         g.getGame().registerObserver(m ->  this.activateMod((ModObstacle) m));
@@ -120,10 +122,14 @@ public class ModManagerImpl implements ModManager {
     }
 
     private void showOnView(final ModType m) {
-        g.getView().setModText(m.name());
+       showText.run(m.name());
     }
 
     private void clearView() {
-        g.getView().clearModText();
+       cleartText.run();
+    }
+
+    private interface RunnableWithArgument {
+        void run(String s);
     }
 }
