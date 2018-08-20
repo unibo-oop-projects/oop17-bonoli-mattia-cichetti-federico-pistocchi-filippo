@@ -141,6 +141,7 @@ public class GameLogicImpl implements GameLogic {
     *
     */
     private void advanceLevel() {
+        advanceObservers.forEach(o -> o.update(null));
         if (diff.equals(GameDifficult.EASY)) {
             diff = GameDifficult.NORMAL;
         } else if (diff.equals(GameDifficult.NORMAL)) {
@@ -153,7 +154,6 @@ public class GameLogicImpl implements GameLogic {
         gameTime = Constants.STARTING_GAME_TIME;
         frog.setLives(STARTING_LIVES);
         score.setDifficult(diff);
-        advanceObservers.forEach(o -> o.update(null));
     }
     /**/
     @Override

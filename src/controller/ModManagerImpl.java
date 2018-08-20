@@ -114,8 +114,7 @@ public class ModManagerImpl implements ModManager {
     /**/
     @Override
     public void clean() {
-        activeMods.entrySet().stream()
-                    .forEach(m -> m.getKey().getModType().getFixer().execute(game));
+        activeMods.entrySet().stream().forEach(m -> m.getKey().getModType().getFixer().execute(game));
         activeMods.clear();
         clearView();
     }
