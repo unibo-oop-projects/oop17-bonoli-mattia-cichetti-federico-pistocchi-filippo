@@ -10,11 +10,11 @@ import model.frog.Frog;
  */
 
 public class Invoker {
-    private MoveUp moveUp;
-    private MoveDown moveDown;
-    private MoveLeft moveLeft;
-    private MoveRight moveRight;
-    private Cheat cheat;
+    private final MoveUp moveUp;
+    private final MoveDown moveDown;
+    private final MoveLeft moveLeft;
+    private final MoveRight moveRight;
+    private final Cheat cheat;
 
     /**
      * 

@@ -32,13 +32,16 @@ public class GameLogicImpl implements GameLogic {
     private final Set<GameObserver> advanceObservers;
     private World world;
     private Frog frog;
-    private ScoreManager score;
+    private final ScoreManager score;
     private GameDifficult diff;
-    private WorldCreator worldCreator;
-    private Invoker inputHandler;
+    private final WorldCreator worldCreator;
+    private final Invoker inputHandler;
     private int gameTime;
 
 
+    /**
+     * 
+     */
     public GameLogicImpl() {
         inputHandler = new Invoker();
         score = new ScoreManagerImpl();

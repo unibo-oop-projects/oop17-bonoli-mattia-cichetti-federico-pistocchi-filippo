@@ -26,9 +26,10 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
      */
     public static final String FILE_PATH = System.getProperty("user.dir") + System.getProperty("file.separator") + "leaderboard.dat";
 
-    private List<Pair<String, Integer>> scoreList;
+    private final List<Pair<String, Integer>> scoreList;
     private boolean isModified;
     private int partialScore;
+
     /**
      * public constructor that initialize the object.
      */
@@ -37,6 +38,7 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         isModified = false;
         readDataFromFile();
     }
+
     /**
      * @return the score list as UnmodifiableList.
      */
