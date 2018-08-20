@@ -15,6 +15,7 @@ import view.menu.LeaderboardMenu;
 import view.menu.MainMenu;
 import view.menu.OptionMenu;
 import view.sound.SoundManager;
+import view.sound.SoundManagerImpl;
 
 import java.util.HashMap;
 import java.util.LinkedList;
@@ -83,7 +84,7 @@ public class ViewImpl implements View {
         Constants.TEXTURES.put(GameObjectType.FILLED_DEN, base + "textures/occupied_den.png");
 
         /***** SOUND MANAGER INITIALIZATION *****/
-        this.sounds = new SoundManager(this);
+        this.sounds = new SoundManagerImpl(this);
 
         /***** INPUTS INITIALIZATION *****/
         inputs = new LinkedList<>();
@@ -118,7 +119,7 @@ public class ViewImpl implements View {
             currentScene = scenes.get(s);
             if (s.equals(GameScreen.ENDMENU)) {
                 sounds.end();
-                sounds = new SoundManager(this);
+                sounds = new SoundManagerImpl(this);
             }
             sounds.play(s);
             Platform.runLater(() -> {
