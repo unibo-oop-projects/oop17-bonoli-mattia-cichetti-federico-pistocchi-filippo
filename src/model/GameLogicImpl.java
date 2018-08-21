@@ -95,7 +95,7 @@ public class GameLogicImpl implements GameLogic {
         if (denHit.isPresent()) {
             world.getDen().remove(denHit.get());
             //reset frog
-            score.frogMovedSuccesfully(frog.getOccupiedLane());
+            score.update(frog.getOccupiedLane());
             frog.moveTo(STARTING_LANE, Constants.WORLD_RIGHT_LIMIT / 2);
         } else { 
             if (world.getLane().get(frog.getOccupiedLane()).getLaneType() == LaneType.END_LANE  && !frog.isCheating()) {
@@ -113,7 +113,7 @@ public class GameLogicImpl implements GameLogic {
             //decrease score
             score.frogDies();
         } else if (!endLaneHit) {
-            score.frogMovedSuccesfully(frog.getOccupiedLane());
+            score.update(frog.getOccupiedLane());
         }
 
         final Optional<ModObstacle> mod = collision.modCollision();

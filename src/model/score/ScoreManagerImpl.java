@@ -66,7 +66,7 @@ public class ScoreManagerImpl implements ScoreManager {
      * 
      */
     @Override
-    public void frogMovedSuccesfully(final int lane) {
+    public void update(final int lane) {
         this.missingDifficultException();
         if (Constants.WORLD_NUMBER_OF_LANE - 1 == lane) {
             this.laneReached = 0;

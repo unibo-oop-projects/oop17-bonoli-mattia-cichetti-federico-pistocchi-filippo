@@ -28,7 +28,7 @@ public interface ScoreManager {
      * 
      * @param lane where frog is.
      */
-    void frogMovedSuccesfully(int lane);
+    void update(int lane);
 
     /**
      * 
