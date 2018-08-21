@@ -14,7 +14,7 @@ public class SafeLane extends AbstractLane {
      * 
      */
     public SafeLane() {
-        super(LaneType.SAFE);
+        super(LaneType.SAFE_LANE);
     }
 
     @Override

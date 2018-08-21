@@ -8,7 +8,7 @@ public enum LaneType {
     /**
      * A lane with no obstacles where the frog can land safely.
      */
-    SAFE,
+    SAFE_LANE,
 
     /**
      * A lane where vehicles are spawned.
