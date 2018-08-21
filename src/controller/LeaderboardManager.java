@@ -26,9 +26,9 @@ public interface LeaderboardManager {
     void resetAllScore();
 
     /**
-     * write to file.
+     * update the memorize score to permanent destination.
      */
-    void updateFile();
+    void update();
     /**
      * check if the new score is in the top N score.
      * @param s new score to check

@@ -3,7 +3,6 @@ package controller;
 import java.io.DataInputStream;
 import java.io.DataOutputStream;
 import java.io.FileInputStream;
-import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.util.Collections;
@@ -70,9 +69,9 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         scoreList.clear();
     }
     /**
-     * write the leaderboard state to file.
+     * update the leaderboard state to file.
      */
-    public void updateFile() {
+    public void update() {
         if (isModified) {
             try (DataOutputStream d = new DataOutputStream(new FileOutputStream(FILE_PATH))) {
                 for (final Pair<String, Integer> s : scoreList) {

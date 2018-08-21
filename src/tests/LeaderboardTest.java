@@ -78,7 +78,7 @@ public class LeaderboardTest {
         lm.addScore(score2);
         lm.addScore(score3);
         lm.addScore(score1);
-        lm.updateFile();
+        lm.update();
         File file = new File("leaderboard.dat");
         assertTrue(file.exists());
         assertTrue(file.delete());
@@ -93,7 +93,7 @@ public class LeaderboardTest {
         lm.addScore(score1);
         lm.addScore(score2);
         lm.addScore(score3);
-        lm.updateFile();
+        lm.update();
         File file = new File("leaderboard.dat");
         assertTrue(file.exists());
         final LeaderboardManager lm2 = new LeaderboardManagerImpl();
