@@ -47,15 +47,15 @@ public class GameScene extends AbstractGameScene {
     private static final double RATIO = 10;
     private static final String LOADING_ERROR = "Errore di caricamento immagine: ";
 //Global variables
-    private ImageView bckgImg;
+    private ImageView bckgImg; //NOPMD
     private final ProgressBar timer;
     private final List<LaneView> lanes;
-    private final GridPane stateGrid;
+    private final GridPane stateGrid; //NOPMD
     private final GridPane viewStack;
-    private final GridPane timeGrid;
-    private final GridPane scoreGrid;
-    private final GridPane lives;
-    private final BorderPane textPane;
+    private final GridPane timeGrid; //NOPMD
+    private final GridPane scoreGrid; //NOPMD
+    private final GridPane lives; //NOPMD
+    private final BorderPane textPane; //NOPMD
 //View elements to be changed dynamically
     private final Label scoreLabel;
     private final HBox livingRepr;
