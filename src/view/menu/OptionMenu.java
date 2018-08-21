@@ -21,6 +21,7 @@ import view.ViewImpl;
 public class OptionMenu extends AbstractScene {
 
     private boolean resizable = ViewImpl.RES_DEFAULT;
+
     /**
      * @param width of the scene
      * @param height of the scene
