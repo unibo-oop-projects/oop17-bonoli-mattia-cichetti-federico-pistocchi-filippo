@@ -8,6 +8,8 @@ import utilities.Constants;
  */
 public class ScoreManagerImpl implements ScoreManager {
 
+    private static final String MISSING_DIFFICULT_EXCEPTION_MESSAGE = "Missing difficult.";
+
     private static final int POINT_PER_LANE = 5;
     private static final int POINT_PER_DEN = 50;
     private static final int POINT_PER_DEATH = -10;
@@ -100,7 +102,7 @@ public class ScoreManagerImpl implements ScoreManager {
 
     private void missingDifficultException() {
         if (this.scoreMultiplier == 0) {
-            throw new UnsupportedOperationException();
+            throw new UnsupportedOperationException(MISSING_DIFFICULT_EXCEPTION_MESSAGE);
         }
     }
 

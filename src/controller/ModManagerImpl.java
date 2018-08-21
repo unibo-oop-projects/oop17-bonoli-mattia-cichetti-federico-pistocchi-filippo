@@ -110,7 +110,7 @@ public class ModManagerImpl implements ModManager {
                             new ModEntity(GameObjectType.MOD.create(center), chosenType));
                     this.modsOnStage++;
                 } catch (ModAlreadyPresentException e) {
-                    System.err.println("Mod is already present in this lane.");
+                    //do nothing, maybe next time...
                 }
             }
         }

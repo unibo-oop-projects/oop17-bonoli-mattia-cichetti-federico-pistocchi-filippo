@@ -47,9 +47,9 @@ public class TestsWorld {
 
         // tests for correct lane type
         assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().size(), Constants.WORLD_NUMBER_OF_LANE);
-        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(0).getLaneType(), LaneType.SAFE);
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(0).getLaneType(), LaneType.SAFE_LANE);
         assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(1).getLaneType(), LaneType.STREET);
-        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SIXTH_LANE).getLaneType(), LaneType.SAFE);
+        assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SIXTH_LANE).getLaneType(), LaneType.SAFE_LANE);
         assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(TestsWorld.SENVENTH_LANE).getLaneType(), LaneType.RIVER);
         assertEquals(TestsWorld.MESSAGE_SAME, world.getLane().get(Constants.WORLD_NUMBER_OF_LANE - 1).getLaneType(), LaneType.END_LANE);
 

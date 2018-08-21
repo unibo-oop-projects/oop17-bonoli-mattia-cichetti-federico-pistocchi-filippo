@@ -3,7 +3,7 @@ package model.gameobject;
 import model.gameobject.GameObjectImpl.GameObjectType;
 
 /**
- * This interface represents an object in a lanes.
+ * This interface represents an object in the world.
  */
 public interface GameObject {
 

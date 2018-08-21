@@ -314,7 +314,7 @@ public class GameScene extends AbstractGameScene {
         /******** INITIALIZING LANES ********/
         for (int i = 0; i < lanes.size(); i++) {
             switch (lanes.get(lanes.size() - i - 1)) {
-                case SAFE:
+                case SAFE_LANE:
                     if (lanes.size() - i + 1 < lanes.size()) {
                         if (lanes.get(lanes.size() - i + 1).equals(LaneType.STREET)) {
                             addLane(BackgroundTexture.LANE_FIRST, viewStack, i);
