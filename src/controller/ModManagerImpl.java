@@ -47,7 +47,9 @@ public class ModManagerImpl implements ModManager {
         g.getGame().registerAdvancedObserver(i -> this.levelUP());
         this.game = g.getGame();
         this.modDelay = defaultModDelay;
-        levelUP();
+        this.counter = 0;
+        this.modsOnStage = 0;
+        this.textUpdateFrame = 0;
     }
 
     private void levelUP() {

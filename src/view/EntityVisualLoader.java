@@ -5,10 +5,15 @@ import java.util.HashMap;
 import java.util.Map;
 import javafx.scene.image.Image;
 
+/**********
+ * The author of this class knows that the Singleton pattern is not thread safe, but
+ * PMD was suppressed because thread safety is not an issue in this particular case.
+ **********/
+
 /**
  * A class that basically translates the type of entity to draw to the corresponding Image.
  * It contains a map <TranslationToFile, Image> that keeps already loaded images for faster access (like a cache).
- * EntityVisualLoader uses the Singleton pattern for initialisation.
+ * EntityVisualLoader uses the Singleton pattern for initialization.
  */
 public final class EntityVisualLoader {
 
@@ -24,7 +29,7 @@ public final class EntityVisualLoader {
      * @return SINGLETON 
      */
     public static EntityVisualLoader getVisualLoader() {
-        if (visualLoader == null) {
+        if (visualLoader == null) { //NOPMD
             visualLoader = new EntityVisualLoader();
         }
         return visualLoader;
