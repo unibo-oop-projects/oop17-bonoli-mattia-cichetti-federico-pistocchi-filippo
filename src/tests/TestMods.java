@@ -30,8 +30,8 @@ public class TestMods {
             .addRiver(4, GameObjectType.SMALL_LOG, 4)
             .addRiver(3, GameObjectType.BIG_LOG, 1)
             .addRiver(4, GameObjectType.SMALL_LOG, 4)
-            .build(); 
-
+            .addEndLane()
+            .build();
     /**
      * Test that controls whether it's possible to add more than one mod to the same lane.
      */
