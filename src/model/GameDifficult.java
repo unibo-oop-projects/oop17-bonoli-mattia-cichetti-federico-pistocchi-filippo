@@ -1,4 +1,4 @@
-package controller;
+package model;
 /**
  * game difficult.
  */
@@ -10,11 +10,11 @@ public enum GameDifficult {
     /**
      * normal mode.
      */
-    NORMAL(0.8, 0.8, 1),
+    NORMAL(1, 0.8, 1),
     /**
      * hard mode.
      */
-    HARD(1, 1, 0.8);
+    HARD(1.5, 1, 0.8);
 
     private double speedMultiplier;
     private double roadObstacleMultiplier;

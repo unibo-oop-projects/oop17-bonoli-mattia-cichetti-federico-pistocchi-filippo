@@ -1,6 +1,5 @@
 package view.menu;
 
-import controller.GameDifficult;
 import javafx.beans.binding.Bindings;
 import javafx.geometry.HPos;
 import javafx.geometry.Pos;
@@ -10,6 +9,7 @@ import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
+import model.GameDifficult;
 import utilities.Constants;
 import view.AbstractScene;
 import view.View;
@@ -25,6 +25,8 @@ public class OptionMenu extends AbstractScene {
     private static final double WIDTH_DIV = 5.0;
     private static final int VGAP_DIV = 20;
     private static final int HGAP_DIV = 10;
+    private static final double BUTTON_WIDTH = 4.0;
+    private static final double LABEL_WIDTH = 2.0;
     private static final int FIRST_COLUMN = 0;
     private static final int FIRST_ROW = 0;
     private static final int SECOND_COLUMN = 1;
@@ -58,13 +60,13 @@ public class OptionMenu extends AbstractScene {
         fpsOpt.getItems().addAll(FPS_SEL_1, FPS_SEL_2);
         difOpt.getItems().addAll(GameDifficult.values());
         pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
-        back.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        save.prefWidthProperty().bind(this.widthProperty().divide(4.0));
-        resLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
+        back.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        save.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        resLabel.prefWidthProperty().bind(this.widthProperty().divide(LABEL_WIDTH));
         resOpt.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
-        difLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
+        difLabel.prefWidthProperty().bind(this.widthProperty().divide(LABEL_WIDTH));
         difOpt.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
-        fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
+        fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(LABEL_WIDTH));
         fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
         pane.hgapProperty().bind(this.widthProperty().divide(HGAP_DIV));
         pane.vgapProperty().bind(this.heightProperty().divide(VGAP_DIV));

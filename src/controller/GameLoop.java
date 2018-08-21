@@ -8,6 +8,7 @@ import java.util.Set;
 import javafx.application.Platform;
 import model.lane.LaneWithObstacles;
 import utilities.Constants;
+import model.GameDifficult;
 import model.GameLogic;
 import utilities.Direction;
 import utilities.GameObserver;

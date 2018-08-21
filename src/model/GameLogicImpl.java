@@ -3,7 +3,6 @@ package model;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-import controller.GameDifficult;
 import controller.movement.Invoker;
 import controller.movement.FrogCollision;
 import javafx.scene.input.KeyCode;

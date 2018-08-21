@@ -1,5 +1,6 @@
 package controller;
 
+import model.GameDifficult;
 import model.GameLogic;
 
 /**

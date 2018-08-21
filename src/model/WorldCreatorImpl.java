@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
-import controller.GameDifficult;
+
 import model.gameobject.ObstacleBaseType;
 import model.gameobject.GameObjectImpl.GameObjectType;
 import model.world.World;
@@ -43,6 +43,7 @@ public class WorldCreatorImpl implements WorldCreator {
                 roadObst.add(t);
             }
         }
+        direction = rand.nextBoolean();
     }
 
     /**

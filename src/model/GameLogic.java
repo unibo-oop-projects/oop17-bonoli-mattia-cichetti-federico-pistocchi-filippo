@@ -2,7 +2,6 @@ package model;
 
 import java.util.Optional;
 
-import controller.GameDifficult;
 import controller.movement.Invoker;
 import javafx.scene.input.KeyCode;
 import model.frog.Frog;

@@ -1,6 +1,6 @@
 package model.score;
 
-import controller.GameDifficult;
+import model.GameDifficult;
 import utilities.Constants;
 
 /**

@@ -3,7 +3,7 @@ package utilities;
 import java.util.HashMap;
 import java.util.Map;
 
-import controller.GameDifficult;
+import model.GameDifficult;
 import model.gameobject.GameObjectImpl.GameObjectType;
 import model.mod.ModType;
 
