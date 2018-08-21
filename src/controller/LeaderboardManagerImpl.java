@@ -94,10 +94,11 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
         if (scoreList.isEmpty() || scoreList.size() < MAX_SCORE_NUMBER) {
             return true;
         }
-        if (s >= scoreList.get(scoreList.size() - 1).getY()) {
-            return true;
-        }
-        return false;
+        return s >= scoreList.get(scoreList.size() - 1).getY();
+//        if (s >= scoreList.get(scoreList.size() - 1).getY()) {
+//            return true;
+//        }
+//        return false;
     }
     /**
      * @return the last score obtained after game over.
