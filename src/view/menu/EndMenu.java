@@ -20,6 +20,13 @@ import view.ViewImpl;
  */
 public class EndMenu extends AbstractScene {
 
+    private static final int HEIGHT_DIV = 10;
+    private static final int PADDING_HEIGHT = 15;
+    private static final int TRANSLATE_X_DIV = 35;
+    private static final int TRANSLATE_Y_DIV = 12;
+    private static final int WIDTH_DIV = 3;
+    private static final int FONT_DIV = 8;
+
     private int points;
     private final View view;
     private final Label pointsLabel;
@@ -46,18 +53,18 @@ public class EndMenu extends AbstractScene {
         bottomBox = new HBox(leaderboardMenu, mainMenu);
         final VBox topBox = new VBox(gameOver, pointsLabel);
         gameOver.setId("gameOverImage");
-        gameOver.setFitHeight(height / 10);
+        gameOver.setFitHeight(height / HEIGHT_DIV);
         gameOver.setFitWidth(width);
-        gameOver.setTranslateX(width/35);
-        gameOver.setTranslateY(height/12);
+        gameOver.setTranslateX(width / TRANSLATE_X_DIV);
+        gameOver.setTranslateY(height / TRANSLATE_Y_DIV);
         pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
-        pointsLabel.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(8)));
-        pointsLabel.setPadding(new Insets(height/10, 0, 0, 0));
-        mainMenu.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        leaderboardMenu.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        bottomBox.spacingProperty().bind(this.widthProperty().divide(10));
-        inputBox.spacingProperty().bind(this.widthProperty().divide(10));
-        bottomBox.setPadding(new Insets(0, 0, height/15, 0));
+        pointsLabel.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(FONT_DIV)));
+        pointsLabel.setPadding(new Insets(height / HEIGHT_DIV, 0, 0, 0));
+        mainMenu.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
+        leaderboardMenu.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
+        bottomBox.spacingProperty().bind(this.widthProperty().divide(HEIGHT_DIV));
+        inputBox.spacingProperty().bind(this.widthProperty().divide(HEIGHT_DIV));
+        bottomBox.setPadding(new Insets(0, 0, height / PADDING_HEIGHT, 0));
         pane.setTop(topBox);
         topBox.setAlignment(Pos.BASELINE_CENTER);
         pane.setCenter(inputBox);
