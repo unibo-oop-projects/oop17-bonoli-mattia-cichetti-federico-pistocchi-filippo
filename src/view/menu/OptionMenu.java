@@ -20,7 +20,10 @@ import view.ViewImpl;
  */
 public class OptionMenu extends AbstractScene {
 
-    private boolean resizable = ViewImpl.RES_DEFAULT;
+    private boolean resizable = ViewImpl.RES_DEFAULT; //NOPMD 
+    /* Private field 'resizable' could be made final; it is only initialized in the declaration or constructor.
+     * This field can't be final.
+     */
 
     private static final double WIDTH_DIV = 5.0;
     private static final int VGAP_DIV = 20;

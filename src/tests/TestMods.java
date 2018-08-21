@@ -1,7 +1,6 @@
 package tests;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
 import org.junit.Test;
@@ -17,6 +16,11 @@ import model.world.WorldImpl;
  * JUnit tests for mods.
  */
 public class TestMods {
+
+    private static final String MESSAGE_SAME = "Should be the same";
+    private static final double SPAWN_POSITION_1 = 0.80;
+    private static final double SPAWN_POSITION_2 = 0.10;
+
 
     private static final World WORLD = new WorldImpl.Builder().addSafeLane()
             .addStreet(2, GameObjectType.PURPLE_CAR, 4)
@@ -38,12 +42,12 @@ public class TestMods {
     @Test
     public void testAddingInSameLane() {
         try {
-            WORLD.getLane().get(0).addMod(new ModEntity(GameObjectType.MOD.create(0.80), ModType.ADDLIFE));
-            WORLD.getLane().get(0).addMod(new ModEntity(GameObjectType.MOD.create(0.10), ModType.FASTERSPEED));
+            WORLD.getLane().get(0).addMod(new ModEntity(GameObjectType.MOD.create(SPAWN_POSITION_1), ModType.ADDLIFE));
+            WORLD.getLane().get(0).addMod(new ModEntity(GameObjectType.MOD.create(SPAWN_POSITION_2), ModType.FASTERSPEED));
             fail("Can't add two mods to the same lane");
         } catch (ModAlreadyPresentException e) {
-            assertTrue(WORLD.getLane().get(0).getMods().size() == 1);
-            assertEquals(WORLD.getLane().get(0).getMods().get(0).getModType(), ModType.ADDLIFE);
+            assertEquals(MESSAGE_SAME, WORLD.getLane().get(0).getMods().size(), 1);
+            assertEquals(MESSAGE_SAME, WORLD.getLane().get(0).getMods().get(0).getModType(), ModType.ADDLIFE);
         }
     }
 
@@ -52,7 +56,7 @@ public class TestMods {
      */
     @Test (expected = IllegalStateException.class)
     public void testRemovingWhenNotPresent() {
-        assertEquals(WORLD.getLane().get(0).getMods().size(), 0);
+        assertEquals(MESSAGE_SAME, WORLD.getLane().get(0).getMods().size(), 0);
         final ModEntity mod = new ModEntity(GameObjectType.MOD.create(0.10), ModType.ADDLIFE);
         WORLD.getLane().get(0).removeMod(mod);
         fail("Can't remove a non-existing mod");

@@ -16,6 +16,8 @@ import utilities.Constants;
  */
 public class TestFrog {
 
+    private static final String MESSAGE_TRUE = "Should be the true";
+
     private final World world = new WorldImpl.Builder().addSafeLane()
             .addStreet(2, GameObjectType.PURPLE_CAR, 4)
             .addStreet(4, GameObjectType.RACE_CAR, 2)
@@ -64,16 +66,16 @@ public class TestFrog {
 
         //Check successful in bound movement.
         frog.moveTo(0, Constants.WORLD_RIGHT_LIMIT);
-        assertTrue(frog.getCenter() == Constants.WORLD_RIGHT_LIMIT && frog.getOccupiedLane() == 0);
+        assertTrue(MESSAGE_TRUE, frog.getCenter() == Constants.WORLD_RIGHT_LIMIT && frog.getOccupiedLane() == 0);
 
         frog.moveTo(0, Constants.WORLD_LEFT_LIMIT);
-        assertTrue(frog.getCenter() == Constants.WORLD_LEFT_LIMIT && frog.getOccupiedLane() == 0);
+        assertTrue(MESSAGE_TRUE, frog.getCenter() == Constants.WORLD_LEFT_LIMIT && frog.getOccupiedLane() == 0);
 
         frog.moveTo(0, 0);
-        assertTrue(frog.getCenter() == 0 && frog.getOccupiedLane() == 0);
+        assertTrue(MESSAGE_TRUE, frog.getCenter() == 0 && frog.getOccupiedLane() == 0);
 
         frog.moveTo(Constants.WORLD_NUMBER_OF_LANE, 0);
-        assertTrue(frog.getCenter() == 0 && frog.getOccupiedLane() == Constants.WORLD_NUMBER_OF_LANE);
+        assertTrue(MESSAGE_TRUE, frog.getCenter() == 0 && frog.getOccupiedLane() == Constants.WORLD_NUMBER_OF_LANE);
 
         //Check that out of bound movement is not successful
         frog.moveTo(0, 0); //Reset to known position
