@@ -99,13 +99,6 @@ public class Frog extends GameObjDecorator {
     }
 
     /**
-     * @return returns true if the lane the frog is in is a den lane
-     */
-    public final boolean denReached() {
-        return (world.getLane().size() <= super.getOccupiedLane());
-    }
-
-    /**
      * Setter for the direction the frog is facing towards.
      * @param facing the direction the frog is facing.
      */
