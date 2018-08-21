@@ -59,7 +59,7 @@ public class OptionMenu extends AbstractScene {
         resOpt.setSelected(false);
         fpsOpt.getItems().addAll(FPS_SEL_1, FPS_SEL_2);
         difOpt.getItems().addAll(GameDifficult.values());
-        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.getFontSize()));
         back.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
         save.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
         resLabel.prefWidthProperty().bind(this.widthProperty().divide(LABEL_WIDTH));

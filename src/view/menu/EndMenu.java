@@ -57,7 +57,7 @@ public class EndMenu extends AbstractScene {
         gameOver.setFitWidth(width);
         gameOver.setTranslateX(width / TRANSLATE_X_DIV);
         gameOver.setTranslateY(height / TRANSLATE_Y_DIV);
-        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
+        pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.getFontSize()));
         pointsLabel.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(FONT_DIV)));
         pointsLabel.setPadding(new Insets(height / HEIGHT_DIV, 0, 0, 0));
         mainMenu.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));

@@ -9,10 +9,12 @@ import javafx.scene.Scene;
  * template class for application Scene.
  */
 public abstract class AbstractScene extends Scene {
+
+    private static final int FONT_MULTI = 25;
     /**
      * font size property.
      */
-    protected DoubleProperty fontSize = new SimpleDoubleProperty(this.widthProperty().divide(25.0).get());
+    private  DoubleProperty fontSize;
     /**
      * contructor for scene.
      * @param root node of the scene
@@ -22,7 +24,15 @@ public abstract class AbstractScene extends Scene {
     public AbstractScene(final Parent root, final double width, final double height) {
         super(root, width, height);
         this.getStylesheets().add((getClass().getResource("/style.css").toExternalForm()));
+        fontSize = new SimpleDoubleProperty(this.widthProperty().divide(FONT_MULTI).get());
         root.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", fontSize));
+    }
+    /**
+     * getter for the font size.
+     * @return font size as double property
+     */
+    protected DoubleProperty getFontSize() {
+        return fontSize;
     }
 
     /**

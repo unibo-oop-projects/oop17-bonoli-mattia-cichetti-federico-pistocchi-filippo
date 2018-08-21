@@ -83,7 +83,7 @@ public class MainMenu extends AbstractScene {
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.setMinWidth(Region.USE_PREF_SIZE);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
-            dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
+            dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.getFontSize()));
             creditsAlert.setTitle("CREDITS");
             creditsAlert.setHeaderText("AUTHORS");
             creditsAlert.setContentText("Bonoli Mattia\nCichetti Federico\nPistocchi Filippo\nSponziello Nicolo");
@@ -95,7 +95,7 @@ public class MainMenu extends AbstractScene {
             dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
-            dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
+            dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.getFontSize()));
             rulesAlert.setTitle("INSTRUCTION");
             rulesAlert.setHeaderText("Commands:\nWASD to move the frog\nF1 to enter GOD MODE (no collisions)");
             rulesAlert.setContentText("Try to avoid cars and get to the safe "
