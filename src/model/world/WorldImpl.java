@@ -53,6 +53,17 @@ public final class WorldImpl implements World { //NOPMD
      */
     public static class Builder {
 
+        private static final String SAFE_LANE_EXCEPTION_MESSAGE = "Safe lane can only be in 0 and 6th position.";
+        private static final String END_LANE_EXCEPTION_MESSAGE = "End lane can only be in 12th position.";
+        private static final String STREET_LANE_POSITION_EXCEPTION_MESSAGE = "Street lane can only be in position 1, 2, 3, 4, 5.";
+        private static final String STREET_LANE_OBSTACLES_EXCEPTION_MESSAGE = "Street lane can only contains vehicles.";
+        private static final String RIVER_LANE_POSITION_EXCEPTION_MESSAGE = "River lane can only be in position 7, 8, 9, 10, 11.";
+        private static final String RIVER_LANE_OBSTACLES_EXCEPTION_MESSAGE = "With this method you can only add logs in river lane.";
+        private static final String RIVER_LANE_TURTLES_EXCEPTION_MESSAGE = "Turtle groups can only be of 2, 3 or 4 turtles.";
+        private static final String WORLD_UNCORRECT_LANES_NUMBER = "World must have " + Constants.WORLD_NUMBER_OF_LANE + " lanes.";
+        private static final int TURTLE_MIN_GROUP_NUMBER = 2;
+        private static final int TURTLE_MAX_GROUP_NUMBER = 4;
+
         private final List<Lane> lanes = new LinkedList<>();
         private CentersIterator obstacleStrategy;
 
@@ -62,7 +73,7 @@ public final class WorldImpl implements World { //NOPMD
          */
         public Builder addSafeLane() {
             if (this.lanes.size() != 0 && this.lanes.size() != LAST_STREET_LANE) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException(SAFE_LANE_EXCEPTION_MESSAGE);
             }
             this.lanes.add(new SafeLane());
             return this;
@@ -74,7 +85,7 @@ public final class WorldImpl implements World { //NOPMD
          */
         public Builder addEndLane() {
             if (this.lanes.size() != Constants.WORLD_NUMBER_OF_LANE - 1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException(END_LANE_EXCEPTION_MESSAGE);
             }
             this.lanes.add(new EndLane());
             return this;
@@ -90,10 +101,10 @@ public final class WorldImpl implements World { //NOPMD
          */
         public Builder addStreet(final double speed, final GameObjectType obstacleType, final int numObstacle) {
             if (this.lanes.size() > LAST_STREET_LANE) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException(STREET_LANE_POSITION_EXCEPTION_MESSAGE);
             }
             if (obstacleType.getBaseType() != ObstacleBaseType.VEHICLE) {
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException(STREET_LANE_OBSTACLES_EXCEPTION_MESSAGE);
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.STREET));
             return this;
@@ -109,10 +120,10 @@ public final class WorldImpl implements World { //NOPMD
          */
         public Builder addRiver(final double speed, final GameObjectType obstacleType, final int numObstacle) {
             if (this.lanes.size() < FIRST_RIVER_LANE - 1) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException(RIVER_LANE_POSITION_EXCEPTION_MESSAGE);
             }
             if (obstacleType.getBaseType() != ObstacleBaseType.LOG) {
-                throw new IllegalArgumentException();
+                throw new IllegalArgumentException(RIVER_LANE_OBSTACLES_EXCEPTION_MESSAGE);
             }
             this.lanes.add(new LaneWithObstacles(this.createObstacleSet(obstacleType, numObstacle), speed, LaneType.RIVER));
             return this;
@@ -125,8 +136,8 @@ public final class WorldImpl implements World { //NOPMD
          * @return the builder.
          */
         public Builder addRiverWithTurtle(final double speed, final int grouppedBy) {
-            if (grouppedBy == 0 || grouppedBy > 4) {
-                throw new IllegalArgumentException();
+            if (grouppedBy > TURTLE_MAX_GROUP_NUMBER || grouppedBy < TURTLE_MIN_GROUP_NUMBER) {
+                throw new IllegalArgumentException(RIVER_LANE_TURTLES_EXCEPTION_MESSAGE);
             }
             this.lanes.add(new LaneWithObstacles(this.createTurtleSet(grouppedBy), speed, LaneType.RIVER));
             return this;
@@ -137,7 +148,7 @@ public final class WorldImpl implements World { //NOPMD
          */
         public World build() {
             if (this.lanes.size() != Constants.WORLD_NUMBER_OF_LANE) {
-                throw new UnsupportedOperationException();
+                throw new UnsupportedOperationException(WORLD_UNCORRECT_LANES_NUMBER);
             } else {
                 return new WorldImpl(this.lanes);
             }
