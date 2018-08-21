@@ -59,22 +59,21 @@ public class GameLoop extends Thread {
      * core method.
      */
     public void run() {
-        System.out.println("game loop started");
         int counter = 0;
         //maximum time between two renderings
-        final long timePerFrame = NS_PER_SECOND / fps;
+        final double timePerFrame = NS_PER_SECOND / fps;
         //maximum time between two logic updates
-        final long timePerUpdate = NS_PER_SECOND / UPDATES_PER_SECOND;
+        final double timePerUpdate = NS_PER_SECOND / UPDATES_PER_SECOND;
         //game time behind real time
         double lag = 0.0;
-        long startingTime = System.nanoTime();
+        double startingTime = System.nanoTime();
 
         while (!(state.equals(State.STOPPED))) {
             if (!state.equals(State.PAUSED)) {
                 //game is active
-                long current = System.nanoTime();
+                double current = System.nanoTime();
                 //time passed between two loop
-                final long timeElapsed = current - startingTime;
+                final double timeElapsed = current - startingTime;
                 lag += timeElapsed;
                 startingTime = current;
                 //input handling
@@ -134,8 +133,9 @@ public class GameLoop extends Thread {
                 observers.forEach(o -> o.update(null));
                 current = System.nanoTime();
                 try {
-                    if (current - startingTime < timePerFrame) {
-                        sleep((timePerFrame - (current - startingTime)) / NS_PER_MS);
+                    while (current - startingTime < timePerFrame) {
+                        sleep(1);
+                        current = System.nanoTime();
                     }
                 } catch (InterruptedException e) { }
             } else {
@@ -143,7 +143,7 @@ public class GameLoop extends Thread {
                 try {
                   //nullify input if caught when paused
                     view.getInput();
-                    sleep(timePerFrame / NS_PER_MS);
+                    sleep((long) timePerFrame / NS_PER_MS);
                     startingTime = System.nanoTime();
                 } catch (InterruptedException e) { }
             }
