@@ -36,7 +36,7 @@ public class SoundManagerImpl implements SoundManager {
         this.winFanfare = new MediaPlayer(new Media(this.getClass().getResource("/sound/win.mp3").toExternalForm()));
         this.winFanfare.setOnEndOfMedia(() -> winFanfare.stop());
         Platform.runLater(() -> v.getController().getGameLogic().registerAdvancedObserver(i -> playWin()));
-        
+
         currentlyPlaying = Optional.empty();
     }
 
