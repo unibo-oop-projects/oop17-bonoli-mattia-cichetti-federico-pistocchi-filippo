@@ -14,7 +14,7 @@ public abstract class AbstractScene extends Scene {
     /**
      * font size property.
      */
-    private  DoubleProperty fontSize;
+    private final DoubleProperty fontSize;
     /**
      * contructor for scene.
      * @param root node of the scene
