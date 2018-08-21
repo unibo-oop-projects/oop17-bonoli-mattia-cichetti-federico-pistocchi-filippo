@@ -20,9 +20,13 @@ import view.ViewImpl;
  */
 public class LeaderboardMenu extends AbstractScene {
 
+    private static final int TITLE_FONT_SIZE = 7;
+    private static final int SCOREBOX_SPACING = 11;
+    private static final int BTNBOX_PADDING = 15;
+
     private final List<Label> labels;
     private final VBox scoreBox;
-    private View view;
+    private final View view;
     /**
      * @param width of the scene
      * @param height of the scene
@@ -40,10 +44,10 @@ public class LeaderboardMenu extends AbstractScene {
         final HBox btnBox = new HBox(back, reset);
         back.prefWidthProperty().bind(this.widthProperty().divide(3.0));
         reset.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(7)));
-        scoreBox.spacingProperty().bind(this.heightProperty().divide(11));
+        title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(TITLE_FONT_SIZE)));
+        scoreBox.spacingProperty().bind(this.heightProperty().divide(SCOREBOX_SPACING));
         btnBox.spacingProperty().bind(this.widthProperty().divide(10));
-        btnBox.setPadding(new Insets(0, 0, height/15, 0));
+        btnBox.setPadding(new Insets(0, 0, height / BTNBOX_PADDING, 0));
         scoreBox.getChildren().addAll(labels);
         scoreBox.setAlignment(Pos.CENTER);
         BorderPane.setAlignment(title, Pos.CENTER);
