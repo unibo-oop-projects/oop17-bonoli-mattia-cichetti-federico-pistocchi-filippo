@@ -20,7 +20,7 @@ public class WorldCreatorImpl implements WorldCreator {
     private static final int MAX_SPEED = 20;
     private static final int MIN_OBST = 2;
     private static final int MAX_OBST = 6;
-    private static final int MAX_TURTLE = 4;
+    private static final int MAX_TURTLE = 3;
     private final Random rand;
     private final List<GameObjectType> riverObst;
     private final List<GameObjectType> roadObst;
