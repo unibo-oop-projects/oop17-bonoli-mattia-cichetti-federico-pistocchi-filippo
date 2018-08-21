@@ -21,6 +21,19 @@ import view.ViewImpl;
 public class OptionMenu extends AbstractScene {
 
     private boolean resizable = ViewImpl.RES_DEFAULT;
+    private static final double WIDTH_DIV = 5.0;
+    private static final int VGAP_DIV = 20;
+    private static final int HGAP_DIV = 10;
+    private static final int FIRST_COLUMN = 0;
+    private static final int FIRST_ROW = 0;
+    private static final int SECOND_COLUMN = 1;
+    private static final int SECOND_ROW = 1;
+    private static final int THIRD_ROW = 2;
+    private static final int FIFTH_ROW = 4;
+    private static final int SIXTH_ROW = 5;
+    private static final int FPS_SEL_1 = 60;
+    private static final int FPS_SEL_2 = 30;
+
     /**
      * @param width of the scene
      * @param height of the scene
@@ -42,20 +55,20 @@ public class OptionMenu extends AbstractScene {
         final ChoiceBox<Integer> fpsOpt = new ChoiceBox<>();
         final Button save = new Button("SAVE");
         resOpt.setSelected(false);
-        fpsOpt.getItems().addAll(60, 30);
+        fpsOpt.getItems().addAll(FPS_SEL_1, FPS_SEL_2);
         difOpt.getItems().addAll(GameDifficult.values());
         pane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
         back.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         save.prefWidthProperty().bind(this.widthProperty().divide(4.0));
         resLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
-        resOpt.prefWidthProperty().bind(this.widthProperty().divide(5.0));
+        resOpt.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
         difLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
-        difOpt.prefWidthProperty().bind(this.widthProperty().divide(5.0));
+        difOpt.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
         fpsLabel.prefWidthProperty().bind(this.widthProperty().divide(2.0));
-        fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(5.0));
-        pane.hgapProperty().bind(this.widthProperty().divide(10));
-        pane.vgapProperty().bind(this.heightProperty().divide(20));
-        title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(6)));
+        fpsOpt.prefWidthProperty().bind(this.widthProperty().divide(WIDTH_DIV));
+        pane.hgapProperty().bind(this.widthProperty().divide(HGAP_DIV));
+        pane.vgapProperty().bind(this.heightProperty().divide(VGAP_DIV));
+        title.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", this.widthProperty().divide(WIDTH_DIV)));
         mainPane.setTop(title);
         mainPane.setCenter(pane);
         BorderPane.setAlignment(title, Pos.CENTER);
@@ -64,15 +77,15 @@ public class OptionMenu extends AbstractScene {
         difOpt.getSelectionModel().select(Constants.DIFF_DEFAULT);
         fpsOpt.getSelectionModel().select(fpsOpt.getItems().get(fpsOpt.getItems().indexOf(Constants.FPS_DEFAULT)));
         pane.setAlignment(Pos.CENTER); 
-        pane.add(resLabel, 0, 0);
-        pane.add(resOpt, 1, 0);
-        pane.add(difLabel, 0, 1);
-        pane.add(difOpt, 1, 1);
-        pane.add(fpsLabel, 0, 2);
-        pane.add(fpsOpt, 1, 2);
-        pane.add(back, 0, 4);
-        pane.add(save, 1, 4);
-        pane.add(saved, 1, 5);
+        pane.add(resLabel, FIRST_COLUMN, FIRST_ROW);
+        pane.add(resOpt, SECOND_COLUMN, FIRST_ROW);
+        pane.add(difLabel, FIRST_COLUMN, SECOND_ROW);
+        pane.add(difOpt, SECOND_COLUMN, SECOND_ROW);
+        pane.add(fpsLabel, FIRST_COLUMN, THIRD_ROW);
+        pane.add(fpsOpt, SECOND_COLUMN, THIRD_ROW);
+        pane.add(back, FIRST_COLUMN, FIFTH_ROW);
+        pane.add(save, SECOND_COLUMN, 4);
+        pane.add(saved, SECOND_COLUMN, SIXTH_ROW);
         GridPane.setHalignment(resOpt, HPos.RIGHT);
         GridPane.setHalignment(difOpt, HPos.RIGHT);
         GridPane.setHalignment(fpsOpt, HPos.RIGHT);
