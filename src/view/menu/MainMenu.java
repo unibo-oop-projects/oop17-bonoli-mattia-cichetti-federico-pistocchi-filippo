@@ -24,6 +24,10 @@ import view.game.GameScene;
  */
 public class MainMenu extends AbstractScene {
 
+    private static final double BUTTON_WIDTH = 3.0;
+    private static final int IMAGE_POS = 10;
+    private static final int TRANSLATE_X = 35;
+    private static final int BOX_SPACING = 15;
     /**
      * @param width The width of the stage.
      * @param height The height of the stage.
@@ -41,18 +45,18 @@ public class MainMenu extends AbstractScene {
         final Button credits = new Button("CREDITS");
         final Button rules = new Button("INSTRUCTIONS");
         final VBox box = new VBox(start, options, leaderboard, rules, exit);
-        start.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        options.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        leaderboard.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        exit.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        credits.prefWidthProperty().bind(this.widthProperty().divide(3.0));
-        rules.prefWidthProperty().bind(this.widthProperty().divide(3.0));
+        start.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        options.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        leaderboard.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        exit.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        credits.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
+        rules.prefWidthProperty().bind(this.widthProperty().divide(BUTTON_WIDTH));
         image.setId("menuImage");
-        image.setFitHeight(height / 10);
+        image.setFitHeight(height / IMAGE_POS);
         image.setFitWidth(width);
-        image.setTranslateY(height / 10);
-        image.setTranslateX(width / 35);
-        box.setSpacing(height / 15);
+        image.setTranslateY(height / IMAGE_POS);
+        image.setTranslateX(width / TRANSLATE_X);
+        box.setSpacing(height / BOX_SPACING);
         box.setAlignment(Pos.CENTER);
         box.setId("main-menu-box");
         pane.setTop(image);
@@ -65,7 +69,7 @@ public class MainMenu extends AbstractScene {
         options.setOnAction(e -> view.changeScene(ViewImpl.GameScreen.OPTIONS));
         leaderboard.setOnAction(e ->  view.changeScene(ViewImpl.GameScreen.LEADERBOARD).initialize());
         start.setOnAction(e -> {
-            GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
+            final GameScene s = (GameScene) view.changeScene(GameScreen.GAME);
             Platform.runLater(() -> s.initialize(v.getController().getGameLogic().getWorld()
                                         .getLane().stream()
                                         .map(l -> l.getLaneType())
@@ -74,7 +78,7 @@ public class MainMenu extends AbstractScene {
         });
         credits.setOnAction(e -> {
             final Alert creditsAlert = new Alert(AlertType.NONE);
-            DialogPane dialPane = creditsAlert.getDialogPane();
+            final DialogPane dialPane = creditsAlert.getDialogPane();
             dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
             dialPane.setMinWidth(Region.USE_PREF_SIZE);
@@ -86,11 +90,10 @@ public class MainMenu extends AbstractScene {
             creditsAlert.showAndWait();
         });
         rules.setOnAction(e -> {
-            Alert rulesAlert = new Alert(AlertType.NONE);
-            DialogPane dialPane = rulesAlert.getDialogPane();
+            final Alert rulesAlert = new Alert(AlertType.NONE);
+            final DialogPane dialPane = rulesAlert.getDialogPane();
             dialPane.getStylesheets().add(getClass().getResource("/style.css").toExternalForm());
             dialPane.setMinHeight(Region.USE_PREF_SIZE);
-            dialPane.setMinWidth(650);
             dialPane.getButtonTypes().add(new ButtonType("CLOSE"));
             dialPane.styleProperty().bind(Bindings.format("-fx-font-size: %.2fpt;", super.fontSize));
             rulesAlert.setTitle("INSTRUCTION");

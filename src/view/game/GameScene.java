@@ -49,7 +49,7 @@ public class GameScene extends AbstractGameScene {
 //Global variables
     private ImageView bckgImg;
     private final ProgressBar timer;
-    private List<LaneView> lanes;
+    private final List<LaneView> lanes;
     private final GridPane stateGrid;
     private final GridPane viewStack;
     private final GridPane timeGrid;
@@ -81,9 +81,9 @@ public class GameScene extends AbstractGameScene {
 
         //"pause" and "run" buttons must be shown in the top-left corner of the window
         stateGrid = new GridPane();
-        ToggleGroup state = new ToggleGroup();
-        ToggleButton pause = new ToggleButton();
-        ToggleButton run = new ToggleButton();
+        final ToggleGroup state = new ToggleGroup();
+        final ToggleButton pause = new ToggleButton();
+        final ToggleButton run = new ToggleButton();
         try {
             final ImageView pauseImg = getImageView(getImage("/ico/pause.png"));
             final ImageView startImg = getImageView(getImage("/ico/start.png"));
@@ -94,6 +94,7 @@ public class GameScene extends AbstractGameScene {
             pause.setGraphic(pauseImg);
             run.setGraphic(startImg);
         } catch (FileNotFoundException e) {
+            System.err.println("File not found.");
         }
         pause.setToggleGroup(state);
         run.setToggleGroup(state);
@@ -109,7 +110,7 @@ public class GameScene extends AbstractGameScene {
         //ProgressBar will show the correct remaining time
         timer = new ProgressBar();
         timer.setPrefWidth(width / 4);
-        Text timerText = new Text("Timer");
+        final Text timerText = new Text("Timer");
         timeGrid.add(timerText, 0, 0);
         timeGrid.add(timer, 1, 0);
 
@@ -149,7 +150,7 @@ public class GameScene extends AbstractGameScene {
         scoreGrid.setAlignment(Pos.BOTTOM_LEFT);
         scoreGrid.setHgap(10);
         scoreLabel = new Label(Integer.toString(0));
-        Text scoreText = new Text("Score");
+        final Text scoreText = new Text("Score");
         scoreGrid.add(scoreText, 0, 0);
         scoreGrid.add(scoreLabel, 1, 0);
 
@@ -163,7 +164,7 @@ public class GameScene extends AbstractGameScene {
         lives.setAlignment(Pos.BOTTOM_RIGHT);
         livingRepr = new HBox(10);
 
-        Text livesText = new Text("Lives");
+        final Text livesText = new Text("Lives");
         lives.add(livesText, 0, 0);
         lives.add(livingRepr, 1, 0);
 
@@ -368,7 +369,7 @@ public class GameScene extends AbstractGameScene {
      */
     private void addLane(final BackgroundTexture t, final GridPane p, final int index) {
         try {
-            LaneView l = new LaneViewImpl(getImageView(getImage(t.getUrl())),
+            final LaneView l = new LaneViewImpl(getImageView(getImage(t.getUrl())),
                                         p.heightProperty().divide(LANE_NUM),
                                         p.widthProperty());
             lanes.add(l);

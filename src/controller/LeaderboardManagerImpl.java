@@ -78,7 +78,9 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
                     d.writeUTF(s.getX());
                     d.writeInt(s.getY());
                 }
-            } catch (IOException e) { } 
+            } catch (IOException e) {
+                System.err.println("File not found, creating it...");
+            } 
             isModified = false;
         }
     }
@@ -117,6 +119,8 @@ public class LeaderboardManagerImpl implements LeaderboardManager {
             while (d.available() > 0) {
                 scoreList.add(new Pair<String, Integer>(d.readUTF(), d.readInt()));
             }
-        } catch (IOException e) { } 
+        } catch (IOException e) {
+            System.err.println("File not found, creating it...");
+        } 
     }
 }

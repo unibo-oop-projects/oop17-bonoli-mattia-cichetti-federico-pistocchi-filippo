@@ -43,12 +43,11 @@ public class SoundManagerImpl implements SoundManager {
     /**/
     @Override
     public void play(final GameScreen s) {
-        Thread player = new Thread(() -> {
+        final Thread player = new Thread(() -> {
             if (links.containsKey(s)) {
-                if (currentlyPlaying.isPresent()) {
-                    if (!currentlyPlaying.get().equals(links.get(s))) {
-                        currentlyPlaying.get().stop();
-                    }
+                if (currentlyPlaying.isPresent()
+                && !currentlyPlaying.get().equals(links.get(s))) {
+                    currentlyPlaying.get().stop();
                 }
                 currentlyPlaying = Optional.of(links.get(s));
                 currentlyPlaying.get().play();
@@ -60,7 +59,7 @@ public class SoundManagerImpl implements SoundManager {
     /**/
     @Override
     public void playWin() {
-        Thread winPlayer = new Thread(() -> {
+        final Thread winPlayer = new Thread(() -> {
             if (currentlyPlaying.isPresent()) {
                 currentlyPlaying.get().stop();
             }
