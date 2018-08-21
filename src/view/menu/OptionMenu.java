@@ -21,6 +21,7 @@ import view.ViewImpl;
 public class OptionMenu extends AbstractScene {
 
     private boolean resizable = ViewImpl.RES_DEFAULT;
+
     private static final double WIDTH_DIV = 5.0;
     private static final int VGAP_DIV = 20;
     private static final int HGAP_DIV = 10;
@@ -33,7 +34,6 @@ public class OptionMenu extends AbstractScene {
     private static final int SIXTH_ROW = 5;
     private static final int FPS_SEL_1 = 60;
     private static final int FPS_SEL_2 = 30;
-
     /**
      * @param width of the scene
      * @param height of the scene

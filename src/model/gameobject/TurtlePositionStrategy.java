@@ -12,6 +12,7 @@ import utilities.Constants;
 public class TurtlePositionStrategy implements CentersIterator {
 
     private static final double BASE_DISTANCE = 14.0;
+    private static final int RANDOM_RANGE = 4;
 
     private final int groupBy;
     private final double distance;
@@ -28,7 +29,7 @@ public class TurtlePositionStrategy implements CentersIterator {
      */
     public TurtlePositionStrategy(final int groupBy) {
         this.groupBy = groupBy;
-        this.distance = BASE_DISTANCE + new Random().nextInt(4);
+        this.distance = BASE_DISTANCE + new Random().nextInt(RANDOM_RANGE);
         this.multiplier = 1;
         this.numberOfGroup = 1;
         this.calculatedOfGroup = 0;

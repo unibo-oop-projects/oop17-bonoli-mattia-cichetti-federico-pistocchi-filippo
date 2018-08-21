@@ -25,10 +25,10 @@ public interface ScoreManager {
     void addScore(int score);
 
     /**
-     * 
-     * @param lane where frog is.
+     * Method called to update the score.
+     * @param frogLane where frog is.
      */
-    void update(int lane);
+    void update(int frogLane);
 
     /**
      * 
