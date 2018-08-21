@@ -219,7 +219,7 @@ public class ViewImpl implements View {
     /**/
     @Override
     public Optional<KeyCode> getInput() {
-        Optional<KeyCode> first = inputs.isEmpty() ? Optional.empty() : Optional.of(inputs.get(0));
+        final Optional<KeyCode> first = inputs.isEmpty() ? Optional.empty() : Optional.of(inputs.get(0));
         inputs.clear();
         return first;
     }

@@ -39,15 +39,13 @@ public class FrogCollision {
      */
     public boolean checkCollision() {
 
-        boolean onLog = false;
-
-        if (currentLane.getLaneType() == LaneType.STREET) {
-            if (currentLane.getObstacle().stream().anyMatch((obs) -> obs.isColliding(frog))) {  //If the frog IS colliding on the STREET, it hit a car
+        if (currentLane.getLaneType() == LaneType.STREET 
+                && currentLane.getObstacle().stream().anyMatch((obs) -> obs.isColliding(frog))) {      //If the frog IS colliding on the STREET, it hit a car
                 return true;                                                                    //return TRUE
             }
-        }
 
         if (currentLane.getLaneType() == LaneType.RIVER) {
+            boolean onLog = false;
             if (currentLane.getObstacle().stream().anyMatch((obs) -> obs.isColliding(frog))) {  //If the frog IS colliding on the RIVER,it is on a log
                 onLog = true;                                                                   //set onLog TRUE
             }

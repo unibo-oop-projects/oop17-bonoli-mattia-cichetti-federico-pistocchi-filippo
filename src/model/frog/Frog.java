@@ -16,7 +16,7 @@ public class Frog extends GameObjDecorator {
 
     private final World world;
     private Direction facing = Direction.FACING_UP;
-    private boolean cheating = false;
+    private boolean cheating;
 
     /**
      * The amount the frog will move horizontally every input.

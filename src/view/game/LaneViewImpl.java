@@ -62,7 +62,7 @@ public class LaneViewImpl extends AnchorPane implements LaneView {
                             final double angle) {
         try {
             getGC().save();
-            Rotate r = new Rotate(angle, (canvas.getWidth() / 100 * position)
+            final Rotate r = new Rotate(angle, (canvas.getWidth() / 100 * position)
                     + (canvas.getWidth() / 100 * width / 2),
                       canvas.getHeight() / 2);
             getGC().setTransform(r.getMxx(), r.getMyx(), r.getMxy(), r.getMyy(), r.getTx(), r.getTy());
