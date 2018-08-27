@@ -1,0 +1,226 @@
+Found a 20 line (137 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestFrog.java
+Starting at line 25 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestMods.java
+
+    private final World world = new WorldImpl.Builder().addSafeLane()
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addEndLane()
+            .build();
+
+    /**
+     * Test if frog creation criteria are met.
+     */
+    @Test
+    public void testFrogCreation() {
+=====================================================================
+Found a 14 line (136 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestFrog.java
+Starting at line 33 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+    private final World world = new WorldImpl.Builder().addSafeLane()
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addEndLane()
+            .build();
+=====================================================================
+Found a 14 line (133 tokens) duplication in the following files: 
+Starting at line 25 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestMods.java
+Starting at line 33 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+    private static final World WORLD = new WorldImpl.Builder().addSafeLane()
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addEndLane()
+            .build();
+=====================================================================
+Found a 13 line (125 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestFrog.java
+Starting at line 25 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestMods.java
+Starting at line 33 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 63 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+    private final World world = new WorldImpl.Builder().addSafeLane()
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addEndLane()
+=====================================================================
+Found a 13 line (116 tokens) duplication in the following files: 
+Starting at line 62 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 84 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+        try {
+            new WorldImpl.Builder().addSafeLane()
+                                .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+                                .addStreet(4, GameObjectType.RACE_CAR, 2)
+                                .addStreet(2, GameObjectType.WHITE_CAR, 3)
+                                .addStreet(2, GameObjectType.TRUCK, 3)
+                                .addStreet(2, GameObjectType.TRUCK, 3)
+                                .addSafeLane()
+                                .addRiver(3, GameObjectType.SMALL_LOG, 4)
+                                .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+                                .addRiver(4, GameObjectType.SMALL_LOG, 4)
+                                .addRiver(3, GameObjectType.BIG_LOG, 1)
+                                .addRiver(4, GameObjectType.SMALL_LOG, 4)
+=====================================================================
+Found a 12 line (114 tokens) duplication in the following files: 
+Starting at line 21 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestFrog.java
+Starting at line 25 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestMods.java
+Starting at line 33 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 85 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+    private final World world = new WorldImpl.Builder().addSafeLane()
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+=====================================================================
+Found a 11 line (107 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/LeaderboardTest.java
+Starting at line 78 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/LeaderboardTest.java
+
+    public void testLeaderboardOrder() {
+        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final Pair<String, Integer> score1 = new Pair<>("S1", 100);
+        final Pair<String, Integer> score2 = new Pair<>("S2", 75);
+        final Pair<String, Integer> score3 = new Pair<>("S3", 50);
+        final Pair<String, Integer> score4 = new Pair<>("S4", 25);
+        //Score added not in order
+        lm.addScore(score4);
+        lm.addScore(score2);
+        lm.addScore(score3);
+        lm.addScore(score1);
+=====================================================================
+Found a 11 line (96 tokens) duplication in the following files: 
+Starting at line 22 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestFrog.java
+Starting at line 26 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestMods.java
+Starting at line 34 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 64 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 86 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 106 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+=====================================================================
+Found a 5 line (65 tokens) duplication in the following files: 
+Starting at line 52 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/LeaderboardTest.java
+Starting at line 78 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/LeaderboardTest.java
+Starting at line 98 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/LeaderboardTest.java
+
+    public void testLeaderboardOrder() {
+        final LeaderboardManager lm = new LeaderboardManagerImpl();
+        final Pair<String, Integer> score1 = new Pair<>("S1", 100);
+        final Pair<String, Integer> score2 = new Pair<>("S2", 75);
+        final Pair<String, Integer> score3 = new Pair<>("S3", 50);
+=====================================================================
+Found a 7 line (58 tokens) duplication in the following files: 
+Starting at line 22 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestFrog.java
+Starting at line 26 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestMods.java
+Starting at line 34 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 64 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 86 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 106 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 126 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+            .addStreet(2, GameObjectType.PURPLE_CAR, 4)
+            .addStreet(4, GameObjectType.RACE_CAR, 2)
+            .addStreet(2, GameObjectType.WHITE_CAR, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addStreet(2, GameObjectType.TRUCK, 3)
+            .addSafeLane()
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+=====================================================================
+Found a 16 line (56 tokens) duplication in the following files: 
+Starting at line 179 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/model/gameobject/GameObjectImpl.java
+Starting at line 66 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/model/mod/ModEntity.java
+
+        result = prime * result + ((obstacleType == null) ? 0 : obstacleType.hashCode());
+        return result;
+    }
+
+    @Override
+    public boolean equals(final Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final GameObjectImpl other = (GameObjectImpl) obj;
+=====================================================================
+Found a 8 line (53 tokens) duplication in the following files: 
+Starting at line 112 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+Starting at line 132 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/tests/TestsWorld.java
+
+            .addRiver(3, GameObjectType.SMALL_LOG, 4)
+            .addRiver(2, GameObjectType.MEDIUM_LOG, 2)
+            .addRiver(4, GameObjectType.SMALL_LOG, 4)
+            .addRiver(3, GameObjectType.BIG_LOG, 1)
+            .addRiverWithTurtle(2, 2)
+            .addEndLane()
+            .build();
+            fail("Can't add logs in the street");
+=====================================================================
+Found a 4 line (51 tokens) duplication in the following files: 
+Starting at line 30 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/model/mod/ModType.java
+Starting at line 34 of /home/danysk/git/oop17-bonoli-mattia-cichetti-federico-pistocchi-filippo/src/model/mod/ModType.java
+
+    g -> {
+      g.getFrog().setLateralMovementValue((-1) * g.getFrog().getLateralMovementValue());
+      g.getFrog().setVerticalMovementValue((-1) * g.getFrog().getVerticalMovementValue());
+   }, 

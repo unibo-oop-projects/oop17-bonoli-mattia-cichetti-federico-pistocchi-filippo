@@ -29,7 +29,7 @@ public final class EntityVisualLoader {
      * @return SINGLETON 
      */
     public static EntityVisualLoader getVisualLoader() {
-        if (visualLoader == null) { //NOPMD
+        if (visualLoader == null) {
             visualLoader = new EntityVisualLoader();
         }
         return visualLoader;

@@ -4,7 +4,7 @@
   <local-check-config name="style" location="style.xml" type="project" description="">
     <additional-data name="protect-config-file" value="false"/>
   </local-check-config>
-  <fileset name="all" enabled="true" check-config-name="style" local="true">
+  <fileset name="all" enabled="true" check-config-name="OOP2017" local="false">
     <file-match-pattern match-pattern="." include-pattern="true"/>
   </fileset>
 </fileset-config>
